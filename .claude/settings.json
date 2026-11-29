@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__Booking_com",
+      "mcp__Spotify"
+    ]
+  }
+}
