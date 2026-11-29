@@ -7,16 +7,19 @@
   <button type="button" onclick="tStep(1)" style="background:#fff;color:#1e293b;border-radius:10px;padding:6px 12px;font-weight:800">Weiter ▶</button>
 </div>
 <script>
-function tShow(pid, i) {
-  const list = ITEMS[pid]; i = (i + list.length) % list.length; const it = list[i];
+const tCur = {};   // zuletzt angezeigte Aufgabe pro Teil (Lehrperson blättert)
+function tSet(pid, i) {
+  const list = ITEMS[pid]; i = (i + list.length) % list.length; const it = list[i]; tCur[pid] = i;
   const Q = QS[pid] = freshQ(pid); Q.id = it.id;
   if (it.type === 'mc') Q.opts = shuffle(it.opts.map((t, k) => ({ t, i: k, ok: k === 0 })));
   if (it.type === 'sort') { Q.rows = shuffle(it.rows.map((r, k) => k)); Q.cats = it.keepCats ? it.cats.slice() : shuffle(it.cats); }
   if (it.type === 'gap' && it.bank) Q.bank = shuffle(BANKS[it.bank].map((_, k) => k));
   if (it.type === 'order') { do { Q.pool = shuffle(it.steps.map((_, k) => k)); } while (Q.pool.length > 1 && Q.pool.some((x, k) => x === k)); }
-  renderPart(pid); tInfo();
 }
-function tStep(d) { const pid = STATE.view; if (!ITEMS[pid]) return; const list = ITEMS[pid]; const cur = list.findIndex(it => it.id === (QS[pid] && QS[pid].id)); tShow(pid, (cur < 0 ? 0 : cur) + d); }
+function tShow(pid, i) { tSet(pid, i); renderPart(pid); tInfo(); }
+// Nach «Prüfen» und «Weiter» kommt die nächste Aufgabe der Liste (nicht eine zufällige), sobald die Lehrperson geblättert hat.
+if (typeof newQuestion === 'function') { const _nq = newQuestion; newQuestion = function (pid) { if (ITEMS[pid] && tCur[pid] != null) return tSet(pid, tCur[pid] + 1); return _nq.apply(this, arguments); }; }
+function tStep(d) { const pid = STATE.view; if (!ITEMS[pid]) return; const list = ITEMS[pid]; const cur = list.findIndex(it => it.id === (QS[pid] && QS[pid].id)); tShow(pid, (cur < 0 ? (tCur[pid] ?? -1) : cur) + d); }
 function tInfo() {
   const pid = STATE.view, bar = document.getElementById('tnav'); if (!ITEMS[pid]) { bar.style.display = 'none'; return; }
   bar.style.display = 'flex'; const list = ITEMS[pid], cur = list.findIndex(it => it.id === (QS[pid] && QS[pid].id));
