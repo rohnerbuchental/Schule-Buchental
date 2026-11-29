@@ -48,6 +48,18 @@ Viele Schülerinnen und Schüler lernen nicht gern, haben schlechte Erfahrungen 
 - Sonst **als Belohnung nach einer Etappe** oder auf der Startansicht, nie mitten in einer Aufgabe und nie neben einer Grafik, mit der man gerade arbeitet.
 - Bewegt sich nur nach Antippen, kurz (unter 2 Sekunden), dann wieder ruhig. `prefers-reduced-motion` beachten.
 
+## 1d Altes immer wieder repetieren (Wunsch Lehrperson 29.11.2026)
+
+Die Lehrperson am Word-Führerschein: «ziemlich cool, dass du das, was wir am Anfang gelernt haben, immer wieder schön repetieren lässt». Zuerst viel üben, später immer wieder kurz das Alte aufgreifen, damit es nicht verloren geht.
+
+| Was das Portal macht | Warum (Forschung) |
+|---|---|
+| Neues zuerst gründlich üben, später nur noch kurz wiederholen. | **Successive relearning:** einmal sicher lernen, dann an späteren Tagen kurz wieder abrufen. Das hält Wissen lange (Rawson & Dunlosky, 2022). |
+| Zu Beginn eines neuen Teils eine kleine Aufwärm-Aufgabe mit früherem Stoff. | **Verteiltes Üben** schlägt Büffeln (Cepeda et al., 2006). **Abrufen üben** festigt mehr als nochmals lesen (Dunlosky et al., 2013). |
+| Alter und neuer Stoff gemischt, wenn sie leicht zu verwechseln sind. | **Gemischtes Üben (Interleaving):** Lernende lernen, welche Lösung zu welcher Aufgabe passt (Rohrer, Dedrick & Stershic, 2015). |
+
+**Wann es passt:** wenn spätere Teile auf früheren aufbauen oder Fertigkeiten immer wieder gebraucht werden (Word, Grammatik, Wörter). **Wann weniger:** wenn die Teile kaum zusammenhängen; dann reicht oft eine kurze Wiederholung vor dem Test. Darum pro Thema vorschlagen, nicht immer einbauen.
+
 ## 2 Wörter lernen (Lernpfad)
 
 | So macht es das Portal | Warum (Forschung) |
@@ -152,6 +164,7 @@ Zwei Lernende sprechen fast nur Spanisch. Darum lässt sich jede Seite auf Spani
 - Norris, J. M., & Ortega, L. (2000). Effectiveness of L2 instruction: A research synthesis and quantitative meta-analysis. *Language Learning, 50*(3), 417–528.
 - Oser, F., & Spychiger, M. (2005). *Lernen ist schmerzhaft. Zur Theorie des Negativen Wissens und zur Praxis der Fehlerkultur*. Beltz.
 - Pyc, M. A., & Rawson, K. A. (2009). Testing the retrieval effort hypothesis: Does greater difficulty correctly recalling information lead to higher levels of memory? *Journal of Memory and Language, 60*(4), 437–447. https://doi.org/10.1016/j.jml.2009.01.004
+- Rohrer, D., Dedrick, R. F., & Stershic, S. (2015). Interleaved practice improves mathematics learning. *Journal of Educational Psychology, 107*(3), 900–908. https://doi.org/10.1037/edu0000001
 - Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning: How much is enough? *Journal of Experimental Psychology: General, 140*(3), 283–302.
 - Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: An underexplored but potent technique for obtaining and maintaining knowledge. *Current Directions in Psychological Science, 31*(4), 362–368. https://doi.org/10.1177/09637214221100484
 - Rolstad, K., Mahoney, K., & Glass, G. V. (2005). The big picture: A meta-analysis of program effectiveness research on English language learners. *Educational Policy, 19*(4), 572–594. https://doi.org/10.1177/0895904805278067
