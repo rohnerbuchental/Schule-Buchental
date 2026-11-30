@@ -851,7 +851,7 @@
                ['2️⃣', 'Überschrift 2', 'Ein Teil im Kapitel. <i>Die Zimmer</i>'],
                ['👉', 'So geht’s', '① In die Zeile klicken ② <b>Start</b> › Formatvorlagen ③ «Überschrift 1» anklicken.'],
                ['⇥', 'Tab-Taste', 'Links neben Q. Springt weiter: Zahlen stehen genau untereinander.']],
-        try: 'Schreib «Mein Hobby». Klick hinein. Start › Formatvorlagen › <b>Titel</b>.',
+        try: '① Neues leeres Dokument. ② Schreib <b>Mein Hobby</b>. ③ Klick in das Wort. ④ Reiter <b>Start</b> › Formatvorlagen › <b>Überschrift 1</b> (nicht sichtbar? Pfeil ▾ daneben). ⑤ Schau: Das Wort wird blau und grösser.',
         more: ['<b>Warum nicht einfach fett und gross?</b> Echte Überschriften erkennt Word: Sie stehen im <b>Navigationsbereich</b> (Ansicht › Navigationsbereich) und später im Inhaltsverzeichnis.',
                'Nie viele Leerschläge, um etwas nach rechts zu schieben: Nimm die Tab-Taste.',
                '<b>¶ (Alle anzeigen)</b> zeigt versteckte Zeichen: · = Leerschlag, → = Tab, ¶ = Enter. Gedruckt werden sie nie.'] },
@@ -1518,7 +1518,8 @@
 
     function renderPart(pid, keepFocus) {
       renderPartHead(pid);
-      if (LEARN[pid] && !STATE.intro[pid]) { $('body-' + pid).innerHTML = learnCard(pid, true); return; }
+      const intro = LEARN[pid] && !STATE.intro[pid]; ['theory-', 'reset-'].forEach(x => { const e = $(x + pid); if (e) e.classList.toggle('hidden', !!intro); });   // nicht doppelt (Lehrperson 30.11.2026)
+      if (intro) { $('body-' + pid).innerHTML = learnCard(pid, true); return; }
       const Q = curQ(pid), box = $('body-' + pid), p = PART_BY_ID[pid];
       const nextP = PARTS[PARTS.indexOf(p) + 1];
       const celebrate = (emoji, title, text, buttons, color = 'emerald') => `
