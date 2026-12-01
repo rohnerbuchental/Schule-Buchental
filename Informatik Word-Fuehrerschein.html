@@ -134,7 +134,7 @@
     <section id="view-k1" class="view hidden space-y-4">
       <div id="card-k1" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
         <div class="text-sm text-sky-800" data-l="de">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura.</div>
+        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura. ¿Word en español? Usa el nombre después de «/».</div>
         <div id="head-k1"></div>
         <div id="body-k1"></div>
       </div>
@@ -149,7 +149,7 @@
     <section id="view-k2" class="view hidden space-y-4">
       <div id="card-k2" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
         <div class="text-sm text-sky-800" data-l="de">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura.</div>
+        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura. ¿Word en español? Usa el nombre después de «/».</div>
         <div id="head-k2"></div>
         <div id="body-k2"></div>
       </div>
@@ -164,7 +164,7 @@
     <section id="view-k3" class="view hidden space-y-4">
       <div id="card-k3" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
         <div class="text-sm text-sky-800" data-l="de">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura.</div>
+        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura. ¿Word en español? Usa el nombre después de «/».</div>
         <div id="head-k3"></div>
         <div id="body-k3"></div>
       </div>
@@ -179,7 +179,7 @@
     <section id="view-k4" class="view hidden space-y-4">
       <div id="card-k4" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
         <div class="text-sm text-sky-800" data-l="de">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura.</div>
+        <div class="text-sm text-sky-800" data-l="es" lang="es">💻 <b>¿Word abierto?</b> Prueba ahí si no estás seguro o segura. ¿Word en español? Usa el nombre después de «/».</div>
         <div id="head-k4"></div>
         <div id="body-k4"></div>
       </div>
@@ -788,94 +788,100 @@
     const BANKS_ES = {};
     // ==============================================================
     // ESPAÑOL Word-Führerschein, Start bis W4 (Wunsch Lehrperson 30.11./1.12.2026)
-    // Nur eine Hilfe: Erklärungen spanisch. Alles aus Word bleibt deutsch (Menünamen, Knöpfe, Wörter in den Dokumenten,
-    // Übungsdateien, Ordner in Teams): Die Schüler haben deutsches Word. Deutsche Fachwörter einmal in Klammern.
-    // W5–W7 noch nicht (zeigen Deutsch).
+    // Nur eine Hilfe. Die Dokumente bleiben deutsch (gleiche Übungsdateien wie alle).
+    // Lehrperson 1.12.2026: Ihr Word kann deutsch ODER spanisch eingestellt sein → jeder Word-Begriff steht «Deutsch / Spanisch»
+    // (Menü, Reiter, Knöpfe, Formatvorlagen, Teams-Menüs). Tasten, die im spanischen Word anders sind, mit «o»:
+    // Speichern Ctrl + S o Ctrl + G · Suchen Ctrl + F o Ctrl + B · Ersetzen Ctrl + H o Ctrl + L · Alles markieren Ctrl + A o Ctrl + E.
+    // Knöpfe: F K U (deutsch) = N K S (spanisch). Ordner in Teams (Aufgabenbearbeitung, MI, Word, Abgabe) heissen gleich.
+    // Keine deutschen Fachwort-Klammern in Antworten und Rückmeldungen (docs/seiten.md). W5–W7 noch nicht (zeigen Deutsch).
     // ==============================================================
+    const K_S = 'Ctrl + S o Ctrl + G', K_F = 'Ctrl + F o Ctrl + B', K_H = 'Ctrl + H o Ctrl + L', K_A = 'Ctrl + A o Ctrl + E';
     Object.assign(PARTS[0], { lzEs: 'Clase W1', titleEs: 'Letra', subEs: 'Abrir la app de Word, tipo de letra, tamaño, negrita, cursiva, color' });
     Object.assign(PARTS[1], { lzEs: 'Clase W2', titleEs: 'Párrafo', subEs: 'Alinear, interlineado, viñetas, numeración' });
-    Object.assign(PARTS[2], { lzEs: 'Clase W3', titleEs: 'Títulos (Überschriften)', subEs: 'Título, Überschrift 1 y 2, tabulador' });
+    Object.assign(PARTS[2], { lzEs: 'Clase W3', titleEs: 'Títulos', subEs: '«Titel / Título», «Überschrift 1 / Título 1» y 2, tabulador' });
     Object.assign(PARTS[3], { lzEs: 'Clase W4', titleEs: 'Editar y revisar', subEs: 'Buscar y reemplazar, mover, ortografía' });
     Object.assign(STAGES[0], { labelEs: 'Elegir', introEs: 'Eliges la respuesta correcta. 💻 Abre <b>Word</b> al lado: ahí puedes probar y mirar en cualquier momento.' });
     Object.assign(STAGES[1], { labelEs: 'Completar', introEs: 'Ahora relacionas, ordenas pasos o escribes una palabra. Pruébalo en Word si no estás seguro o segura.' });
     Object.assign(STAGES[2], { labelEs: 'En Word', introEs: 'Ahora lo haces tú en tu archivo de Word. Marca cada paso.' });
-    const DL_ES = (file, name) => [`Abre en <b>Outlook</b> el correo de tu profe. En el archivo adjunto <b>Word_${file}</b>: flecha ▾ › <b>Herunterladen</b> (descargar).`, `Abre <b>Teams</b> › <b>Aufgabenbearbeitung › MI › Word</b> › <b>Hochladen</b> (subir) › <b>Word_${file}</b> de Downloads.`, `En Teams: en el archivo <b>⋯</b> › <b>Umbenennen</b> (cambiar el nombre): <b>Informatik_${name}</b>. Después <b>⋯</b> › Öffnen › <b>In App öffnen</b>: se abre en la <b>app de Word</b>, no en el navegador.`];
-    const FERTIG_ES = name => [`Pulsa <b>Ctrl + Fn + End</b> a la vez («end» está escrito pequeño en la tecla de flecha <b>→</b>, abajo a la derecha): estás al final del documento. Pulsa <b>Enter</b> y escribe una <b>frase tuya</b> en alemán: <i>Das kann ich jetzt: …</i> (Ahora sé: …). Ejemplo: <i>Das kann ich jetzt: Kapitel mit Überschrift 1 machen.</i>`, `<b>Ctrl + S</b>, cierra Word. En Teams, en <b>Informatik_${name}</b>: <b>⋯</b> › <b>Kopieren nach</b> (copiar a) › tu carpeta <b>Abgabe</b> (entrega). ¡Entregado! 👍`];
-    const ABG_HELP_ES = '¿Dónde están «Aufgabenbearbeitung» y «Abgabe»? ¿Falta la carpeta «MI» o «Word»? Hazla con + Neu › Ordner. En Teams, como te lo enseñó tu profe. Trabaja en tu propio archivo: así lo aprendes de verdad.';
-    const DL_HELP_ES = '¿No encuentras el correo? Busca «Word» en la bandeja de entrada. Si no, usa arriba el botón «¿Sin correo? Archivo aquí». ¿El archivo no está en Downloads? En el navegador, arriba a la derecha, en la flecha ⬇ › «In Ordner anzeigen» (mostrar en carpeta).';
-    const REN_HELP_ES = '¿No puedes cambiar el nombre? El archivo todavía está abierto: primero cierra Word. Deja «.docx» al final. ¿Word se abrió en el navegador? Arriba «Bearbeitung» ▾ › «In Desktop-App öffnen».';
-    const APP_HELP_ES = '¿Word se abrió en el navegador? Arriba a la derecha en «Bearbeitung» ▾ › «In Desktop-App öffnen». O en Teams: en el archivo ⋯ › Öffnen › In App öffnen.';
+    const DL_ES = (file, name) => [`Abre en <b>Outlook</b> el correo de tu profe. En el archivo adjunto <b>Word_${file}</b>: flecha ▾ › <b>Herunterladen / Descargar</b>.`, `Abre <b>Teams</b> › <b>Aufgabenbearbeitung › MI › Word</b> › <b>Hochladen / Cargar</b> › <b>Word_${file}</b> de Downloads.`, `En Teams: en el archivo <b>⋯</b> › <b>Umbenennen / Cambiar nombre</b>: <b>Informatik_${name}</b>. Después <b>⋯</b> › Öffnen / Abrir › <b>In App öffnen / Abrir en la aplicación</b>: se abre en la <b>app de Word</b>, no en el navegador (programa de internet, por ejemplo Edge).`];
+    const FERTIG_ES = name => [`Pulsa <b>Ctrl + Fn + End</b> a la vez («end» está escrito pequeño en la tecla de flecha <b>→</b>, abajo a la derecha): estás al final del documento. Pulsa <b>Enter</b> y escribe una <b>frase tuya</b> en alemán: <i>Das kann ich jetzt: …</i> (Ahora sé: …). Ejemplo: <i>Das kann ich jetzt: Kapitel mit Überschrift 1 machen.</i>`, `Guarda (<b>${K_S}</b>), cierra Word. En Teams, en <b>Informatik_${name}</b>: <b>⋯</b> › <b>Kopieren nach / Copiar en</b> › tu carpeta <b>Abgabe</b> (entrega). ¡Entregado! 👍`];
+    const ABG_HELP_ES = '¿Dónde están «Aufgabenbearbeitung» y «Abgabe»? ¿Falta la carpeta «MI» o «Word»? Hazla con «+ Neu / + Nuevo» › «Ordner / Carpeta». En Teams, como te lo enseñó tu profe. Trabaja en tu propio archivo: así lo aprendes de verdad.';
+    const DL_HELP_ES = '¿No encuentras el correo? Busca «Word» en la bandeja de entrada. Si no, usa arriba el botón «¿Sin correo? Archivo aquí». ¿El archivo no está en Downloads? En el navegador, arriba a la derecha, en la flecha ⬇ › «In Ordner anzeigen / Mostrar en carpeta».';
+    const REN_HELP_ES = '¿No puedes cambiar el nombre? El archivo todavía está abierto: primero cierra Word. Deja «.docx» al final. ¿Word se abrió en el navegador? Arriba «Bearbeitung / Edición» ▾ › «In Desktop-App öffnen / Abrir en la aplicación de escritorio».';
+    const APP_HELP_ES = '¿Word se abrió en el navegador? Arriba a la derecha en «Bearbeitung / Edición» ▾ › «In Desktop-App öffnen / Abrir en la aplicación de escritorio». O en Teams: en el archivo ⋯ › Öffnen / Abrir › In App öffnen / Abrir en la aplicación.';
     const AUF_HELP_ES = '¿Olvidaste cómo se hace? Toca «📖 Explicado en breve» o practica otra vez en las partes anteriores.';
+    const WES_HELP_ES = '¿Tu Word está en español? Busca el nombre después de «/». Los botones son N K S en vez de F K U.';
     const LINK_ES = '📥 ¿Sin correo? Archivo aquí';
     const ITEMS_WORD_ES = {
-      // ---------- W1: Letra (Schrift) ----------
+      // ---------- W1: Letra ----------
       w1_app: { qEs: 'Word se abrió en el navegador (programa de internet, por ejemplo Edge). ¿En qué lo notas?',
-        optsEs: ['Arriba está la barra de direcciones del navegador', 'Arriba está el nombre del archivo', 'Está la pestaña «Start»', 'El texto es negro'],
+        optsEs: ['Arriba está la barra de direcciones del navegador', 'Arriba está el nombre del archivo', 'Está la pestaña «Start / Inicio»', 'El texto es negro'],
         whyNotEs: [null, 'El nombre se ve en los dos.', 'La cinta de opciones está en los dos.', 'El texto es negro en los dos.'],
-        tipEs: '¿Qué hay solo en el navegador?', whyEs: 'En el navegador ves la barra de direcciones. Entonces: «In Desktop-App öffnen». En la app están todos los botones.' },
-      w1_ort: { qEs: '¿Dónde guardas tus archivos de Word del Word-Führerschein (carné de Word)?',
+        tipEs: '¿Qué hay solo en el navegador?', whyEs: 'En el navegador ves la barra de direcciones. Entonces: «In Desktop-App öffnen / Abrir en la aplicación de escritorio». En la app están todos los botones.' },
+      w1_ort: { qEs: '¿Dónde guardas tus archivos de Word del carné de Word?',
         optsEs: ['En Teams, en «Aufgabenbearbeitung › MI › Word»', 'En la carpeta Downloads', 'En el escritorio', 'En la papelera'],
         whyNotEs: [null, 'Ahí llega mezclado todo lo que descargas.', 'Ahí tu profe no lo ve.', 'Ahí se borra.'],
-        tipEs: 'Tu profe tiene que ver en qué trabajas.', whyEs: 'En Teams, en «Aufgabenbearbeitung › MI › Word». ¿Terminaste? Entonces copias el archivo a «Abgabe» (entrega).' },
+        tipEs: 'Tu profe tiene que ver en qué trabajas.', whyEs: 'En Teams, en «Aufgabenbearbeitung › MI › Word». ¿Terminaste? Entonces copias el archivo a «Abgabe».' },
       w1_name: { qEs: 'Descargas «Word_W1_Rheinfall». ¿Qué nombre nuevo le pones?',
         whyNotEs: [null, 'Más tarde no sabrás qué hay dentro.', '¿Cuál es entonces el correcto?', 'Nadie entiende eso.'],
         tipEs: 'Un buen nombre dice la asignatura y el tema.', whyEs: 'Asignatura_Tema: Informatik_Rheinfall.' },
       w1_mark: { qEs: 'Quieres cambiar una palabra. ¿Qué haces primero?',
-        optsEs: ['Marcar (seleccionar) la palabra', 'Hacer clic en «Speichern» (guardar)', 'Borrar la palabra', 'Abrir Word otra vez'],
+        optsEs: ['Marcar (seleccionar) la palabra', 'Hacer clic en «Speichern / Guardar»', 'Borrar la palabra', 'Abrir Word otra vez'],
         whyNotEs: [null, 'Eso solo guarda.', 'Entonces ya no está.', 'Eso no ayuda.'],
         tipEs: 'Word tiene que saber qué palabra quieres decir.', whyEs: 'Primero marcar, después cambiar.' },
       w1_doppel: { qEs: '¿Cómo marcas una sola palabra lo más rápido posible?',
-        optsEs: ['Doble clic en la palabra', 'Un clic', 'Ctrl + A', 'Clic derecho'],
+        optsEs: ['Doble clic en la palabra', 'Un clic', K_A, 'Clic derecho'],
         whyNotEs: [null, 'Entonces solo parpadea la rayita en la palabra.', 'Eso marca todo el texto.', 'Eso abre un menú.'],
-        tipEs: 'Dos veces rápido, una después de otra …', whyEs: 'Doble clic marca una palabra. Ctrl + A marca todo.' },
-      w1_art: { qEs: '¿Dónde cambias el tipo de letra (Schriftart)?',
-        optsEs: ['En el campo con «Arial»', 'En el campo con «12»', 'En el botón F', 'En el botón A'],
-        whyNotEs: [null, 'El número es el tamaño.', 'F pone negrita.', 'A cambia el color.'],
+        tipEs: 'Dos veces rápido, una después de otra …', whyEs: `Doble clic marca una palabra. ${K_A} marca todo.` },
+      w1_art: { qEs: '¿Dónde cambias el tipo de letra?',
+        optsEs: ['En el campo con «Arial»', 'En el campo con «12»', 'En el botón F / N', 'En el botón A'],
+        whyNotEs: [null, 'El número es el tamaño.', 'F / N pone negrita.', 'A cambia el color.'],
         tipEs: 'Arial, Calibri, Times: son nombres de letras.', whyEs: '«Arial» es el nombre de la letra. Ahí eliges otra.' },
       w1_grad: { qEs: 'Quieres la letra más grande. ¿Dónde haces clic?',
-        optsEs: ['En el campo con «12»', 'En el campo con «Arial»', 'En el botón K', 'En el botón U'],
-        whyNotEs: [null, 'Ahí eliges el tipo de letra.', 'K pone la letra inclinada.', 'U subraya.'],
+        optsEs: ['En el campo con «12»', 'En el campo con «Arial»', 'En el botón K', 'En el botón U / S'],
+        whyNotEs: [null, 'Ahí eliges el tipo de letra.', 'K pone la letra inclinada.', 'U / S subraya.'],
         tipEs: 'El tamaño es un número.', whyEs: 'El número es el tamaño de letra. Número más alto = letra más grande.' },
-      w1_kursiv: { qEs: '¿Qué botón pone la letra inclinada (cursiva, en alemán «kursiv»)?',
-        whyNotEs: [null, 'F pone negrita.', 'U subraya.', 'A cambia el color.'],
-        tipEs: '¿Con qué letra empieza «kursiv»?', whyEs: 'K de «kursiv»: cursiva.' },
+      w1_kursiv: { qEs: '¿Qué botón pone la letra inclinada (cursiva)?',
+        optsEs: ['K', 'F / N', 'U / S', 'A'],
+        whyNotEs: [null, 'F / N pone negrita.', 'U / S subraya.', 'A cambia el color.'],
+        tipEs: 'En alemán se dice «kursiv», en español «cursiva». ¿Con qué letra empiezan las dos?', whyEs: 'K de «kursiv» y de «cursiva».' },
       w1_marker: { qEs: 'Una palabra tiene que tener fondo amarillo, como con un marcador amarillo. ¿Qué botón usas?',
-        optsEs: ['ab con la raya amarilla', 'A con la raya roja', 'F', 'U'],
-        whyNotEs: [null, 'Eso colorea solo las letras, no el fondo.', 'F pone negrita.', 'U subraya.'],
+        optsEs: ['ab con la raya amarilla', 'A con la raya roja', 'F / N', 'U / S'],
+        whyNotEs: [null, 'Eso colorea solo las letras, no el fondo.', 'F / N pone negrita.', 'U / S subraya.'],
         tipEs: 'Un botón colorea las letras, otro el fondo. ¿Cuál parece un marcador amarillo?', whyEs: 'El resaltador (ab, raya amarilla) colorea el fondo.' },
       w1_zurueck: { qEs: '¡Uy! Sin querer borraste todo el texto. ¿Qué ayuda enseguida?',
-        optsEs: ['Ctrl + Z', 'Ctrl + S', 'Ctrl + A', 'Cerrar Word'],
+        optsEs: ['Ctrl + Z', K_S, K_A, 'Cerrar Word'],
         whyNotEs: [null, 'Eso guarda el texto vacío.', 'Eso solo marca todo.', 'Entonces quizá se pierde para siempre.'],
         tipEs: 'Hay una tecla que deshace el último paso.', whyEs: 'Ctrl + Z deshace. Sin ningún estrés.' },
       w1_sort: { qEs: '¿Qué hace cada botón? Relaciona.',
-        rowsEs: ['F', 'K', 'U', 'A (raya roja)', 'ab (raya amarilla)'],
+        rowsEs: ['F / N', 'K', 'U / S', 'A (raya roja)', 'ab (raya amarilla)'],
         catsEs: ['negrita', 'cursiva (inclinada)', 'subrayado', 'color de letra', 'resaltador (fondo)', 'más grande'],
-        tipEs: 'F, K, U son las primeras letras de las palabras en alemán: fett, kursiv, unterstrichen. El rotulador pinta el fondo.' },
+        tipEs: 'Son las primeras letras de las palabras: N de negrita, K de cursiva, S de subrayado (en alemán: F de fett, K de kursiv, U de unterstrichen). El marcador pinta el fondo.' },
       w1_order: { qEs: 'Pones el título en rojo. Ordena los pasos.',
         stepsEs: ['Marcar el título', 'En la A, hacer clic en la flechita ▾', 'Elegir rojo', 'Hacer clic en cualquier parte del texto: la marca desaparece'],
         tipEs: 'Primero Word tiene que saber qué se pone rojo.' },
       w1_gap: { textEs: 'En la cinta de opciones dice «Arial» y «12». El número 12 es el ___ de letra.',
-        aEs: ['tamaño', 'tamaño de letra', 'Schriftgrösse', 'Schriftgröße', 'Grösse', 'Schriftgrad'], tipEs: 'Cuanto más alto el número, más grande la letra.', whyEs: '12 es el tamaño de letra.' },
+        aEs: ['tamaño', 'tamaño de letra', 'tamaño de fuente', 'Schriftgrösse', 'Schriftgröße', 'Grösse', 'Schriftgrad'], tipEs: 'Cuanto más alto el número, más grande la letra.', whyEs: '12 es el tamaño de letra.' },
       w1_m1: { qEs: 'Misión W1.1: Traer el archivo y guardarlo', linkTextEs: LINK_ES,
-        stepsEs: ['Abre <b>Teams</b> › tu carpeta <b>Aufgabenbearbeitung</b>. Haz una carpeta nueva <b>MI</b> (+ Neu › Ordner). Abre MI y haz dentro la carpeta <b>Word</b>.', ...DL_ES('W1_Rheinfall', 'Rheinfall'), `Mira arriba: ¿<b>no</b> ves la barra de direcciones del navegador? Entonces estás en la app de Word. 👍`],
+        stepsEs: ['Abre <b>Teams</b> › tu carpeta <b>Aufgabenbearbeitung</b>. Haz una carpeta nueva <b>MI</b> (<b>+ Neu / + Nuevo</b> › <b>Ordner / Carpeta</b>). Abre MI y haz dentro la carpeta <b>Word</b>.', ...DL_ES('W1_Rheinfall', 'Rheinfall'), `Mira arriba: ¿<b>no</b> ves la barra de direcciones del navegador? Entonces estás en la app de Word. 👍`],
         helpEs: [DL_HELP_ES, REN_HELP_ES, APP_HELP_ES, ABG_HELP_ES],
         proofEs: 'En «Aufgabenbearbeitung › MI › Word» está «Informatik_Rheinfall». Está abierto en la app de Word.' },
       w1_m2: { qEs: 'Misión W1.2: Título y números',
-        stepsEs: ['Título «Der Rheinfall»: letra <b>Georgia</b>, tamaño <b>24</b>, <b>negrita</b>.', 'En el texto hay <b>5 números</b>. Pon los 5 en <b>negrita</b> (doble clic en el número, después F).', 'En la primera frase: pon «Rheinfall» y «Europa» en <b>cursiva</b> y <b>subrayado</b>.', 'Resalta en <b>amarillo</b> la frase «Mit dem Schiff kann man bis zum grossen Felsen in der Mitte fahren.» (resaltador ab).', 'Resalta también en <b>amarillo</b> la última frase «Im Sommer gibt es am Abend ein grosses Feuerwerk.».', 'Guarda con <b>Ctrl + S</b>.'],
-        helpEs: ['Marcar una frase entera: pon el cursor delante de la primera palabra, mantén pulsado y arrastra hasta el punto.', '¿Te equivocaste? Ctrl + Z deshace el último paso.', 'Los 5 números: 150, 23, 600 000, 80, 1.'],
+        stepsEs: ['Título «Der Rheinfall»: letra <b>Georgia</b>, tamaño <b>24</b>, <b>negrita</b>.', 'En el texto hay <b>5 números</b>. Pon los 5 en <b>negrita</b> (doble clic en el número, después F / N).', 'En la primera frase: pon «Rheinfall» y «Europa» en <b>cursiva</b> y <b>subrayado</b>.', 'Resalta en <b>amarillo</b> la frase «Mit dem Schiff kann man bis zum grossen Felsen in der Mitte fahren.» (resaltador ab).', 'Resalta también en <b>amarillo</b> la última frase «Im Sommer gibt es am Abend ein grosses Feuerwerk.».', `Guarda con <b>${K_S}</b>.`],
+        helpEs: ['Marcar una frase entera: pon el cursor delante de la primera palabra, mantén pulsado y arrastra hasta el punto.', '¿Te equivocaste? Ctrl + Z deshace el último paso.', 'Los 5 números: 150, 23, 600 000, 80, 1.', WES_HELP_ES],
         proofEs: 'Título grande y en negrita, 5 números en negrita, 2 palabras en cursiva y subrayadas, 2 frases en amarillo.' },
       w1_m3: { qEs: 'Misión W1.3: Otra vez, en el mismo texto',
-        stepsEs: ['En el texto hay <b>5 nombres de lugares</b>: Schaffhausen, Neuhausen, Laufen, Bodensee, Zürich. Pon los 5 en <b>cursiva</b> y <b>subrayado</b>.', 'Dale al título el color <b>azul oscuro</b> (Dunkelblau).', 'El último párrafo empieza con «Jedes Jahr …». Ahí dale a la 1.ª frase el color <b>azul</b> (Blau), a la 2.ª <b>verde</b> (Grün) y a la 3.ª <b>lila</b> (Lila).', 'En la frase «Der Wasserfall ist etwa 150 Meter breit …»: pon la palabra «Wasserfall» en <b>negrita</b> y de color <b>rojo</b> (Rot). Pon también «Feuerwerk» de la última frase en <b>negrita</b>.', ...FERTIG_ES('Rheinfall')],
-        helpEs: [ABG_HELP_ES, '¿Olvidaste cómo se hace? Toca «📖 Explicado en breve».', '¿Word ya no está abierto? Teams › Aufgabenbearbeitung › MI › Word › ⋯ › In App öffnen.'],
+        stepsEs: ['En el texto hay <b>5 nombres de lugares</b>: Schaffhausen, Neuhausen, Laufen, Bodensee, Zürich. Pon los 5 en <b>cursiva</b> y <b>subrayado</b>.', 'Dale al título el color <b>azul oscuro</b>.', 'El último párrafo empieza con «Jedes Jahr …». Ahí dale a la 1.ª frase el color <b>azul</b>, a la 2.ª <b>verde</b> y a la 3.ª <b>lila</b>.', 'En la frase «Der Wasserfall ist etwa 150 Meter breit …»: pon la palabra «Wasserfall» en <b>negrita</b> y de color <b>rojo</b>. Pon también «Feuerwerk» de la última frase en <b>negrita</b>.', ...FERTIG_ES('Rheinfall')],
+        helpEs: [ABG_HELP_ES, '¿Olvidaste cómo se hace? Toca «📖 Explicado en breve».', '¿Word ya no está abierto? Teams › Aufgabenbearbeitung › MI › Word › ⋯ › In App öffnen / Abrir en la aplicación.'],
         proofEs: 'Lugares en cursiva y subrayados, título de color, último párrafo de colores, «Wasserfall» en rojo. El archivo está en «Abgabe».' },
-      // ---------- W2: Párrafo (Absatz) ----------
-      w2_zentr: { qEs: '¿Qué texto está centrado (zentriert)?', rightEs: 'la hoja donde todas las líneas están en el medio',
+      // ---------- W2: Párrafo ----------
+      w2_zentr: { qEs: '¿Qué texto está centrado?', rightEs: 'la hoja donde todas las líneas están en el medio',
         whyNotEs: [null, 'Aquí todas las líneas empiezan a la izquierda.', 'Aquí todas las líneas son igual de largas: justificado.'],
         tipEs: 'Centrado = en el medio. Mira dónde empiezan las líneas.', whyEs: 'Centrado: cada línea está en el medio. Bueno para títulos.' },
-      w2_block: { qEs: '¿En qué texto todas las líneas terminan rectas a la izquierda Y a la derecha (justificado, Blocksatz)?', rightEs: 'la hoja donde todas las líneas terminan rectas a la izquierda y a la derecha (justificado)',
+      w2_block: { qEs: '¿En qué texto todas las líneas terminan rectas a la izquierda Y a la derecha (justificado)?', rightEs: 'la hoja donde todas las líneas terminan rectas a la izquierda y a la derecha (justificado)',
         whyNotEs: [null, 'Aquí el borde derecho no es igual.', 'Aquí el texto está en el medio.'],
         tipEs: 'El justificado parece un bloque, como en un periódico.', whyEs: 'Justificado: todas las líneas son igual de largas, solo la última no.' },
-      w2_was: { qEs: '¿Qué es el interlineado (Zeilenabstand)?',
+      w2_was: { qEs: '¿Qué es el interlineado?',
         optsEs: ['El espacio entre dos líneas', 'El espacio entre dos letras', 'El margen a la izquierda y a la derecha', 'El tamaño de la letra'],
         whyNotEs: [null, 'Se trata de líneas, no de letras.', 'Eso es el margen de la página.', 'Eso es el tamaño de letra.'],
         tipEs: 'La palabra lo dice: espacio entre …', whyEs: 'Interlineado = espacio entre las líneas.' },
@@ -883,92 +889,95 @@
         whyNotEs: [null, 'Hay otra con más espacio.', 'Ahí las líneas están juntas.'],
         tipEs: 'Mira dónde hay más blanco entre las líneas.', whyEs: 'Interlineado grande = mucho espacio entre las líneas.' },
       w2_aufz: { qEs: 'En una receta los pasos son importantes: primero, después, luego. ¿Qué lista va bien?',
-        optsEs: ['Numeración (1. 2. 3.)', 'Viñetas (lista con puntos)', 'Ninguna lista', 'Una tabla'],
+        optsEs: ['«Nummerierung / Numeración» (1. 2. 3.)', '«Aufzählungszeichen / Viñetas» (puntos)', 'Ninguna lista', 'Una tabla'],
         whyNotEs: [null, 'Los puntos no muestran el orden.', 'Con una lista encuentras más rápido el paso siguiente.', 'Para un orden no hace falta una tabla.'],
         tipEs: '¿Qué te muestra qué paso va primero?', whyEs: 'El orden es importante = numeración. No es importante (por ejemplo los ingredientes) = viñetas.' },
       w2_pinsel: { qEs: 'Una palabra ya está roja y en negrita. Otra palabra tiene que verse exactamente igual. ¿Qué botón ayuda?',
-        optsEs: ['El pincel «Format übertragen» (copiar formato)', 'Ctrl + Z', 'El botón U', 'Interlineado'],
-        whyNotEs: [null, 'Eso deshace.', 'U solo subraya.', 'Eso es el espacio entre las líneas.'],
+        optsEs: ['El pincel «Format übertragen / Copiar formato»', 'Ctrl + Z', 'El botón U / S', 'El interlineado'],
+        whyNotEs: [null, 'Eso deshace.', 'U / S solo subraya.', 'Eso es el espacio entre las líneas.'],
         tipEs: '¿Con qué herramienta se pinta algo?', whyEs: 'Copiar formato: clic en la palabra bonita, pincel, después pasa por encima de la otra palabra.' },
       w2_sort: { qEs: '¿Qué necesitas para qué? Relaciona.',
         rowsEs: ['Título en el medio', 'Más espacio entre las líneas', 'Ingredientes para un pastel', 'Pasos que vienen uno después de otro'],
-        catsEs: ['«Zentriert»', 'interlineado', 'viñetas', 'numeración', 'barra espaciadora'],
+        catsEs: ['«Zentriert / Centrar»', 'interlineado', 'viñetas', 'numeración', 'barra espaciadora'],
         tipEs: 'El orden es importante: números. El orden da igual: puntos.' },
       w2_order: { qEs: 'Pones todo el texto con interlineado 1,5. Ordena los pasos.',
-        stepsEs: ['Pulsar Ctrl + A (marcar todo)', 'En la pestaña «Start», clic en el botón «Zeilen- und Absatzabstand» (interlineado)', 'Elegir 1,5'],
+        stepsEs: [`Pulsar ${K_A} (marcar todo)`, 'En la pestaña «Start / Inicio», clic en el botón «Zeilen- und Absatzabstand / Espaciado entre líneas y párrafos»', 'Elegir 1,5'],
         tipEs: 'Primero Word tiene que saber qué texto quieres decir.' },
       w2_gap: { textEs: 'Una lista con 1. 2. 3. se llama ___.',
         aEs: ['numeración', 'numeracion', 'lista numerada', 'Nummerierung', 'Nummerieren', 'nummerierte Liste'], tipEs: 'Viene de «número».', whyEs: 'Numeración.' },
       w2_m1: { qEs: 'Misión W2.1: Calentamiento', linkTextEs: LINK_ES,
-        stepsEs: [...DL_ES('W2_Rezept', 'Rezept'), 'Título «Schoggikuchen»: letra <b>Comic Sans MS</b>, tamaño <b>26</b>, <b>negrita</b>, color <b>rojo oscuro</b> (Dunkelrot).', 'Pon «180 Grad», «25 Minuten» y «10 Minuten» en <b>negrita</b>. Resalta «Achtung, heiss!» en <b>amarillo</b>. Ctrl + S.'],
+        stepsEs: [...DL_ES('W2_Rezept', 'Rezept'), 'Título «Schoggikuchen»: letra <b>Comic Sans MS</b>, tamaño <b>26</b>, <b>negrita</b>, color <b>rojo oscuro</b>.', `Pon «180 Grad», «25 Minuten» y «10 Minuten» en <b>negrita</b>. Resalta «Achtung, heiss!» en <b>amarillo</b>. Guarda (${K_S}).`],
         helpEs: [DL_HELP_ES, REN_HELP_ES, APP_HELP_ES, AUF_HELP_ES],
         proofEs: '«Informatik_Rezept» está en MI › Word. Título con formato, 3 partes en negrita, una en amarillo.' },
       w2_m2: { qEs: 'Misión W2.2: Alinear e interlineado',
-        stepsEs: ['Haz clic en el título. Start › <b>Zentriert</b> (centrado).', 'En la receta hay <b>3 párrafos largos</b>: arriba «Ein einfacher Kuchen …», debajo de «So geht’s» y debajo de «Tipp». Pon los 3 en <b>Blocksatz</b> (justificado).', 'Ctrl + A, después <b>interlineado 1,5</b>.', 'En el título prueba también <b>rechtsbündig</b> (a la derecha). Después otra vez <b>zentriert</b>. Ctrl + S.'],
-        helpEs: ['Los botones para alinear están en la pestaña «Start», grupo «Absatz»: 4 botones pequeños con rayas.', 'El botón del interlineado tiene líneas y dos flechas ↕.'],
+        stepsEs: ['Haz clic en el título. «Start / Inicio» › <b>Zentriert / Centrar</b>.', 'En la receta hay <b>3 párrafos largos</b>: arriba «Ein einfacher Kuchen …», debajo de «So geht’s» y debajo de «Tipp». Pon los 3 en <b>Blocksatz / Justificar</b>.', `${K_A}, después <b>interlineado 1,5</b>.`, `En el título prueba también <b>Rechtsbündig / Alinear a la derecha</b>. Después otra vez <b>Zentriert / Centrar</b>. Guarda (${K_S}).`],
+        helpEs: ['Los botones para alinear están en la pestaña «Start / Inicio», grupo «Absatz / Párrafo»: 4 botones pequeños con rayas.', 'El botón del interlineado tiene líneas y dos flechas ↕.'],
         proofEs: 'Título en el medio, 3 párrafos como bloque, más espacio entre las líneas.' },
       w2_m3: { qEs: 'Misión W2.3: Listas',
-        stepsEs: ['Marca los <b>6 ingredientes</b> (de «200 g Schokolade» a «1 Prise Salz»). Start › <b>Aufzählungszeichen</b> (viñetas, puntos).', 'Marca los <b>6 pasos</b> debajo de «So geht’s» (de «Den Ofen …» a «25 Minuten backen.»). Start › <b>Nummerierung</b> (1. 2. 3.).', 'Abajo del todo, en «Verzieren», hay 3 cosas. Haz también con ellas una lista con <b>viñetas</b> (Aufzählung).', 'Ctrl + S.'],
-        helpEs: ['Los botones para listas están en la pestaña «Start», arriba a la izquierda en el grupo «Absatz».', 'Marca solo las líneas que van en la lista, no el párrafo de arriba.'],
+        stepsEs: ['Marca los <b>6 ingredientes</b> (de «200 g Schokolade» a «1 Prise Salz»). «Start / Inicio» › <b>Aufzählungszeichen / Viñetas</b> (puntos).', 'Marca los <b>6 pasos</b> debajo de «So geht’s» (de «Den Ofen …» a «25 Minuten backen.»). «Start / Inicio» › <b>Nummerierung / Numeración</b> (1. 2. 3.).', 'Abajo del todo, en «Verzieren», hay 3 cosas. Haz también con ellas una lista con <b>viñetas</b>.', `Guarda (${K_S}).`],
+        helpEs: ['Los botones para listas están en la pestaña «Start / Inicio», arriba a la izquierda en el grupo «Absatz / Párrafo».', 'Marca solo las líneas que van en la lista, no el párrafo de arriba.'],
         proofEs: 'Ingredientes y «Verzieren» con puntos, pasos con 1. a 6.' },
       w2_m4: { qEs: 'Misión W2.4: Otra vez, en la misma receta',
-        stepsEs: ['La receta tiene <b>4 subtítulos</b>: Zutaten, So geht’s, Tipp, Verzieren. Pon «Zutaten» en <b>negrita</b>, color <b>azul</b> (Blau), tamaño <b>16</b>.', 'Haz clic en «Zutaten». <b>Doble clic</b> en el <b>pincel</b> y pasa por «So geht’s», «Tipp» y «Verzieren». Después Esc.', 'Debajo de «Tipp» hay <b>3 pasos</b> (de «Den Kuchen aus dem Ofen …» a «In 8 Stücke schneiden.»). Haz con ellos una <b>numeración</b>.', 'El párrafo «Du kannst den Kuchen schön verzieren …»: <b>Blocksatz</b>. Abajo del todo «En Guete!»: <b>zentriert</b>, tamaño <b>20</b>, <b>negrita</b>.', 'Haz clic en el párrafo debajo de «Tipp». Pon solo ahí el <b>interlineado 2,0</b>.', 'Haz clic en «Achtung, heiss!» (amarillo). Haz clic <b>una vez</b> en el <b>pincel</b> y pasa por «Den Ofen nur mit Topflappen anfassen.»: ahora también esta frase está amarilla.', ...FERTIG_ES('Rezept')],
-        helpEs: [ABG_HELP_ES, AUF_HELP_ES, '¿No encuentras el pincel? Pestaña «Start», a la izquierda del todo, debajo de «Einfügen».'],
+        stepsEs: ['La receta tiene <b>4 subtítulos</b>: Zutaten, So geht’s, Tipp, Verzieren. Pon «Zutaten» en <b>negrita</b>, color <b>azul</b>, tamaño <b>16</b>.', 'Haz clic en «Zutaten». <b>Doble clic</b> en el <b>pincel</b> (Format übertragen / Copiar formato) y pasa por «So geht’s», «Tipp» y «Verzieren». Después Esc.', 'Debajo de «Tipp» hay <b>3 pasos</b> (de «Den Kuchen aus dem Ofen …» a «In 8 Stücke schneiden.»). Haz con ellos una <b>numeración</b>.', 'El párrafo «Du kannst den Kuchen schön verzieren …»: <b>Blocksatz / Justificar</b>. Abajo del todo «En Guete!»: <b>Zentriert / Centrar</b>, tamaño <b>20</b>, <b>negrita</b>.', 'Haz clic en el párrafo debajo de «Tipp». Pon solo ahí el <b>interlineado 2,0</b>.', 'Haz clic en «Achtung, heiss!» (amarillo). Haz clic <b>una vez</b> en el <b>pincel</b> y pasa por «Den Ofen nur mit Topflappen anfassen.»: ahora también esta frase está amarilla.', ...FERTIG_ES('Rezept')],
+        helpEs: [ABG_HELP_ES, AUF_HELP_ES, '¿No encuentras el pincel? Pestaña «Start / Inicio», a la izquierda del todo, debajo de «Einfügen / Pegar».'],
         proofEs: '4 subtítulos iguales, «Tipp» con 1. 2. 3., «En Guete!» en el medio. El archivo está en «Abgabe».' },
-      // ---------- W3: Títulos (Überschriften) y tabulador ----------
-      w3_titel: { qEs: 'Arriba del todo está el nombre de tu trabajo de proyecto: «Unser Klassenlager». ¿Qué estilo (Formatvorlage) va bien?',
+      // ---------- W3: Títulos y tabulador ----------
+      w3_titel: { qEs: 'Arriba del todo está el nombre de tu trabajo de proyecto: «Unser Klassenlager». ¿Qué estilo va bien?',
+        optsEs: ['Titel / Título', 'Überschrift 2 / Título 2', 'Standard / Normal', 'Aufzählung / Viñetas'],
         whyNotEs: [null, 'Eso es para una parte dentro de un capítulo.', 'Entonces es texto normal.', 'Eso es una lista, no un estilo para títulos.'],
-        tipEs: 'El nombre de todo el trabajo sale solo una vez, arriba del todo.', whyEs: '«Titel» = nombre de todo el trabajo. Capítulo = «Überschrift 1».' },
-      w3_wo: { qEs: '¿Dónde encuentras «Überschrift 1» (título 1)?',
+        tipEs: 'El nombre de todo el trabajo sale solo una vez, arriba del todo.', whyEs: '«Titel / Título» = nombre de todo el trabajo. Capítulo = «Überschrift 1 / Título 1».' },
+      w3_wo: { qEs: '¿Dónde encuentras «Überschrift 1 / Título 1»?',
+        optsEs: ['Start / Inicio › Formatvorlagen / Estilos', 'Einfügen / Insertar › Bilder / Imágenes', 'Layout / Disposición › Ausrichtung / Orientación', 'Datei / Archivo › Drucken / Imprimir'],
         whyNotEs: [null, 'Ahí insertas imágenes.', 'Eso gira la página.', 'Eso imprime.'],
-        tipEs: 'Está en la misma pestaña que negrita y cursiva.', whyEs: 'Pestaña «Start», a la derecha, en los estilos.' },
+        tipEs: 'Está en la misma pestaña que negrita y cursiva.', whyEs: 'Pestaña «Start / Inicio», a la derecha, en los estilos.' },
       w3_ue2: { qEs: 'Tu trabajo de proyecto tiene el capítulo «Das Haus» (la casa). Dentro está la parte «Die Zimmer» (las habitaciones). ¿Qué título le das a «Die Zimmer»?',
+        optsEs: ['Überschrift 2 / Título 2', 'Überschrift 1 / Título 1', 'Titel / Título', 'Standard / Normal'],
         whyNotEs: [null, 'Eso es para los capítulos mismos.', 'Eso es solo para el título de arriba del todo.', 'Entonces es texto normal.'],
-        tipEs: '«Die Zimmer» es una parte dentro del capítulo, un nivel más abajo.', whyEs: 'Capítulo = «Überschrift 1», parte dentro del capítulo = «Überschrift 2».' },
+        tipEs: '«Die Zimmer» es una parte dentro del capítulo, un nivel más abajo.', whyEs: 'Capítulo = «Überschrift 1 / Título 1», parte dentro del capítulo = «Überschrift 2 / Título 2».' },
       w3_tab: { qEs: 'En una lista los números tienen que estar exactamente uno debajo del otro. ¿Qué pulsas entre la palabra y el número?',
         optsEs: ['La tecla Tab ⇥', 'Muchas veces la barra espaciadora', 'Enter', 'Ctrl + Z'],
         whyNotEs: [null, 'Así los números casi nunca quedan exactamente uno debajo del otro.', 'Entonces el número va a la línea siguiente.', 'Eso deshace.'],
         tipEs: 'La tecla a la izquierda de la Q, con dos flechas.', whyEs: 'La tecla Tab salta al siguiente tope de tabulación. Así todo queda exactamente uno debajo del otro.' },
       w3_zeichen: { qEs: 'Quieres ver dónde hay espacios y tabs. ¿Qué botón los muestra?',
-        optsEs: ['¶ (Alle anzeigen, mostrar todo)', 'F', 'Ctrl + P', 'Zoom'],
-        whyNotEs: [null, 'F pone negrita.', 'Eso imprime.', 'Eso solo lo hace más grande.'],
+        optsEs: ['¶ «Alle anzeigen / Mostrar todo»', 'F / N', 'Ctrl + P', 'Zoom'],
+        whyNotEs: [null, 'F / N pone negrita.', 'Eso imprime.', 'Eso solo lo hace más grande.'],
         tipEs: 'El botón parece una P al revés.', whyEs: '¶ muestra signos escondidos: · es un espacio, → es un tab. No se imprimen.' },
       w3_sort: { qEs: '¿Qué necesitas para qué? Relaciona.',
         rowsEs: ['Nombre de todo el trabajo, arriba del todo', 'Título de un capítulo', 'Parte dentro de un capítulo', 'Números en una lista exactamente uno debajo del otro'],
-        catsEs: ['«Titel»', '«Überschrift 1»', '«Überschrift 2»', 'tecla Tab', 'barra espaciadora'],
-        tipEs: '«Titel» es el nivel más grande, después el capítulo, después la parte.' },
+        catsEs: ['«Titel / Título»', '«Überschrift 1 / Título 1»', '«Überschrift 2 / Título 2»', 'tecla Tab', 'barra espaciadora'],
+        tipEs: '«Titel / Título» es el nivel más grande, después el capítulo, después la parte.' },
       w3_order: { qEs: 'La línea «Einleitung» (introducción) tiene que ser un título. Ordena los pasos.',
-        stepsEs: ['Hacer clic en la línea «Einleitung»', 'Abrir la pestaña «Start»', 'En los estilos (Formatvorlagen), clic en «Überschrift 1»'],
+        stepsEs: ['Hacer clic en la línea «Einleitung»', 'Abrir la pestaña «Start / Inicio»', 'En «Formatvorlagen / Estilos», clic en «Überschrift 1 / Título 1»'],
         tipEs: 'Primero Word tiene que saber qué línea quieres decir.' },
       w3_gap: { textEs: 'Para que los números estén exactamente uno debajo del otro, pulsas la tecla ___.',
         aEs: ['Tab', 'tabulador', 'Tabulator', 'Tabulatortaste', 'Tabtaste'], tipEs: 'La tecla a la izquierda de la Q.', whyEs: 'La tecla Tab (tabulador).' },
       w3_m1: { qEs: 'Misión W3.1: Calentamiento', linkTextEs: LINK_ES,
-        stepsEs: [...DL_ES('W3_Projekt', 'Klassenlager'), 'En el párrafo «Einleitung», pon la palabra «Klassenlager» en <b>amarillo</b> y «eine Woche» en <b>negrita</b>.', 'El texto debajo de «Das Haus»: <b>Blocksatz</b> (justificado). Ctrl + A, <b>interlineado 1,5</b>.', 'Haz con las 3 frases debajo de «Das Programm» una lista con <b>viñetas</b> (Aufzählung). Ctrl + S.'],
+        stepsEs: [...DL_ES('W3_Projekt', 'Klassenlager'), 'En el párrafo «Einleitung», pon la palabra «Klassenlager» en <b>amarillo</b> y «eine Woche» en <b>negrita</b>.', `El texto debajo de «Das Haus»: <b>Blocksatz / Justificar</b>. ${K_A}, <b>interlineado 1,5</b>.`, `Haz con las 3 frases debajo de «Das Programm» una lista con <b>viñetas</b>. Guarda (${K_S}).`],
         helpEs: [DL_HELP_ES, REN_HELP_ES, APP_HELP_ES, AUF_HELP_ES],
         proofEs: '«Informatik_Klassenlager» está en MI › Word. Una palabra amarilla, otra en negrita, interlineado 1,5, programa con puntos.' },
       w3_m2: { qEs: 'Misión W3.2: Título y títulos de capítulo',
-        stepsEs: ['Haz clic en la primera línea «Unser Klassenlager». Start › Formatvorlagen (estilos: modelos listos para títulos y subtítulos) › <b>Titel</b>.', 'Dale a estos <b>3 capítulos</b> la <b>Überschrift 1</b>: Einleitung, Das Haus, Das Programm. (Packliste y Kosten vienen después.)', '«Die Zimmer» es una parte del capítulo «Das Haus». Dale la <b>Überschrift 2</b>. («Das Essen» viene después.)', 'Pestaña <b>Ansicht</b> (vista) › en el <b>medio</b>, marca <b>Navigationsbereich</b> (panel de navegación). A la izquierda ves ahora todos los capítulos de un vistazo. ¿Ves tus capítulos? Haz clic en «Das Programm»: Word salta ahí. Ctrl + S.'],
-        helpEs: ['¿No ves «Titel» o «Überschrift 2»? En los estilos, haz clic en la flechita ▾.'],
+        stepsEs: ['Haz clic en la primera línea «Unser Klassenlager». «Start / Inicio» › «Formatvorlagen / Estilos» (modelos listos para títulos y subtítulos) › <b>Titel / Título</b>.', 'Dale a estos <b>3 capítulos</b> el estilo <b>Überschrift 1 / Título 1</b>: Einleitung, Das Haus, Das Programm. (Packliste y Kosten vienen después.)', '«Die Zimmer» es una parte del capítulo «Das Haus». Dale el estilo <b>Überschrift 2 / Título 2</b>. («Das Essen» viene después.)', `Pestaña <b>Ansicht / Vista</b> › en el <b>medio</b>, marca <b>Navigationsbereich / Panel de navegación</b>. A la izquierda ves ahora todos los capítulos de un vistazo. ¿Ves tus capítulos? Haz clic en «Das Programm»: Word salta ahí. Guarda (${K_S}).`],
+        helpEs: ['¿No ves «Titel / Título» o «Überschrift 2 / Título 2»? En los estilos, haz clic en la flechita ▾.', WES_HELP_ES],
         proofEs: 'A la izquierda, en el panel de navegación, hay 3 capítulos. «Die Zimmer» está un poco hacia dentro.' },
-      w3_m3: { qEs: 'Misión W3.3: Lista para la maleta (Packliste) con tabulador',
-        stepsEs: ['Haz clic en <b>¶</b> (Start, grupo «Absatz»). En la «Packliste» ves muchos puntos · : son <b>espacios</b>.', 'En «Schlafsack», borra los espacios delante del número. En su lugar pulsa la <b>tecla Tab</b>, de 1 a 3 veces, hasta que el número esté a la derecha de todas las palabras.', 'Hazlo así en <b>las 6 líneas</b> de la «Packliste», hasta que todos los números estén exactamente uno debajo del otro.', 'Ctrl + S.'],
+      w3_m3: { qEs: 'Misión W3.3: Lista para la maleta con tabulador',
+        stepsEs: ['Haz clic en <b>¶</b> «Alle anzeigen / Mostrar todo» (pestaña «Start / Inicio», grupo «Absatz / Párrafo»). En la «Packliste» ves muchos puntos · : son <b>espacios</b>.', 'En «Schlafsack», borra los espacios delante del número. En su lugar pulsa la <b>tecla Tab</b>, de 1 a 3 veces, hasta que el número esté a la derecha de todas las palabras.', 'Hazlo así en <b>las 6 líneas</b> de la «Packliste», hasta que todos los números estén exactamente uno debajo del otro.', `Guarda (${K_S}).`],
         helpEs: ['Una palabra larga necesita menos tabs que una corta. Pulsa tantas veces como haga falta.', '¿Saltaste demasiado? Borra un tab con la tecla de retroceso ⌫.'],
         proofEs: 'Todos los números de la «Packliste» están exactamente uno debajo del otro.' },
       w3_m4: { qEs: 'Misión W3.4: Otra vez, en el mismo proyecto',
-        stepsEs: ['Dale también a los 2 últimos capítulos «Packliste» y «Kosten» la <b>Überschrift 1</b>. Dale a «Das Essen» la <b>Überschrift 2</b>. Mira en el panel de navegación: ahora son 5 capítulos.', 'En el capítulo «Kosten» hay espacios delante de los importes. Hazlo como en la «Packliste»: quita los espacios, <b>tecla Tab</b>, hasta que los <b>4 importes</b> estén exactamente uno debajo del otro.', 'Pon la línea «Total» en <b>negrita</b>. Haz clic otra vez en ¶: los signos vuelven a estar escondidos.', ...FERTIG_ES('Klassenlager')],
+        stepsEs: ['Dale también a los 2 últimos capítulos «Packliste» y «Kosten» el estilo <b>Überschrift 1 / Título 1</b>. Dale a «Das Essen» el estilo <b>Überschrift 2 / Título 2</b>. Mira en el panel de navegación: ahora son 5 capítulos.', 'En el capítulo «Kosten» hay espacios delante de los importes. Hazlo como en la «Packliste»: quita los espacios, <b>tecla Tab</b>, hasta que los <b>4 importes</b> estén exactamente uno debajo del otro.', 'Pon la línea «Total» en <b>negrita</b>. Haz clic otra vez en ¶: los signos vuelven a estar escondidos.', ...FERTIG_ES('Klassenlager')],
         helpEs: [ABG_HELP_ES, AUF_HELP_ES, 'Con ¶ ves dónde todavía hay espacios.'],
         proofEs: '5 capítulos en el panel de navegación, «Packliste» y «Kosten» exactamente uno debajo del otro, «Total» en negrita. El archivo está en «Abgabe».' },
-      // ---------- W4: Editar y revisar (Bearbeiten & Prüfen) ----------
+      // ---------- W4: Editar y revisar ----------
       w4_suchen: { qEs: 'Tu texto tiene 3 páginas. Quieres encontrar la palabra «Feuer». ¿Qué es lo más rápido?',
-        optsEs: ['Ctrl + F y escribir «Feuer»', 'Leer todo desde arriba', 'Ctrl + A y escribir «Feuer»', 'Ctrl + P y escribir «Feuer»'],
-        whyNotEs: [null, 'Funciona, pero tarda mucho.', 'Ctrl + A marca todo. Si después escribes, ¡tu texto desaparece!', 'Ctrl + P abre la impresión.'],
-        tipEs: 'F de «finden» (encontrar).', whyEs: 'Ctrl + F abre la búsqueda. Word te muestra cada lugar.' },
-      w4_ersetzen: { qEs: 'En el texto dice 3 veces «Donnerstag» (jueves). Pero la fiesta es el viernes (Freitag). ¿Qué haces?',
-        optsEs: ['Ctrl + H y «Alle ersetzen» (reemplazar todo)', 'Escribir otra vez cada palabra una por una', 'Escribir otra vez todo el texto', 'Nada, nadie se da cuenta'],
+        optsEs: [`${K_F} y escribir «Feuer»`, 'Leer todo desde arriba', `${K_A} y escribir «Feuer»`, 'Ctrl + P y escribir «Feuer»'],
+        whyNotEs: [null, 'Funciona, pero tarda mucho.', 'Eso marca todo. Si después escribes, ¡tu texto desaparece!', 'Ctrl + P abre la impresión.'],
+        tipEs: 'F de «finden» (alemán), B de «buscar» (español).', whyEs: `${K_F} abre la búsqueda. Word te muestra cada lugar.` },
+      w4_ersetzen: { qEs: 'En el texto dice 3 veces «Donnerstag» (jueves). Pero la fiesta es el viernes («Freitag»). ¿Qué haces?',
+        optsEs: [`${K_H} y «Alle ersetzen / Reemplazar todos»`, 'Escribir otra vez cada palabra una por una', 'Escribir otra vez todo el texto', 'Nada, nadie se da cuenta'],
         whyNotEs: [null, 'Funciona, pero olvidas una fácilmente.', 'Demasiado trabajo.', '¡Sí! Si no, los invitados vienen el día equivocado.'],
-        tipEs: 'Word puede cambiar una palabra en todas partes a la vez.', whyEs: 'Start › «Ersetzen» (Ctrl + H). «Alle ersetzen» cambia cada palabra.' },
+        tipEs: 'Word puede cambiar una palabra en todas partes a la vez.', whyEs: `«Ersetzen / Reemplazar» (${K_H}). «Alle ersetzen / Reemplazar todos» cambia cada palabra.` },
       w4_versch: { qEs: 'Una frase está en el lugar equivocado. Tiene que estar más abajo y ya no arriba. ¿Qué teclas?',
-        optsEs: ['Ctrl + X, después Ctrl + V', 'Ctrl + C, después Ctrl + V', 'Ctrl + Z', 'Ctrl + S'],
+        optsEs: ['Ctrl + X, después Ctrl + V', 'Ctrl + C, después Ctrl + V', 'Ctrl + Z', K_S],
         whyNotEs: [null, 'Entonces la frase está dos veces.', 'Eso deshace.', 'Eso guarda.'],
         tipEs: 'La X parece unas tijeras: cortar.', whyEs: 'Ctrl + X corta, Ctrl + V pega: ¡frase movida! Ctrl + C copia: entonces está dos veces.' },
       w4_rot: { qEs: 'Una palabra tiene una línea ondulada roja. ¿Qué quiere decir?',
@@ -979,36 +988,37 @@
         optsEs: ['El idioma está mal puesto', 'Lo escribes todo mal', 'El texto es demasiado largo', 'La letra es demasiado pequeña'],
         whyNotEs: [null, 'Es poco probable tener tantas faltas.', 'Lo largo no hace líneas rojas.', 'El tamaño no hace líneas rojas.'],
         tipEs: '¿Word revisa palabras alemanas con un diccionario inglés …?', whyEs: 'Si, por ejemplo, está puesto inglés, Word no conoce las palabras alemanas.' },
-      w4_sprache: { qEs: '¿Qué idioma pones para tus textos de la escuela?',
+      w4_sprache: { qEs: 'Tus textos de la escuela son en alemán. ¿Qué idioma pones para revisarlos?',
+        optsEs: ['Deutsch (Schweiz) / Alemán (Suiza)', 'Deutsch (Deutschland) / Alemán (Alemania)', 'Englisch (USA) / Inglés (Estados Unidos)', 'Französisch (Schweiz) / Francés (Suiza)'],
         whyNotEs: [null, 'Entonces Word quiere «ß». En Suiza se escribe «ss».', 'Tu texto está en alemán.', 'Tu texto está en alemán.'],
-        tipEs: 'Alemán, pero con «ss» en vez de «ß».', whyEs: 'Deutsch (Schweiz) = alemán de Suiza: Word revisa con la ortografía suiza.' },
+        tipEs: 'Alemán, pero con «ss» en vez de «ß».', whyEs: 'Alemán de Suiza: Word revisa con la ortografía suiza.' },
       w4_zaehlen: { qEs: 'Tu trabajo de proyecto tiene que tener por lo menos 300 palabras. ¿Cuántas tiene ahora?',
         whyNotEs: [null, 'Eso es la página.', 'Esas son las páginas que hay.', 'Esas son las que tiene que tener.'],
-        tipEs: 'Mira en la barra de abajo del todo, donde dice «Wörter» (palabras).', whyEs: 'Abajo a la izquierda dice cuántas palabras tiene el texto (también: Überprüfen › Wörter zählen).' },
+        tipEs: 'Mira en la barra de abajo del todo, donde dice «Wörter» (en Word español: «palabras»).', whyEs: 'Abajo a la izquierda dice cuántas palabras tiene el texto (también: «Überprüfen / Revisar» › «Wörter zählen / Contar palabras»).' },
       w4_sort: { qEs: '¿Qué teclas o qué pestaña? Relaciona.',
         rowsEs: ['Encontrar una palabra en el texto', 'Cambiar una palabra en todas partes', 'Mover una frase', 'Ortografía e idioma'],
-        catsEs: ['Ctrl + F', 'Ctrl + H (reemplazar)', 'Ctrl + X, Ctrl + V', 'pestaña «Überprüfen» (revisar)', 'Ctrl + P'],
-        tipEs: 'F de «finden» (encontrar). La X como unas tijeras.' },
+        catsEs: [K_F, K_H, 'Ctrl + X, Ctrl + V', 'pestaña «Überprüfen / Revisar»', 'Ctrl + P'],
+        tipEs: 'F de «finden», B de «buscar». La X como unas tijeras.' },
       w4_order: { qEs: 'Cambias en todas partes «Donnerstag» por «Freitag». Ordena los pasos.',
-        stepsEs: ['Pulsar Ctrl + H (Ersetzen, reemplazar)', 'En «Suchen nach» (buscar) escribir Donnerstag', 'En «Ersetzen durch» (reemplazar con) escribir Freitag', 'Hacer clic en «Alle ersetzen» (reemplazar todo)'],
+        stepsEs: [`Pulsar ${K_H} (reemplazar)`, 'En «Suchen nach / Buscar» escribir Donnerstag', 'En «Ersetzen durch / Reemplazar con» escribir Freitag', 'Hacer clic en «Alle ersetzen / Reemplazar todos»'],
         tipEs: 'Primero le dices a Word qué tiene que irse, después qué viene nuevo.' },
-      w4_gap: { textEs: 'Ortografía, idioma y contar palabras los encuentras en la pestaña ___.',
-        aEs: ['Überprüfen', 'Ueberpruefen', 'Uberprufen', 'Uberpruefen', 'revisar'], tipEs: 'Empieza con Ü. Revisas (en alemán: «prüfen») tu texto.', whyEs: 'Pestaña «Überprüfen» (revisar).' },
+      w4_gap: { textEs: 'Ortografía, idioma y contar palabras los encuentras en la pestaña ___ (en Word alemán) o «Revisar» (en Word español).',
+        aEs: ['Überprüfen', 'Ueberpruefen', 'Uberprufen', 'Uberpruefen'], tipEs: 'Empieza con Ü. En alemán «prüfen» quiere decir revisar.', whyEs: 'Pestaña «Überprüfen / Revisar».' },
       w4_m1: { qEs: 'Misión W4.1: Calentamiento', linkTextEs: LINK_ES,
-        stepsEs: [...DL_ES('W4_Einladung', 'Einladung'), 'Título «Einladung zum Klassenfest»: estilo <b>Titel</b>, <b>zentriert</b>. Pon «12. Juni» en <b>negrita</b> y color <b>rojo</b> (Rot).', 'Haz con las 3 líneas debajo de «Programm:» una lista con <b>viñetas</b> (Aufzählung). Todo el texto: <b>interlineado 1,5</b>. Ctrl + S.'],
+        stepsEs: [...DL_ES('W4_Einladung', 'Einladung'), 'Título «Einladung zum Klassenfest»: estilo <b>Titel / Título</b>, <b>Zentriert / Centrar</b>. Pon «12. Juni» en <b>negrita</b> y color <b>rojo</b>.', `Haz con las 3 líneas debajo de «Programm:» una lista con <b>viñetas</b>. Todo el texto: <b>interlineado 1,5</b>. Guarda (${K_S}).`],
         helpEs: [DL_HELP_ES, REN_HELP_ES, APP_HELP_ES, AUF_HELP_ES],
         proofEs: '«Informatik_Einladung» está en MI › Word. Título en el medio, fecha en negrita y roja, programa con puntos.' },
       w4_m2: { qEs: 'Misión W4.2: Reemplazar y mover',
-        stepsEs: ['¡La fiesta es el <b>viernes</b> (Freitag), no el jueves (Donnerstag)! Pulsa <b>Ctrl + H</b>.', 'Suchen nach: <b>Donnerstag</b> · Ersetzen durch: <b>Freitag</b> · <b>Alle ersetzen</b>. Word te dice cuántas veces reemplazó.', 'La frase «Wir freuen uns auf Sie!» está mal, arriba del todo. Márcala, <b>Ctrl + X</b>. Haz clic delante del saludo de abajo del todo («Herzliche …»), <b>Ctrl + V</b>.', 'Copia la línea «Musik von der Klasse» con <b>Ctrl + C</b>. Pégala otra vez debajo con <b>Ctrl + V</b>. Cambia la copia a «Tanzen». Ctrl + S.'],
-        helpEs: ['¿Ctrl + H no funciona? Start › a la derecha del todo › Ersetzen.', 'Ctrl + F muestra a la izquierda todos los lugares con la palabra. Así puedes comprobar si todavía hay un «Donnerstag».'],
+        stepsEs: [`¡La fiesta es el <b>viernes</b> («Freitag»), no el jueves («Donnerstag»)! Pulsa <b>${K_H}</b>.`, '«Suchen nach / Buscar»: <b>Donnerstag</b> · «Ersetzen durch / Reemplazar con»: <b>Freitag</b> · <b>Alle ersetzen / Reemplazar todos</b>. Word te dice cuántas veces reemplazó.', 'La frase «Wir freuen uns auf Sie!» está mal, arriba del todo. Márcala, <b>Ctrl + X</b>. Haz clic delante del saludo de abajo del todo («Herzliche …»), <b>Ctrl + V</b>.', `Copia la línea «Musik von der Klasse» con <b>Ctrl + C</b>. Pégala otra vez debajo con <b>Ctrl + V</b>. Cambia la copia a «Tanzen». Guarda (${K_S}).`],
+        helpEs: ['¿La tecla no funciona? «Start / Inicio» › a la derecha del todo › «Ersetzen / Reemplazar».', `${K_F} muestra a la izquierda todos los lugares con la palabra. Así puedes comprobar si todavía hay un «Donnerstag».`],
         proofEs: 'En todas partes dice Freitag. «Wir freuen uns auf Sie!» está delante del saludo. En el programa dice ahora «Tanzen».' },
       w4_m3: { qEs: 'Misión W4.3: Idioma y ortografía',
-        stepsEs: ['¡Casi todo está rojo! Pulsa <b>Ctrl + A</b>.', '<b>Überprüfen › Sprache › Sprache für die Korrekturhilfen festlegen</b> → <b>Deutsch (Schweiz)</b> → OK.', 'Ahora solo las faltas de verdad están rojas. Haz <b>clic derecho</b> en una palabra roja y elige la forma correcta.', 'Corrige las <b>3 faltas de la parte de arriba</b> (hasta «Programm:»). Las otras las haces en W4.4. Ctrl + S.'],
-        helpEs: ['También Überprüfen › Editor (o F7) te muestra las faltas una tras otra.', '¿Word propone algo equivocado? Tú decides. No todas las propuestas son correctas.'],
+        stepsEs: [`¡Casi todo está rojo! Pulsa <b>${K_A}</b> (marcar todo).`, '<b>Überprüfen / Revisar › Sprache / Idioma › Sprache für die Korrekturhilfen festlegen / Establecer idioma de corrección</b> → <b>Deutsch (Schweiz) / Alemán (Suiza)</b> → OK.', 'Ahora solo las faltas de verdad están rojas. Haz <b>clic derecho</b> en una palabra roja y elige la forma correcta.', `Corrige las <b>3 faltas de la parte de arriba</b> (hasta «Programm:»). Las otras las haces en W4.4. Guarda (${K_S}).`],
+        helpEs: ['También «Überprüfen / Revisar» › «Editor» (o F7) te muestra las faltas una tras otra.', '¿Word propone algo equivocado? Tú decides. No todas las propuestas son correctas.'],
         proofEs: 'Hasta «Programm:» ya no hay líneas onduladas rojas.' },
       w4_m4: { qEs: 'Misión W4.4: Otra vez, en la misma carta',
-        stepsEs: ['La fiesta no es en la sala «Aula» (sala de actos), sino en la <b>Turnhalle</b> (gimnasio). Con <b>Ctrl + H</b> reemplaza cada «Aula» por «Turnhalle».', 'Busca con <b>Ctrl + F</b> la palabra «Kuchen» (pastel). Word te muestra el lugar. Pon ahí <b>toda la frase en amarillo</b> (resaltador): «Bitte bringen Sie … mit.»', 'La frase «Bitte melden Sie sich bis Montag an.» está en el lugar equivocado. Muévela con <b>Ctrl + X</b> / <b>Ctrl + V</b> justo delante de «Wir freuen uns auf Sie!».', 'Debajo de «Programm:» todavía hay <b>5 faltas</b>. Pulsa <b>F7</b> (Editor = revisión de ortografía) y corrígelas una tras otra.', 'Mira <b>abajo a la izquierda</b> en la barra: ¿cuántas <b>palabras</b> (Wörter) tiene tu invitación? Pulsa <b>Ctrl + Fn + End</b>, después <b>Enter</b>, y escribe en alemán: <i>Meine Einladung hat … Wörter.</i>', ...FERTIG_ES('Einladung')],
-        helpEs: [ABG_HELP_ES, AUF_HELP_ES, 'Ctrl + F muestra a la izquierda cada lugar con la palabra.'],
+        stepsEs: [`La fiesta no es en la sala «Aula» (sala de actos), sino en la <b>Turnhalle</b> (gimnasio). Con <b>${K_H}</b> reemplaza cada «Aula» por «Turnhalle».`, `Busca con <b>${K_F}</b> la palabra «Kuchen» (pastel). Word te muestra el lugar. Pon ahí <b>toda la frase en amarillo</b> (resaltador): «Bitte bringen Sie … mit.»`, 'La frase «Bitte melden Sie sich bis Montag an.» está en el lugar equivocado. Muévela con <b>Ctrl + X</b> / <b>Ctrl + V</b> justo delante de «Wir freuen uns auf Sie!».', 'Debajo de «Programm:» todavía hay <b>5 faltas</b>. Pulsa <b>F7</b> (Editor = revisión de ortografía) y corrígelas una tras otra.', 'Mira <b>abajo a la izquierda</b> en la barra: ¿cuántas palabras («Wörter» o «palabras») tiene tu invitación? Pulsa <b>Ctrl + Fn + End</b>, después <b>Enter</b>, y escribe en alemán: <i>Meine Einladung hat … Wörter.</i>', ...FERTIG_ES('Einladung')],
+        helpEs: [ABG_HELP_ES, AUF_HELP_ES, `${K_F} muestra a la izquierda cada lugar con la palabra.`],
         proofEs: 'En todas partes «Turnhalle», la frase con «Kuchen» en amarillo, «Bitte melden …» delante de «Wir freuen uns auf Sie!», ya no hay líneas onduladas rojas. El archivo está en «Abgabe».' }
     };
     Object.values(ITEMS).flat().forEach(it => Object.assign(it, ITEMS_WORD_ES[it.id] || {}));
@@ -1016,68 +1026,69 @@
     for (const k of ['k1', 'k2', 'k3', 'k4']) ITEMS[k].forEach(it => {
       if (it.type !== 'mission' || !it.qEs) return;
       it.qEs = it.qEs.replace(/^(Misión W\d\.\d): /, `$1 · Archivo «Informatik_${DATEI[k]}»: `);
-      if (!it.link) it.stepsEs.unshift(`Abre tu archivo <b>Informatik_${DATEI[k]}</b> en la <b>app de Word</b>: Teams › Aufgabenbearbeitung › MI › Word › en el archivo <b>⋯</b> › Öffnen › <b>In App öffnen</b>. (¿Ya está abierto? Entonces sigue.)`);
+      if (!it.link) it.stepsEs.unshift(`Abre tu archivo <b>Informatik_${DATEI[k]}</b> en la <b>app de Word</b>: Teams › Aufgabenbearbeitung › MI › Word › en el archivo <b>⋯</b> › Öffnen / Abrir › <b>In App öffnen / Abrir en la aplicación</b>. (¿Ya está abierto? Entonces sigue.)`);
     });
     const EX_ES = {
-      app: 'En la escuela usa siempre la app de Word (escritorio), no Word en el navegador (programa de internet, por ejemplo Edge): solo la app tiene todos los botones. En el navegador: «Bearbeitung» ▾ › «In Desktop-App öffnen».',
-      speichern: 'Trabajas en Teams en «Aufgabenbearbeitung › MI › Word». Buen nombre = Asignatura_Tema, por ejemplo Informatik_Rheinfall. Muchas veces Ctrl + S. Al terminar: copiar a la carpeta «Abgabe» (entrega).',
-      markieren: 'Primero marcar, después cambiar. Una palabra: doble clic. Una frase: mantener pulsado el clic y arrastrar. Todo: Ctrl + A. ¿Uy? Ctrl + Z deshace.',
-      schrift: 'Tipo de letra (Schriftart) = el nombre de la letra (por ejemplo Arial). Tamaño de letra (Schriftgrösse) = el número al lado (por ejemplo 12).',
-      fku: 'F = fett (negrita) · K = kursiv (cursiva, inclinada) · U = unterstrichen (subrayado).',
+      app: 'En la escuela usa siempre la app de Word (escritorio), no Word en el navegador (programa de internet, por ejemplo Edge): solo la app tiene todos los botones. En el navegador: «Bearbeitung / Edición» ▾ › «In Desktop-App öffnen / Abrir en la aplicación de escritorio».',
+      speichern: `Trabajas en Teams en «Aufgabenbearbeitung › MI › Word». Buen nombre = Asignatura_Tema, por ejemplo Informatik_Rheinfall. Guarda muchas veces (${K_S}). Al terminar: copiar a la carpeta «Abgabe».`,
+      markieren: `Primero marcar, después cambiar. Una palabra: doble clic. Una frase: mantener pulsado el clic y arrastrar. Todo: ${K_A}. ¿Uy? Ctrl + Z deshace.`,
+      schrift: 'Tipo de letra = el nombre de la letra (por ejemplo Arial). Tamaño de letra = el número al lado (por ejemplo 12).',
+      fku: 'Word alemán: F = negrita · K = cursiva · U = subrayado. Word español: N = negrita · K = cursiva · S = subrayado.',
       farbe: 'A con raya de color colorea las letras. ab con raya amarilla colorea el fondo, como un marcador amarillo.',
-      ausrichten: 'Start › grupo «Absatz»: a la izquierda (linksbündig), zentriert (centrado), rechtsbündig (a la derecha), Blocksatz (justificado: recto a la izquierda y a la derecha).',
-      zeilen: 'Interlineado (Zeilenabstand) = espacio entre las líneas. Botón con líneas y flechas ↕ en la pestaña «Start».',
-      liste: 'Viñetas (Aufzählung) = lista con puntos (el orden da igual). Numeración (Nummerierung) = lista con 1. 2. 3. (el orden es importante). Las dos en la pestaña «Start».',
-      pinsel: 'Copiar formato (Format übertragen: pincel, pestaña «Start» a la izquierda del todo): clic en la palabra con el aspecto bonito, pincel, después pasa por encima de la otra palabra.',
-      ueber: '«Titel» = nombre de todo el trabajo. «Überschrift 1» = capítulo. «Überschrift 2» = parte dentro del capítulo. Todo en Start › Formatvorlagen (estilos).',
-      tab: 'La tecla Tab ⇥ (a la izquierda de la Q) salta un trozo. Así los números quedan exactamente uno debajo del otro. ¶ muestra espacios (·) y tabs (→).',
-      suchen: 'Ctrl + F = buscar una palabra. Ctrl + H = Ersetzen (reemplazar): «Suchen nach», «Ersetzen durch», después «Alle ersetzen».',
-      kopieren: 'Ctrl + C copiar (entonces está dos veces). Ctrl + X cortar (tijeras). Ctrl + V pegar. Mover = Ctrl + X, después Ctrl + V.',
+      ausrichten: 'Pestaña «Start / Inicio», grupo «Absatz / Párrafo»: a la izquierda, «Zentriert / Centrar», «Rechtsbündig / Alinear a la derecha», «Blocksatz / Justificar» (recto a la izquierda y a la derecha).',
+      zeilen: 'Interlineado = espacio entre las líneas. Botón con líneas y flechas ↕ en la pestaña «Start / Inicio».',
+      liste: '«Aufzählungszeichen / Viñetas» = lista con puntos (el orden da igual). «Nummerierung / Numeración» = lista con 1. 2. 3. (el orden es importante). Las dos en la pestaña «Start / Inicio».',
+      pinsel: '«Format übertragen / Copiar formato» (pincel, pestaña «Start / Inicio» a la izquierda del todo): clic en la palabra con el aspecto bonito, pincel, después pasa por encima de la otra palabra.',
+      ueber: '«Titel / Título» = nombre de todo el trabajo. «Überschrift 1 / Título 1» = capítulo. «Überschrift 2 / Título 2» = parte dentro del capítulo. Todo en «Start / Inicio» › «Formatvorlagen / Estilos».',
+      tab: 'La tecla Tab ⇥ (a la izquierda de la Q) salta un trozo. Así los números quedan exactamente uno debajo del otro. ¶ «Alle anzeigen / Mostrar todo» muestra espacios (·) y tabs (→).',
+      suchen: `${K_F} = buscar una palabra. ${K_H} = reemplazar: «Suchen nach / Buscar», «Ersetzen durch / Reemplazar con», después «Alle ersetzen / Reemplazar todos».`,
+      kopieren: 'Ctrl + C copiar (entonces está dos veces). Ctrl + X cortar (tijeras). Ctrl + V pegar. Mover = Ctrl + X, después Ctrl + V. Estas teclas son iguales en Word alemán y español.',
       rot: 'Línea ondulada roja: Word no conoce la palabra. Con clic derecho encima ves propuestas.',
-      sprache: 'Si casi todo está rojo, el idioma está mal puesto. Überprüfen › Sprache › Deutsch (Schweiz): entonces vale «ss» en vez de «ß».',
-      woerter: '¿Cuántas palabras? Lo dice abajo a la izquierda en la barra, o Überprüfen › Wörter zählen.'
+      sprache: 'Si casi todo está rojo, el idioma está mal puesto. «Überprüfen / Revisar» › «Sprache / Idioma» › «Deutsch (Schweiz) / Alemán (Suiza)»: entonces vale «ss» en vez de «ß».',
+      woerter: '¿Cuántas palabras? Lo dice abajo a la izquierda en la barra («Wörter» o «palabras»), o «Überprüfen / Revisar» › «Wörter zählen / Contar palabras».'
     };
     // «Zuerst lesen» auf Spanisch (gleiche Bilder; Beschriftungen unter den Bildern spanisch)
     const LEARN_ES = {
-      k1: { rows: [['🖱️', 'Primero marcar', 'Doble clic = una palabra. <b>Ctrl + A</b> = todo.'],
-               ['🔤', 'Tipo y tamaño de letra', 'Pestaña <b>Start</b> › campo «Arial» ▾ y campo «12» ▾'],
-               ['<b>F K U</b>', 'negrita · cursiva · subrayado', 'En alemán: fett · kursiv · unterstrichen. Cursiva = inclinada.'],
-               ['🎨', 'Color', '<b>A</b> = color de las letras. <b>ab</b> = resaltador (Textmarker: amarillo, como un marcador amarillo).'],
-               ['↩️', '¿Uy?', '<b>Ctrl + Z</b> lo deshace.']],
-        try: 'Escribe «Hallo». Doble clic encima. Clic en <b>F</b>.',
-        more: ['<b>Siempre la app de Word:</b> en Teams, en el archivo ⋯ › Öffnen › In App öffnen. ¿Word se abrió en el navegador, por ejemplo Edge (arriba ves la barra de direcciones)? Arriba a la derecha «Bearbeitung» ▾ → «In Desktop-App öffnen». Solo la app tiene todos los botones.',
+      k1: { rows: [['🇪🇸', '¿Word en alemán o en español?', 'Aquí siempre está el nombre alemán y después de «/» el español. Algunas teclas son otras en Word español: guardar <b>Ctrl + G</b>, buscar <b>Ctrl + B</b>, reemplazar <b>Ctrl + L</b>, marcar todo <b>Ctrl + E</b>.'],
+               ['🖱️', 'Primero marcar', `Doble clic = una palabra. <b>${K_A}</b> = todo.`],
+               ['🔤', 'Tipo y tamaño de letra', 'Pestaña <b>Start / Inicio</b> › campo «Arial» ▾ y campo «12» ▾'],
+               ['<b>F K U</b>', 'negrita · cursiva · subrayado', 'En Word español los botones son <b>N K S</b>. Cursiva = inclinada.'],
+               ['🎨', 'Color', '<b>A</b> = color de las letras. <b>ab</b> = resaltador (amarillo, como un marcador).'],
+               ['↩️', '¿Uy?', '<b>Ctrl + Z</b> lo deshace (igual en los dos).']],
+        try: 'Escribe «Hallo». Doble clic encima. Clic en <b>F</b> (en Word español: <b>N</b>).',
+        more: ['<b>Siempre la app de Word:</b> en Teams, en el archivo ⋯ › Öffnen / Abrir › In App öffnen / Abrir en la aplicación. ¿Word se abrió en el navegador, por ejemplo Edge (arriba ves la barra de direcciones)? Arriba a la derecha «Bearbeitung / Edición» ▾ → «In Desktop-App öffnen / Abrir en la aplicación de escritorio». Solo la app tiene todos los botones.',
                'Marcar una frase: mantener pulsado el clic y arrastrar.',
                'Tamaño: también puedes escribir un número en el campo y pulsar Enter.',
-               '<b>Ctrl + S</b> guarda.'] },
-      k2: { pics: () => PICROW([AL_L, 'a la izquierda'], [AL_C, 'centrado (zentriert)'], [AL_J, 'justificado (Blocksatz)']),
-        rows: [['↔️', 'Alinear', 'Start › <b>a la izquierda</b>, <b>zentriert</b> (centrado, en el medio) o <b>Blocksatz</b> (justificado: los dos lados rectos).'],
-               ['↕️', 'Interlineado (Zeilenabstand)', 'Start › botón con las líneas y ↕ › por ejemplo <b>1,5</b>.'],
-               ['•', 'Lista con puntos (viñetas)', 'Cuando el orden da igual, por ejemplo ingredientes.'],
-               ['1.', 'Lista con números (numeración)', 'Cuando el orden es importante, por ejemplo pasos.'],
-               ['🖌️', 'Pincel', 'Clic en la palabra bonita › pincel › pasa por encima de la otra palabra.']],
+               `<b>${K_S}</b> guarda. Cuidado: en Word español Ctrl + S subraya.`] },
+      k2: { pics: () => PICROW([AL_L, 'a la izquierda'], [AL_C, 'centrado'], [AL_J, 'justificado']),
+        rows: [['↔️', 'Alinear', '«Start / Inicio» › <b>a la izquierda</b>, <b>Zentriert / Centrar</b> (en el medio) o <b>Blocksatz / Justificar</b> (los dos lados rectos).'],
+               ['↕️', 'Interlineado', '«Start / Inicio» › botón con las líneas y ↕ › por ejemplo <b>1,5</b>.'],
+               ['•', '«Aufzählungszeichen / Viñetas»', 'Lista con puntos. Cuando el orden da igual, por ejemplo ingredientes.'],
+               ['1.', '«Nummerierung / Numeración»', 'Lista con números. Cuando el orden es importante, por ejemplo pasos.'],
+               ['🖌️', 'Pincel', '«Format übertragen / Copiar formato»: clic en la palabra bonita › pincel › pasa por encima de la otra palabra.']],
         try: 'Escribe 3 palabras una debajo de otra. Márcalas. Clic en la lista con puntos.',
         more: ['Alinear y listas: primero haz clic en el párrafo o marca las líneas.',
-               'También hay <b>rechtsbündig</b> (todo a la derecha).',
+               'También hay <b>Rechtsbündig / Alinear a la derecha</b> (todo a la derecha).',
                'Pincel con <b>doble clic</b>: se queda encendido, para varios lugares. Se apaga con Esc.'],
         morePics: () => PICROW([SP_10, 'Interlineado 1,0'], [SP_15, '1,5'], [SP_20, '2,0']) },
-      k3: { rows: [['🏷️', '«Titel» (título)', 'Nombre de todo el trabajo. Solo una vez, arriba del todo. <i>Unser Klassenlager</i>'],
-               ['1️⃣', '«Überschrift 1»', 'Un capítulo. <i>Das Haus</i>'],
-               ['2️⃣', '«Überschrift 2»', 'Una parte dentro del capítulo. <i>Die Zimmer</i>'],
-               ['👉', 'Así se hace', '① Clic en la línea ② <b>Start</b> › Formatvorlagen (estilos) ③ clic en «Überschrift 1».'],
+      k3: { rows: [['🏷️', '«Titel / Título»', 'Nombre de todo el trabajo. Solo una vez, arriba del todo. <i>Unser Klassenlager</i>'],
+               ['1️⃣', '«Überschrift 1 / Título 1»', 'Un capítulo. <i>Das Haus</i>'],
+               ['2️⃣', '«Überschrift 2 / Título 2»', 'Una parte dentro del capítulo. <i>Die Zimmer</i>'],
+               ['👉', 'Así se hace', '① Clic en la línea ② <b>Start / Inicio</b> › <b>Formatvorlagen / Estilos</b> ③ clic en «Überschrift 1 / Título 1».'],
                ['⇥', 'Tecla Tab', 'A la izquierda de la Q. Salta más lejos: los números quedan exactamente uno debajo del otro.']],
-        try: '① Documento nuevo vacío. ② Escribe <b>Mein Hobby</b>. ③ Clic en la palabra. ④ Pestaña <b>Start</b> › Formatvorlagen › <b>Überschrift 1</b> (¿no se ve? flecha ▾ al lado). ⑤ Mira: la palabra se pone azul y más grande.',
-        more: ['<b>¿Por qué no simplemente negrita y grande?</b> Word reconoce los títulos de verdad: están en el <b>Navigationsbereich</b> (panel de navegación: Ansicht › en el medio marcar Navigationsbereich). A la izquierda ves todos los capítulos de un vistazo, y más tarde en el índice (Inhaltsverzeichnis).',
+        try: '① Documento nuevo vacío. ② Escribe <b>Mein Hobby</b>. ③ Clic en la palabra. ④ Pestaña <b>Start / Inicio</b> › Formatvorlagen / Estilos › <b>Überschrift 1 / Título 1</b> (¿no se ve? flecha ▾ al lado). ⑤ Mira: la palabra se pone azul y más grande.',
+        more: ['<b>¿Por qué no simplemente negrita y grande?</b> Word reconoce los títulos de verdad: están en el <b>Navigationsbereich / Panel de navegación</b> («Ansicht / Vista» › en el medio marcarlo). A la izquierda ves todos los capítulos de un vistazo, y más tarde en el índice (Inhaltsverzeichnis).',
                'Nunca muchos espacios para mover algo a la derecha: usa la tecla Tab.',
-               '<b>¶ (Alle anzeigen, mostrar todo)</b> muestra signos escondidos: · = espacio, → = Tab, ¶ = Enter. Nunca se imprimen.'] },
-      k4: { rows: [['🔍', 'Buscar', '<b>Ctrl + F</b> › escribir la palabra.'],
-               ['🔁', 'Reemplazar (Ersetzen)', '<b>Ctrl + H</b> › «Suchen nach» › «Ersetzen durch» › <b>Alle ersetzen</b>.'],
+               '<b>¶ «Alle anzeigen / Mostrar todo»</b> muestra signos escondidos: · = espacio, → = Tab, ¶ = Enter. Nunca se imprimen.'] },
+      k4: { rows: [['🔍', 'Buscar', `<b>${K_F}</b> › escribir la palabra.`],
+               ['🔁', 'Reemplazar', `<b>${K_H}</b> › «Suchen nach / Buscar» › «Ersetzen durch / Reemplazar con» › <b>Alle ersetzen / Reemplazar todos</b>.`],
                ['✂️', 'Mover', 'Marcar › <b>Ctrl + X</b> › clic en el lugar nuevo › <b>Ctrl + V</b>.'],
                ['〰️', 'Línea roja', 'Quizá una falta. <b>Clic derecho</b> en la palabra › elegir una propuesta.']],
-        try: 'Escribe «Hund Hund Hund». Ctrl + H: Hund → Katze › Alle ersetzen.',
+        try: `Escribe «Hund Hund Hund». ${K_H}: Hund → Katze › «Alle ersetzen / Reemplazar todos».`,
         more: ['<b>Copiar:</b> Ctrl + C en vez de Ctrl + X, entonces está dos veces.',
-               'Revisar todas las faltas: Überprüfen › Editor (F7). Tú decides: no todas las propuestas son correctas.',
-               '<b>¿Casi todo rojo?</b> Entonces el idioma está mal. Ctrl + A › Überprüfen › Sprache › «Sprache für die Korrekturhilfen festlegen» › <b>Deutsch (Schweiz)</b> › OK.',
-               '<b>Contar palabras:</b> abajo a la izquierda en la barra (por ejemplo «287 Wörter») o Überprüfen › Wörter zählen.'] }
+               'Revisar todas las faltas: «Überprüfen / Revisar» › «Editor» (F7). Tú decides: no todas las propuestas son correctas.',
+               `<b>¿Casi todo rojo?</b> Entonces el idioma está mal. ${K_A} › «Überprüfen / Revisar» › «Sprache / Idioma» › «Sprache für die Korrekturhilfen festlegen / Establecer idioma de corrección» › <b>Deutsch (Schweiz) / Alemán (Suiza)</b> › OK.`,
+               '<b>Contar palabras:</b> abajo a la izquierda en la barra (por ejemplo «287 Wörter» o «287 palabras») o «Überprüfen / Revisar» › «Wörter zählen / Contar palabras».'] }
     };
     // ---------- «Zuerst lesen» pro Lektion (Wunsch Lehrperson 30.11.2026) ----------
     // Schwache Schüler kennen das Neue noch nicht: zuerst kurz zeigen, dann fragen. «Sie können nicht lange lesen. Sie müssen vor allem machen.»
