@@ -58,18 +58,15 @@
         <h1 class="text-base sm:text-xl font-black leading-tight"><span data-l="de">Word-Führerschein</span></h1>
       </div>
       <div id="star-box" class="shrink-0 bg-white/15 border border-white/25 rounded-xl px-2.5 py-1 text-sm font-black" title="Sterne: 3 pro Teil">
-        ⭐ <span id="star-count" class="inline-block">0</span><span class="text-white/75 font-bold">/<span id="star-max">21</span></span>
+        ⭐ <span id="star-count" class="inline-block">0</span><span class="text-white/75 font-bold">/<span id="star-max">12</span></span>
       </div>
     </div>
-    <nav id="nav" class="max-w-3xl mx-auto px-2 pb-2 grid grid-cols-8 gap-1 text-[11px] sm:text-xs font-bold">
+    <nav id="nav" class="max-w-3xl mx-auto px-2 pb-2 grid grid-cols-5 gap-1 text-[11px] sm:text-xs font-bold">
       <button type="button" id="nav-home" onclick="switchTab('home')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">🏠</span><span data-l="de">Start</span></button>
       <button type="button" id="nav-k1" onclick="switchTab('k1')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">🔤</span><span data-l="de">Schrift</span></button>
       <button type="button" id="nav-k2" onclick="switchTab('k2')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">📏</span><span data-l="de">Absatz</span></button>
       <button type="button" id="nav-k3" onclick="switchTab('k3')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">🏷️</span><span data-l="de">Titel</span></button>
       <button type="button" id="nav-k4" onclick="switchTab('k4')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">🔍</span><span data-l="de">Prüfen</span></button>
-      <button type="button" id="nav-k5" onclick="switchTab('k5')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">🖼️</span><span data-l="de">Bild</span></button>
-      <button type="button" id="nav-k6" onclick="switchTab('k6')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">📋</span><span data-l="de">Tabelle</span></button>
-      <button type="button" id="nav-k7" onclick="switchTab('k7')" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center leading-tight"><span class="text-lg">📄</span><span data-l="de">Seite</span></button>
     </nav>
   </header>
 
@@ -110,6 +107,7 @@
         </ul>
       </section>
       <div id="home-tiles" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white px-4 py-3 text-base text-slate-600 text-center">🔒 <b>Bild, Tabelle, Seite</b> kommen bald.</div>
       <p class="text-sm text-slate-500 text-center px-2" data-l="de">💾 Dein Fortschritt bleibt auf diesem Gerät gespeichert. Niemand ausser dir sieht ihn.</p>
     </div>
 
@@ -168,48 +166,6 @@
         <button type="button" onclick="backToTask()" class="mt-3 min-h-[44px] px-4 rounded-xl text-sm font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">↩ Zurück zur Aufgabe</span></button>
       </details>
       <div id="reset-k4"></div>
-    </section>
-    <!-- Teil W5 «Bild» -->
-    <section id="view-k5" class="view hidden space-y-4">
-      <div id="card-k5" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
-        <div class="text-sm text-sky-800">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div id="head-k5"></div>
-        <div id="body-k5"></div>
-      </div>
-      <details id="theory-k5" class="bg-white rounded-3xl p-5 shadow-sm border border-indigo-100">
-        <summary class="text-base font-bold text-slate-900 cursor-pointer min-h-[44px] py-2"><span data-l="de">📖 So geht’s: Bild</span></summary>
-        <div id="theory-k5-learn" class="mt-3"></div>
-        <button type="button" onclick="backToTask()" class="mt-3 min-h-[44px] px-4 rounded-xl text-sm font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">↩ Zurück zur Aufgabe</span></button>
-      </details>
-      <div id="reset-k5"></div>
-    </section>
-    <!-- Teil W6 «Tabelle» -->
-    <section id="view-k6" class="view hidden space-y-4">
-      <div id="card-k6" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
-        <div class="text-sm text-sky-800">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div id="head-k6"></div>
-        <div id="body-k6"></div>
-      </div>
-      <details id="theory-k6" class="bg-white rounded-3xl p-5 shadow-sm border border-indigo-100">
-        <summary class="text-base font-bold text-slate-900 cursor-pointer min-h-[44px] py-2"><span data-l="de">📖 So geht’s: Tabelle</span></summary>
-        <div id="theory-k6-learn" class="mt-3"></div>
-        <button type="button" onclick="backToTask()" class="mt-3 min-h-[44px] px-4 rounded-xl text-sm font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">↩ Zurück zur Aufgabe</span></button>
-      </details>
-      <div id="reset-k6"></div>
-    </section>
-    <!-- Teil W7 «Seite & Abgabe» -->
-    <section id="view-k7" class="view hidden space-y-4">
-      <div id="card-k7" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-100 space-y-4">
-        <div class="text-sm text-sky-800">💻 <b>Word offen?</b> Probier dort aus, wenn du unsicher bist.</div>
-        <div id="head-k7"></div>
-        <div id="body-k7"></div>
-      </div>
-      <details id="theory-k7" class="bg-white rounded-3xl p-5 shadow-sm border border-indigo-100">
-        <summary class="text-base font-bold text-slate-900 cursor-pointer min-h-[44px] py-2"><span data-l="de">📖 So geht’s: Seite und Abgabe</span></summary>
-        <div id="theory-k7-learn" class="mt-3"></div>
-        <button type="button" onclick="backToTask()" class="mt-3 min-h-[44px] px-4 rounded-xl text-sm font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">↩ Zurück zur Aufgabe</span></button>
-      </details>
-      <div id="reset-k7"></div>
     </section>
   </main>
 
@@ -589,9 +545,9 @@
           help: ['Auch Überprüfen › Editor (oder F7) zeigt dir die Fehler nacheinander.', 'Word schlägt etwas Falsches vor? Du entscheidest. Nicht jeder Vorschlag stimmt.'],
           proof: 'Bis «Programm:» keine roten Wellenlinien mehr.' },
         { id: 'w4_m4', st: 3, nr: ['W4.4'], type: 'mission', q: 'Mission W4.4: Nochmals, im gleichen Brief',
-          steps: ['Das Fest ist nicht in der Aula, sondern in der <b>Turnhalle</b>. Ersetze mit <b>Ctrl + H</b> jedes «Aula» durch «Turnhalle».', 'Such mit <b>Ctrl + F</b> das Wort «Kuchen». In welchem Satz steht es?', 'Der Satz «Bitte melden Sie sich bis Montag an.» steht am falschen Ort. Verschieb ihn mit <b>Ctrl + X</b> / <b>Ctrl + V</b> direkt vor «Wir freuen uns auf Sie!».', 'Unter «Programm:» hat es noch <b>5 Fehler</b>. Drück <b>F7</b> (Editor = Rechtschreibprüfung) und verbessere sie nacheinander.', 'Schau <b>unten links</b> in der Leiste: Wie viele <b>Wörter</b> hat deine Einladung? Drück <b>Ctrl + Fn + End</b>, dann <b>Enter</b>, und schreib: <i>Meine Einladung hat … Wörter.</i>', ...FERTIG('Einladung')],
+          steps: ['Das Fest ist nicht in der Aula, sondern in der <b>Turnhalle</b>. Ersetze mit <b>Ctrl + H</b> jedes «Aula» durch «Turnhalle».', 'Such mit <b>Ctrl + F</b> das Wort «Kuchen». Word zeigt dir die Stelle. Mach dort den <b>ganzen Satz gelb</b> (Textmarker): «Bitte bringen Sie … mit.»', 'Der Satz «Bitte melden Sie sich bis Montag an.» steht am falschen Ort. Verschieb ihn mit <b>Ctrl + X</b> / <b>Ctrl + V</b> direkt vor «Wir freuen uns auf Sie!».', 'Unter «Programm:» hat es noch <b>5 Fehler</b>. Drück <b>F7</b> (Editor = Rechtschreibprüfung) und verbessere sie nacheinander.', 'Schau <b>unten links</b> in der Leiste: Wie viele <b>Wörter</b> hat deine Einladung? Drück <b>Ctrl + Fn + End</b>, dann <b>Enter</b>, und schreib: <i>Meine Einladung hat … Wörter.</i>', ...FERTIG('Einladung')],
           help: [ABG_HELP, AUF_HELP, 'Ctrl + F zeigt links jede Stelle mit dem Wort.'],
-          proof: 'Überall Turnhalle, «Bitte melden …» vor «Wir freuen uns auf Sie!», keine roten Wellenlinien mehr. Die Datei ist in «Abgabe».' }
+          proof: 'Überall Turnhalle, Satz mit «Kuchen» gelb, «Bitte melden …» vor «Wir freuen uns auf Sie!», keine roten Wellenlinien mehr. Die Datei ist in «Abgabe».' }
       ],
       // ---------- W5: Bild ----------
       k5: [
@@ -912,6 +868,7 @@
       return learnCard(pid, false) + `<div class="mt-3 text-base font-black text-slate-900">Mehr dazu</div><ul class="mt-2 space-y-2 text-base text-slate-700 leading-relaxed list-disc pl-5">${c.more.map(x => `<li>${x}</li>`).join('')}</ul>${c.morePics ? `<div class="mt-3 max-w-md mx-auto">${c.morePics()}</div>` : ''}`;
     }
     function introDone(pid) { STATE.intro[pid] = 1; save(); renderPart(pid); backToTask(); }
+    PARTS.splice(4); for (const k of Object.keys(ITEMS)) if (!PARTS.some(p => p.id === k)) delete ITEMS[k]; if (typeof LEARN !== 'undefined') for (const k of Object.keys(LEARN)) if (!ITEMS[k]) delete LEARN[k];
     const BY_ID = {};
     PARTS.forEach(p => ITEMS[p.id].forEach(it => { it.part = p.id; BY_ID[it.id] = it; }));
     const PART_BY_ID = Object.fromEntries(PARTS.map(p => [p.id, p]));
