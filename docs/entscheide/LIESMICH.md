@@ -23,3 +23,4 @@ Eine Datei pro Entscheid, Name `JJJJ-MM-TT-kurzer-name.md`. Ein Entscheid wird n
 |---|---|
 | 2026-11-28 | [Umbau nach Zentral](2026-11-28-umbau-nach-zentral.md) |
 | 2026-11-28 | [Mehrere Chats gleichzeitig](2026-11-28-parallele-chats.md) |
+| 2026-12-02 | [Lernportal bleibt, Tests später über SchulAgent](2026-12-02-lernportal-bleibt-tests-schulagent.md) |
