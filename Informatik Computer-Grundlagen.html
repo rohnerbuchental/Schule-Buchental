@@ -407,7 +407,7 @@
           cats: ['kopieren', 'einfügen', 'rückgängig', 'Screenshot', 'drucken'],
           tip: 'Z steht ganz links unten: «Hoppla, zurück». V liegt neben C: zuerst kopieren, dann einfügen.' },
         { id: 'k2_teams', ex: 'teams', st: 2, nr: ['M7'], type: 'order', q: 'Du gibst in Teams deine Datei ab. Bring die Schritte in die richtige Reihenfolge.',
-          steps: ['Teams öffnen › Aufgabenbearbeitung › Freigegeben', 'Deinen Ordner öffnen, dann MI', 'Die Datei hochladen', 'Bei der Datei ⋯ › Kopieren nach', 'Abgabe › dein Ordner › MI › Hier kopieren'],
+          steps: ['Teams öffnen › Aufgabenbearbeitung › Freigegeben', 'Deinen Ordner öffnen, dann MI', 'Die Datei hochladen', 'Bei der Datei ⋯ › Kopieren nach', 'Oben ⋯ › Dokumente › Abgabe › dein Ordner › MI › Hier kopieren'],
           tip: 'Zuerst kommt die Datei in «Aufgabenbearbeitung». Kopieren nach «Abgabe» kommt ganz am Schluss.' },
         { id: 'k2_gap', ex: 'downloads', st: 2, nr: ['M5'], type: 'gap', text: 'Heruntergeladene Dateien landen zuerst im Ordner ___.',
           a: ['Downloads', 'Download'], tip: 'Herunterladen heisst auf Englisch …?',
@@ -422,8 +422,8 @@
           help: ['Es passiert nichts nach Ctrl + V? Mach den Screenshot nochmals und klicke danach zuerst ins Dokument.', 'Das Bild ist riesig? Klicke es an und zieh an einer Ecke.'],
           proof: 'In der Vorlage ist jetzt ein Bild von deinem Ordner Informatik.' },
         { id: 'k2_m6', st: 3, nr: ['M7'], type: 'mission', q: 'Mission M7: In Teams abgeben',
-          steps: ['Schliess Word. Öffne <b>Teams</b> › <b>Aufgabenbearbeitung</b> › <b>Freigegeben</b> › <b>deinen Ordner</b> › <b>MI</b>. Klicke auf <b>Erstellen oder hochladen</b> › <b>Dateien hochladen</b>. Wähle <b>Lektion2_Vorlage</b> aus OneDrive › Schule › Informatik.', 'Klicke links unter «Ausgeblendete Kanäle» auf <b>Abgabe</b> › <b>Freigegeben</b> › <b>deinen Ordner</b>. Mach einen neuen Ordner: <b>Erstellen oder hochladen</b> › <b>Ordner</b>. Gib ihm den Namen <b>MI</b>.', 'Geh zurück zu <b>Aufgabenbearbeitung</b> › dein Ordner › MI. Klicke bei der Datei auf <b>⋯</b> › <b>Kopieren nach</b> › <b>Abgabe</b> › <b>dein Ordner</b> › <b>MI</b> › <b>Hier kopieren</b>.'],
-          help: ['Ordner MI fehlt in «Aufgabenbearbeitung»? Mach ihn gleich: Erstellen oder hochladen › Ordner › MI.', 'Du siehst «Abgabe» nicht? Klicke links unten auf «Ausgeblendete Kanäle».', 'Falsche Datei kopiert? Sag es deiner Lehrperson. In «Abgabe» kannst du nichts löschen.'],
+          steps: ['Schliess Word. Öffne <b>Teams</b> › <b>Aufgabenbearbeitung</b> › <b>Freigegeben</b> › <b>deinen Ordner</b> › <b>MI</b>. Klicke auf <b>Erstellen oder hochladen</b> › <b>Dateien hochladen</b>. Wähle <b>Lektion2_Vorlage</b> aus OneDrive › Schule › Informatik.', 'Klicke bei der Datei auf <b>⋯</b> › <b>Kopieren nach</b>. Klicke im Fenster oben auf <b>⋯</b> › <b>Dokumente</b> › <b>Abgabe</b> › <b>deinen Ordner</b>. Achtung: Nimm <b>Abgabe</b>, nicht «Abgabeordner»!', 'Fehlt in deinem Ordner der Ordner <b>MI</b>? Klicke auf <b>Neuer Ordner</b> und schreib <b>MI</b>. Öffne <b>MI</b> und klicke auf <b>Hier kopieren</b>.'],
+          help: ['Ordner MI fehlt in «Aufgabenbearbeitung»? Mach ihn gleich: Erstellen oder hochladen › Ordner › MI.', 'Du siehst «Abgabe» nicht? Klicke im Fenster «Kopieren nach» ganz oben auf ⋯ › Dokumente. «Abgabeordner» ist der falsche Ordner.', 'Falsche Datei kopiert? Sag es deiner Lehrperson. In «Abgabe» kannst du nichts löschen.'],
           proof: 'In «Abgabe» › dein Ordner › MI liegt die Lektion2_Vorlage ✔' }
       ]
     };
@@ -442,7 +442,7 @@
       "platz": "Wichtiges nach OneDrive verschieben, Altes in Downloads löschen. So bleibt Platz auf dem Laptop.",
       "shot": "Screenshot: Windows + Shift + S, dann mit der Maus ein Rechteck ziehen. Das Bild ist jetzt in der Zwischenablage.",
       "tasten": "Ctrl + C kopieren · Ctrl + V einfügen · Ctrl + Z rückgängig · Windows + Shift + S Screenshot.",
-      "teams": "Abgeben in Teams: Kanal «Aufgabenbearbeitung» › Freigegeben › dein Ordner › MI. Bei der Datei ⋯ › Kopieren nach › «Abgabe» › dein Ordner › MI. Dort sieht deine Lehrperson die Arbeit."
+      "teams": "Abgeben in Teams: Kanal «Aufgabenbearbeitung» › Freigegeben › dein Ordner › MI. Bei der Datei ⋯ › Kopieren nach, im Fenster oben ⋯ › Dokumente › «Abgabe» (nicht «Abgabeordner») › dein Ordner › MI. Dort sieht deine Lehrperson die Arbeit."
     };
     const BANKS = {};
     const BANKS_ES = {};
@@ -540,7 +540,7 @@
       k2_tasten: { qEs: '¿Qué hacen estas teclas? Relaciona.', catsEs: ['copiar', 'pegar', 'deshacer', 'captura de pantalla', 'imprimir'],
         tipEs: 'La Z está abajo a la izquierda: «uy, volver atrás». La V está al lado de la C: primero copiar, después pegar.' },
       k2_teams: { qEs: 'Entregas tu archivo en Teams. Pon los pasos en el orden correcto.',
-        stepsEs: ['Abrir Teams › Aufgabenbearbeitung › Freigegeben', 'Abrir tu carpeta, después MI', 'Cargar el archivo', 'En el archivo ⋯ › Kopieren nach', 'Abgabe › tu carpeta › MI › Hier kopieren'],
+        stepsEs: ['Abrir Teams › Aufgabenbearbeitung › Freigegeben', 'Abrir tu carpeta, después MI', 'Cargar el archivo', 'En el archivo ⋯ › Kopieren nach', 'Arriba ⋯ › Dokumente › Abgabe › tu carpeta › MI › Hier kopieren'],
         tipEs: 'Primero el archivo va a «Aufgabenbearbeitung». Copiar a «Abgabe» va al final de todo.' },
       k2_gap: { textEs: 'Los archivos descargados van primero a la carpeta ___.', tipEs: 'Descargar en inglés se dice …', whyEs: 'La carpeta se llama Downloads.' },
       k2_m4: { qEs: 'Misión M5: Descargar y ordenar', linkTextEs: '📥 Descargar la plantilla',
@@ -552,8 +552,8 @@
         helpEs: ['¿No pasa nada después de Ctrl + V? Haz la captura otra vez y después haz clic primero en el documento.', '¿La imagen es enorme? Haz clic en ella y tira de una esquina.'],
         proofEs: 'En la plantilla ahora hay una imagen de tu carpeta Informatik.' },
       k2_m6: { qEs: 'Misión M7: Entregar en Teams',
-        stepsEs: ['Cierra Word. Abre <b>Teams</b> › <b>Aufgabenbearbeitung</b> › <b>Freigegeben</b> (compartido) › <b>tu carpeta</b> › <b>MI</b>. Haz clic en <b>Erstellen oder hochladen</b> (crear o cargar) › <b>Dateien hochladen</b> (cargar archivos). Elige <b>Lektion2_Vorlage</b> en OneDrive › Schule › Informatik.', 'A la izquierda, en «Ausgeblendete Kanäle» (canales ocultos), haz clic en <b>Abgabe</b> (entrega) › <b>Freigegeben</b> › <b>tu carpeta</b>. Haz una carpeta nueva: <b>Erstellen oder hochladen</b> › <b>Ordner</b> (carpeta). Ponle el nombre <b>MI</b>.', 'Vuelve a <b>Aufgabenbearbeitung</b> › tu carpeta › MI. En el archivo haz clic en <b>⋯</b> › <b>Kopieren nach</b> (copiar en) › <b>Abgabe</b> › <b>tu carpeta</b> › <b>MI</b> › <b>Hier kopieren</b> (copiar aquí).'],
-        helpEs: ['¿Falta la carpeta MI en «Aufgabenbearbeitung»? Hazla ahora: Erstellen oder hochladen › Ordner › MI.', '¿No ves «Abgabe»? Haz clic abajo a la izquierda en «Ausgeblendete Kanäle» (canales ocultos).', '¿Copiaste el archivo equivocado? Díselo a tu profe. En «Abgabe» no puedes borrar nada.'],
+        stepsEs: ['Cierra Word. Abre <b>Teams</b> › <b>Aufgabenbearbeitung</b> › <b>Freigegeben</b> (compartido) › <b>tu carpeta</b> › <b>MI</b>. Haz clic en <b>Erstellen oder hochladen</b> (crear o cargar) › <b>Dateien hochladen</b> (cargar archivos). Elige <b>Lektion2_Vorlage</b> en OneDrive › Schule › Informatik.', 'En el archivo haz clic en <b>⋯</b> › <b>Kopieren nach</b> (copiar en). En la ventana, arriba, haz clic en <b>⋯</b> › <b>Dokumente</b> (documentos) › <b>Abgabe</b> (entrega) › <b>tu carpeta</b>. Atención: elige <b>Abgabe</b>, ¡no «Abgabeordner»!', '¿En tu carpeta falta la carpeta <b>MI</b>? Haz clic en <b>Neuer Ordner</b> (carpeta nueva) y escribe <b>MI</b>. Abre <b>MI</b> y haz clic en <b>Hier kopieren</b> (copiar aquí).'],
+        helpEs: ['¿Falta la carpeta MI en «Aufgabenbearbeitung»? Hazla ahora: Erstellen oder hochladen › Ordner › MI.', '¿No ves «Abgabe»? En la ventana «Kopieren nach», arriba del todo, haz clic en ⋯ › Dokumente. «Abgabeordner» es la carpeta equivocada.', '¿Copiaste el archivo equivocado? Díselo a tu profe. En «Abgabe» no puedes borrar nada.'],
         proofEs: 'En «Abgabe» › tu carpeta › MI está la Lektion2_Vorlage ✔' }
     };
     Object.values(ITEMS).flat().forEach(it => Object.assign(it, ITEMS_ES[it.id] || {}));
@@ -571,7 +571,7 @@
       platz: 'Mueve lo importante a OneDrive y borra lo viejo en Downloads. Así queda espacio en el portátil.',
       shot: 'Captura: Windows + Shift + S, después marca un rectángulo con el ratón. La imagen está en el portapapeles.',
       tasten: 'Ctrl + C copiar · Ctrl + V pegar · Ctrl + Z deshacer · Windows + Shift + S captura de pantalla.',
-      teams: 'Entregar en Teams: canal «Aufgabenbearbeitung» › Freigegeben › tu carpeta › MI. En el archivo ⋯ › Kopieren nach (copiar en) › «Abgabe» › tu carpeta › MI. Allí tu profe ve el trabajo.'
+      teams: 'Entregar en Teams: canal «Aufgabenbearbeitung» › Freigegeben › tu carpeta › MI. En el archivo ⋯ › Kopieren nach (copiar en), en la ventana arriba ⋯ › Dokumente › «Abgabe» (no «Abgabeordner») › tu carpeta › MI. Allí tu profe ve el trabajo.'
     };
     const BY_ID = {};
     PARTS.forEach(p => ITEMS[p.id].forEach(it => { it.part = p.id; BY_ID[it.id] = it; }));
