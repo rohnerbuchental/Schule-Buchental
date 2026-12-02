@@ -351,7 +351,7 @@
           cats: ['Bild', 'Word', 'Excel', 'PDF', 'Video'],
           tip: 'Schau nur auf die Buchstaben nach dem Punkt: doc = Dokument, xls = Tabelle, jpg = Foto.' },
         { id: 'k1_f2', ex: 'f2', st: 2, nr: ['M3'], type: 'gap', text: 'Du hast eine Datei angeklickt. Mit der Taste ___ kannst du sie schnell umbenennen.',
-          a: ['F2', 'F 2'], tip: 'Es ist eine Taste ganz oben auf der Tastatur, mit F und einer Zahl.',
+          a: ['F2', 'F 2'], noHint: true, tip: 'Es ist eine Taste ganz oben auf der Tastatur, mit F und einer Zahl.',
           why: 'Datei anklicken, F2 drücken, neuen Namen schreiben, Enter.' },
         { id: 'k1_m1', st: 3, nr: ['M1'], type: 'mission', q: 'Mission M1: Baue deine Ordner',
           steps: ['Öffne den <b>Datei-Explorer</b> (gelber Ordner unten in der Leiste).', 'Klicke links auf <b>OneDrive</b>.', 'Klicke oben auf <b>+ Neu</b> → <b>Ordner</b>. Schreib <b>Schule</b>. Drück Enter.', 'Öffne den Ordner <b>Schule</b> (Doppelklick). Mach darin den Ordner <b>Informatik</b>.'],
@@ -1120,7 +1120,7 @@
               <input id="gap-in" type="text" placeholder="${tr('Wort schreiben …', 'Escribe la palabra …')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
                 onkeydown="if(event.key==='Enter'){event.preventDefault();submitGap('${pid}',false);}"
                 class="w-full bg-white border-2 border-slate-300 rounded-2xl px-4 py-3 text-lg font-semibold text-slate-800">
-              ${Q.hint ? `<div class="text-base font-bold text-sky-800">💡 ${tr(`Das Wort beginnt mit «${esc(ans0.charAt(0))}» und hat ${ans0.length} Buchstaben.`, ans0.includes(' ') ? `La respuesta empieza con «${esc(ans0.charAt(0))}» y tiene ${ans0.replace(/ /g, '').length} letras (${ans0.split(' ').length} palabras).` : `La palabra empieza con «${esc(ans0.charAt(0))}» y tiene ${ans0.length} letras.`)}</div>` : `<button type="button" onclick="gapHint('${pid}')" class="min-h-[44px] text-base font-bold text-sky-700 underline">${tr('💡 Hilfe: erster Buchstabe', '💡 Ayuda: primera letra')}</button>`}
+              ${it.noHint ? '' : Q.hint ? `<div class="text-base font-bold text-sky-800">💡 ${tr(`Das Wort beginnt mit «${esc(ans0.charAt(0))}» und hat ${ans0.length} Buchstaben.`, ans0.includes(' ') ? `La respuesta empieza con «${esc(ans0.charAt(0))}» y tiene ${ans0.replace(/ /g, '').length} letras (${ans0.split(' ').length} palabras).` : `La palabra empieza con «${esc(ans0.charAt(0))}» y tiene ${ans0.length} letras.`)}</div>` : `<button type="button" onclick="gapHint('${pid}')" class="min-h-[44px] text-base font-bold text-sky-700 underline">${tr('💡 Hilfe: erster Buchstabe', '💡 Ayuda: primera letra')}</button>`}
               <button type="button" onclick="submitGap('${pid}',false)" class="w-full ${BTN_MAIN}">${tr('✓ Prüfen', '✓ Comprobar')}</button>
             </div>`;
         }
