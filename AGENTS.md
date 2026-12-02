@@ -53,4 +53,4 @@ Seiten:
 
 ## 4. Gelernte Fehler
 
-- noch keine
+- Vorschau für die Lehrperson immer nach `docs/regeln.md` (Arbeitsablauf Punkt 4): echt durchspielbar, nichts vorab abhaken, Leiste «◀ Zurück | Weiter ▶» und «↺ Lektion neu». Nie die fertige Schülerseite oder eine vorab abgehakte Fassung schicken (2.12.2026).
