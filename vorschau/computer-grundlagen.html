@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <base href="../">
+  <script>window.__onReady=function(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else setTimeout(f,0);};</script>
+  
   <meta name="robots" content="noindex">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -276,7 +277,7 @@
       ${lab ? '<text x="14" y="112" font-size="10" fill="#64748b">Schriftart</text><text x="128" y="112" font-size="10" fill="#64748b">Grösse</text><text x="178" y="112" font-size="10" fill="#64748b">fett · kursiv · unterstrichen · Farbe · Textmarker</text>' : ''}
     </svg>`;
     const PICS = { cloud: ICON_CLOUD, folder: ICON_FOLDER, trash: ICON_TRASH, download: ICON_DOWNLOAD, explorer: SVG_EXPLORER, word: SVG_WORD };
-    const VORLAGE = 'dateien/Lektion2_Vorlage.docx';
+    const VORLAGE = 'https://rohnerbuchental.github.io/Schule-Buchental/dateien/Lektion2_Vorlage.docx';
 
     // ==============================================================
     // TEILE UND AUFGABEN (Inhalt = Missionsblatt Computer-Grundlagen, Missionen M1–M7)
@@ -367,7 +368,7 @@
           steps: ['Geh im Explorer zu <b>OneDrive › Schule</b>. Mach dort den Ordner <b>Deutsch</b>.', 'Öffne den Ordner <b>Informatik</b>. Klicke die Datei <b>Informatik_Uebung</b> an. Drück <b>F2</b> und schreib <b>Deutsch_Uebung</b>. Enter.', 'Hoppla, die Datei ist jetzt im falschen Ordner! Drück <b>Ctrl + X</b> (ausschneiden).', 'Öffne den Ordner <b>Deutsch</b>. Drück <b>Ctrl + V</b> (einfügen).'],
           help: ['Die Datei ist geöffnet? Schliess sie zuerst in Word. Offene Dateien kann man nicht umbenennen.', 'Hinter dem Namen steht «.docx»? Lass das stehen und ändere nur den Teil davor.', 'Du findest die Datei nicht mehr? Schau zuerst in «Deutsch» und in «Informatik».'],
           proof: 'Deutsch_Uebung ist im Ordner Deutsch und nicht mehr im Ordner Informatik.' },
-        { id: 'k1_m4', st: 3, nr: ['M4'], type: 'mission', q: 'Mission M4: Aufräum-Challenge', link: 'dateien/Chaos-Ordner.zip', linkText: '📥 Chaos-Ordner herunterladen',
+        { id: 'k1_m4', st: 3, nr: ['M4'], type: 'mission', q: 'Mission M4: Aufräum-Challenge', link: 'https://rohnerbuchental.github.io/Schule-Buchental/dateien/Chaos-Ordner.zip', linkText: '📥 Chaos-Ordner herunterladen',
           steps: ['Tippe oben auf <b>📥 Chaos-Ordner herunterladen</b>.', 'Im Explorer bei <b>Downloads</b>: Rechtsklick auf <b>Chaos-Ordner.zip</b> › <b>Alle extrahieren</b> › Extrahieren.', 'Verschiebe den Ordner <b>Chaos-Ordner</b> nach <b>OneDrive › Schule</b> (Ctrl + X, Ctrl + V).', 'Mach in <b>Schule</b> die fehlenden Fach-Ordner: <b>Englisch</b>, <b>RZG</b>, <b>BG</b> (Deutsch und Informatik hast du schon).', 'Öffne im Chaos-Ordner jede Datei kurz: Oben steht, worum es geht. Schliess sie wieder.', 'Gib jeder Datei einen <b>guten Namen</b> (F2), z.B. <b>Deutsch_Aufsatz_Ferientag</b>.', 'Verschiebe jede Datei in den <b>richtigen Fach-Ordner</b> (Ctrl + X, Ctrl + V). Eine Datei gibt es doppelt: Lösch die Kopie.', 'Am Schluss ist der Chaos-Ordner leer: <b>Lösch ihn</b>. Lösch auch <b>Chaos-Ordner.zip</b> in Downloads.'],
           help: ['Datei lässt sich nicht umbenennen? Schliess sie zuerst (Word, Excel oder Bild-Fenster zu).', 'Ein guter Name hat Fach und Thema: Englisch_Woerter_Unit2, RZG_Skizze_Vulkan …', 'Die Endung (.docx, .pdf, .jpg) lässt du stehen.', 'Welche ist die Kopie? Die Datei, die mit «Kopie von» beginnt.'],
           proof: 'In Deutsch 3 Dateien mehr, in Englisch 3, RZG 2, Informatik 2, BG 1. Alle mit Fach im Namen. Kein Chaos-Ordner mehr.' }
@@ -1362,7 +1363,7 @@
     function renderTheory() {
       $('theory-k1-svg').innerHTML = SVG_EXPLORER();
     }
-    document.addEventListener('DOMContentLoaded', function () {
+    window.__onReady( function () {
       load();
       setLang(LANG);
       renderTheory();
@@ -1399,7 +1400,7 @@ function tInfo() {
   const it = list[cur]; document.getElementById('tnav-info').textContent = `${cur + 1} von ${list.length} · ` + (it ? (it.st === 3 ? (it.nr || [''])[0] : 'Stufe ' + it.st) : '');
 }
 document.addEventListener('click', () => setTimeout(tInfo, 0));
-document.addEventListener('DOMContentLoaded', () => setTimeout(tInfo, 50));
+window.__onReady( () => setTimeout(tInfo, 50));
 </script>
 
 </body>
