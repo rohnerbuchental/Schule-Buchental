@@ -595,7 +595,7 @@
     const REVIEW_DAYS = [1, 3];     // Wiederholen nach 1 Tag und nach weiteren 3 Tagen
     const REVIEW_N = 4;             // so viele gemischte Aufgaben pro Wiederholung
     const DAY = 864e5, EARLY = 4 * 36e5;   // «morgen» = schon nach 20 Stunden
-    const STATE = { parts: {}, days: [], last: null, view: 'home', drafts: {}, ticks: {} };
+    const STATE = { parts: {}, days: [], last: null, view: 'home', drafts: {}, ticks: {}, again: {} };
     function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(STATE)); } catch (e) {} }
     function load() {
       try {
@@ -607,6 +607,7 @@
         if (s.view === 'home' || PART_BY_ID[s.view]) STATE.view = s.view;
         if (s.drafts && typeof s.drafts === 'object') STATE.drafts = s.drafts;
         if (s.ticks && typeof s.ticks === 'object') STATE.ticks = s.ticks;
+        if (s.again && typeof s.again === 'object') STATE.again = s.again;
       } catch (e) {}
     }
     function PS(pid) {
@@ -675,7 +676,8 @@
     function newQuestion(pid) {
       const Q = QS[pid] = freshQ(pid), s = PS(pid);
       let id = null;
-      if (EXTRA[pid] && EXTRA[pid].length) { Q.review = 'extra'; id = EXTRA[pid][0]; }
+      if (BY_ID[STATE.again[pid]] && ITEMS[pid].includes(BY_ID[STATE.again[pid]])) { Q.review = 'again'; id = STATE.again[pid]; }   // Mission nochmals geöffnet
+      else if (EXTRA[pid] && EXTRA[pid].length) { Q.review = 'extra'; id = EXTRA[pid][0]; }
       else if (revDue(pid)) {
         if (!s.revQueue.length || s.revQueue.some(x => !BY_ID[x])) { s.revQueue = pickReview(pid); save(); }
         Q.review = 'rev'; id = s.revQueue[0];
@@ -772,7 +774,8 @@
       const Q = curQ(pid), s = PS(pid), id = Q.id, before = curStage(pid);
       // Erst nach falschem Versuch richtig: Lob, aber die Aufgabe kommt später nochmals (Wunsch Lehrperson: was falsch war, kommt wieder)
       const retry = ok && !!((Q.tried || []).length || Q.sortHint || Object.keys(Q.rowTried || {}).length);
-      if (Q.review) {
+      if (Q.review === 'again') delete STATE.again[pid];   // Sterne bleiben, danach geht es normal weiter
+      else if (Q.review) {
         const rq = Q.review === 'rev' ? s.revQueue : EXTRA[pid];
         const i = rq.indexOf(id); if (i >= 0) rq.splice(i, 1);
         if (!ok || retry) rq.splice(Math.min(2, rq.length), 0, id);
@@ -1173,6 +1176,7 @@
           h += left ? `<div class="mt-3 w-full min-h-[52px] px-4 rounded-2xl border-2 border-slate-200 bg-slate-100 text-slate-600 text-base font-bold flex items-center justify-center">${tr(`Noch ${left} ${left === 1 ? 'Schritt' : 'Schritte'} abhaken`, `Faltan ${left} ${left === 1 ? 'paso' : 'pasos'} por marcar`)}</div>`
             : `<button type="button" onclick="missionDone('${pid}')" class="mt-3 w-full min-h-[56px] px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-lg font-black shadow-sm pop">${tr('✔ Mission geschafft!', '✔ ¡Misión cumplida!')}</button>`;
           h += `<button type="button" onclick="missionHelp('${pid}')" class="mt-2 w-full ${BTN_SOFT}">${Q.help.tip ? tr('Hilfe zuklappen', 'Cerrar la ayuda') : tr('🆘 Ich komme nicht weiter', '🆘 No sé seguir')}</button>`;
+          if (Q.review === 'again') h += `<button type="button" onclick="againCancel('${pid}')" class="${DUNNO_BTN}">${tr('Abbrechen, zurück', 'Cancelar y volver')}</button>`;
         }
       }
       return h;
@@ -1222,7 +1226,7 @@
         const rest = it.type === 'gap' ? '' : esc(L(it, 'q') || '');
         let html = `
           <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 mb-2">
-            <span>${Q.review ? tr('🔁 Wiederholen', '🔁 Repasar') : `${st.icon} ${tr('Stufe', 'Nivel')} ${it.st}: ${L(st, 'label')}`}</span>
+            <span>${Q.review === 'again' ? tr('↺ Nochmals', '↺ Otra vez') : Q.review ? tr('🔁 Wiederholen', '🔁 Repasar') : `${st.icon} ${tr('Stufe', 'Nivel')} ${it.st}: ${L(st, 'label')}`}</span>
             <span class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">${nrText(it)}</span></span>
           </div>
           ${rest ? `<div class="text-lg sm:text-xl font-black text-slate-900 leading-snug wrap-any">${rest}</div>` : ''}
@@ -1256,7 +1260,7 @@
     // «Nochmals üben»: ganzer Teil von vorne, mit Rückfrage
     function renderReset(pid) {
       const any = TASKS[pid].score() > 0;
-      $('reset-' + pid).innerHTML = CONFIRM_RESET === pid ? `
+      $('reset-' + pid).innerHTML = missionsHtml(pid) + (CONFIRM_RESET === pid ? `
         <div class="rounded-3xl border-2 border-yellow-300 bg-yellow-50 p-4 space-y-3">
           <div class="text-base font-bold text-slate-900">${tr('Diesen Teil wirklich von vorne üben?', '¿De verdad quieres practicar esta parte desde el principio?')}</div>
           <div class="text-base text-slate-700">${tr('Die Sterne und der Fortschritt in diesem Teil gehen dabei weg. Die anderen Teile bleiben.', 'Las estrellas y el progreso de esta parte se borran. Las otras partes se quedan.')}</div>
@@ -1264,14 +1268,44 @@
             <button type="button" onclick="cancelReset()" class="${BTN_SOFT}">${tr('Abbrechen', 'Cancelar')}</button>
             <button type="button" onclick="doReset('${pid}')" class="${BTN_MAIN}">${tr('Ja, neu starten', 'Sí, empezar de nuevo')}</button>
           </div>
-        </div>` : `<div class="text-center"><button type="button" onclick="askReset('${pid}')" ${any ? '' : 'disabled'} class="min-h-[44px] px-3 text-sm font-semibold text-slate-500 hover:text-slate-700 underline underline-offset-2 ${any ? '' : 'opacity-40 cursor-not-allowed'}">${tr('🔀 Nochmals üben (diesen Teil von vorne)', '🔀 Practicar otra vez (esta parte desde el principio)')}</button></div>`;
+        </div>` : `<div class="text-center"><button type="button" onclick="askReset('${pid}')" ${any ? '' : 'disabled'} class="min-h-[44px] px-3 text-sm font-semibold text-slate-500 hover:text-slate-700 underline underline-offset-2 ${any ? '' : 'opacity-40 cursor-not-allowed'}">${tr('🔀 Nochmals üben (diesen Teil von vorne)', '🔀 Practicar otra vez (esta parte desde el principio)')}</button></div>`);
     }
+    // Mission nochmals öffnen (Wunsch Lehrperson 02.12.2026): Wer eine Mission abgehakt, aber nicht gemacht hat,
+    // kann sie wieder öffnen und von vorne machen. Häkchen werden leer, Sterne bleiben.
+    function missionsHtml(pid) {
+      const s = PS(pid), ms = ITEMS[pid].filter(it => it.type === 'mission');
+      if (!ms.some(it => s.done[it.id])) return '';
+      const Q = QS[pid];
+      return `<div class="mb-3 rounded-3xl border-2 border-slate-200 bg-white p-4 space-y-2">
+          <div class="text-base font-black text-slate-900">${tr('📄 Deine Missionen in diesem Teil', '📄 Tus misiones en esta parte')}</div>
+          <div class="text-sm text-slate-600">${tr('Noch nicht fertig oder nicht abgegeben? Öffne die Mission nochmals und mach sie von vorne. Deine Sterne bleiben.', '¿No la terminaste o no la entregaste? Abre la misión otra vez y hazla desde el principio. Tus estrellas se quedan.')}</div>
+          ${ms.map(it => {
+            const d = !!s.done[it.id], cur = Q && Q.review === 'again' && Q.id === it.id;
+            const right = cur ? `<span class="text-sm font-bold text-indigo-700">${tr('↑ ist oben offen', '↑ está abierta arriba')}</span>`
+              : d ? `<button type="button" onclick="againMission('${pid}','${it.id}')" class="${BTN_SMALL} bg-indigo-50 border-indigo-300 text-indigo-800 hover:bg-indigo-100">${tr('↺ Nochmals öffnen', '↺ Abrir otra vez')}</button>`
+              : `<span class="text-sm text-slate-500">${tr('noch nicht gemacht', 'todavía no hecha')}</span>`;
+            return `<div class="flex items-center gap-2 flex-wrap rounded-2xl border ${d ? 'border-emerald-200 bg-emerald-50/60' : 'border-slate-200 bg-slate-50'} px-3 py-2"><span class="flex-1 min-w-[10rem] text-base font-semibold text-slate-800 wrap-any">${d ? '✅' : '⬜'} ${esc(L(it, 'q'))}</span>${right}</div>`;
+          }).join('')}
+        </div>`;
+    }
+    function againMission(pid, id) {
+      const it = BY_ID[id];
+      if (!it || it.type !== 'mission' || !PS(pid).done[id]) return;
+      STATE.again[pid] = id;
+      delete STATE.ticks[id];
+      save();
+      newQuestion(pid);
+      renderPart(pid, true);
+      const c = $('card-' + pid); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function againCancel(pid) { delete STATE.again[pid]; save(); continuePart(pid); }
     function askReset(pid) { CONFIRM_RESET = pid; renderReset(pid); }
     function cancelReset() { const pid = CONFIRM_RESET; CONFIRM_RESET = null; if (pid) renderReset(pid); }
     function doReset(pid) {
       delete STATE.parts[pid];
       ITEMS[pid].forEach(it => { delete STATE.drafts[it.id]; delete STATE.ticks[it.id]; });
       delete EXTRA[pid];
+      delete STATE.again[pid];
       CONFIRM_RESET = null;
       save();
       newQuestion(pid);
