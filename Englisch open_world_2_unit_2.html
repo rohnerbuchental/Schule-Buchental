@@ -1766,8 +1766,7 @@
           rows: [
             ['🧍', 'Adjektiv', 'sagt, wie jemand oder etwas <b>ist</b>: <span lang="en">a <b>calm</b> girl</span>.'],
             ['🏃', 'Adverb', 'sagt, wie jemand etwas <b>macht</b>: <span lang="en">she talks <b>calmly</b></span>.'],
-            ['🔎', 'Nach is / was / are', 'kommt das Adjektiv: <span lang="en">The girl is <b>calm</b>.</span>'],
-            ['📗', 'Im Buch', 'Language Companion L2.3']
+            ['🔎', 'Nach is / was / are', 'kommt das Adjektiv: <span lang="en">The girl is <b>calm</b>.</span>']
           ],
           try: 'Lies den Satz. Steht ein <b>Tun-Wort</b> (talks, plays, runs) da und fragst du «wie macht er das?» → Adverb. Sonst → Adjektiv.',
           tip: 'Frag dich: Geht es darum, wie jemand <b>ist</b>, oder wie jemand etwas <b>macht</b>?',
@@ -1777,8 +1776,7 @@
           pic: () => chip('calm', 'calm<b class="text-emerald-700">ly</b>', 'border-emerald-300') + chip('nice', 'nice<b class="text-emerald-700">ly</b>', 'border-emerald-300'),
           rows: [
             ['✏️', 'So geht’s', 'Adjektiv abschreiben, dann <b>-ly</b> anhängen.'],
-            ['🧩', 'Beispiel', '<span lang="en">useful → useful<b>ly</b></span>, <span lang="en">nice → nice<b>ly</b></span> (das e bleibt).'],
-            ['📗', 'Im Buch', 'Language Companion L2.3']
+            ['🧩', 'Beispiel', '<span lang="en">useful → useful<b>ly</b></span>, <span lang="en">nice → nice<b>ly</b></span> (das e bleibt).']
           ],
           try: 'Das Wort in der Klammer abschreiben und <b>ly</b> dazu. Fertig.',
           tip: 'Schreib das Wort aus der Klammer ab. Welche zwei Buchstaben kommen dazu?',
@@ -1789,8 +1787,7 @@
           rows: [
             ['🍬', 'Endet auf -y', 'y wird zu <b>-ily</b>: <span lang="en">heavy → heav<b>ily</b></span>'],
             ['🧶', 'Endet auf -le', 'e weg, dann <b>y</b>: <span lang="en">gentle → gent<b>ly</b></span>'],
-            ['✨', 'Endet auf -ic', '<b>-ally</b> dazu: <span lang="en">magic → magic<b>ally</b></span>'],
-            ['📗', 'Im Buch', 'Language Companion L2.3']
+            ['✨', 'Endet auf -ic', '<b>-ally</b> dazu: <span lang="en">magic → magic<b>ally</b></span>']
           ],
           try: 'Schau zuerst die <b>letzten zwei Buchstaben</b> vom Wort in der Klammer an. Dann die passende Regel.',
           tip: 'Schau die letzten zwei Buchstaben vom Wort in der Klammer an: -y, -le oder -ic?',
@@ -1803,8 +1800,7 @@
           rows: [
             ['⭐', 'good → well', 'Hier ist das Adverb ein ganz anderes Wort.'],
             ['🟰', 'fast, hard, late, early', 'Das Adverb bleibt <b>gleich</b>, <span class="whitespace-nowrap">kein -ly</span>.'],
-            ['⚠️', 'Achtung', '<span lang="en">hardly</span> heisst «kaum». Das ist etwas anderes.'],
-            ['📗', 'Im Buch', 'Language Companion L2.4']
+            ['⚠️', 'Achtung', '<span lang="en">hardly</span> heisst «kaum». Das ist etwas anderes.']
           ],
           try: 'Diese fünf Wörter musst du auswendig wissen: <span lang="en"><b>good, fast, hard, late, early</b></span>.',
           tip: 'Das ist eine der fünf Ausnahmen. Bekommt das Wort ein -ly oder nicht?',
@@ -1829,7 +1825,7 @@
     const gIntroOpen = () => !G.review && G.phase === 'ask' && !!gLearn() && !STATE.gIntro[gIntroKey()];
     function gLearnCard(c, intro) {
       return `<div class="rounded-3xl border-2 border-sky-200 bg-sky-50 p-4 space-y-3 text-left">
-        <div class="text-lg font-black text-slate-900">👀 Zuerst lesen <span class="text-sm font-bold text-slate-500">· 1 Minute</span></div>
+        <div class="text-lg font-black text-slate-900">${intro ? '👀 Zuerst lesen <span class="text-sm font-bold text-slate-500">· 1 Minute</span>' : '⭐ Das Wichtigste'}</div>
         <div class="flex flex-wrap justify-center gap-2">${c.pic()}</div>
         <ul class="space-y-2">${c.rows.map(([i, t, x]) => `<li class="flex items-start gap-3 rounded-2xl bg-white border border-sky-100 px-3 py-2"><span class="shrink-0 w-8 text-center text-xl leading-7">${i}</span><span class="min-w-0 text-base text-slate-700"><b class="text-slate-900">${t}:</b> ${x}</span></li>`).join('')}</ul>
         <div class="rounded-2xl border-2 border-yellow-300 bg-yellow-50 px-3 py-2.5 text-base text-slate-800">✋ <b>Probier es gleich:</b> ${c.try}</div>
