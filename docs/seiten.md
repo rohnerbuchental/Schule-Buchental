@@ -82,6 +82,7 @@ Vor der Arbeit an einer Seite nur ihren Abschnitt lesen (`grep -n "^## " docs/se
 - **Bewertung an einer Stelle:** `TASKS` pro Teil (`max` = Anzahl Aufgaben, `score()` = erledigte). Fortschritt, Kacheln und Sterne nutzen nur das.
 - **Bilder:** alle selbst gezeichnet (Inline-SVG): Vulkan-Schnitt mit antippbaren Teilen (`svgVulkan`, auch «?»-Markierung für die Lücken), 3 Skizzen der Arten, Hawaii-Inselkette (Kauai älteste), Pazifik mit Vulkanen, Seismogramm, Schicht-/Schildvulkan. **Das Dossier-Bild nicht verwenden** (Urheberrecht, Repo öffentlich).
 - **Test:** Übungen sind dem Test ähnlich, aber nicht gleich (andere Beispiele: Hawaii-Inseln statt X/Y/Z, Fujiyama/Mauna Loa, andere Sätze). Keine Test-Aufgabe 1:1.
+- **Tsunami-Tabelle (Theorie Teil 4), Lehrperson 03.12.2026:** Zeile heisst «Welcher Teil des Wassers bewegt sich?» (nur das Wasser oben / das ganze Wasser, vom Grund bis oben), gleich wie Test, Lernziel-Blatt und Lösungsheft. Grund: «Bewegung des Wassers» war im Test unklar.
 - **Gespeichert** unter `rzg2_pfad` (pro Teil erledigte Aufgaben, Warteschlange, Wiederholungen; Übungstage; Entwürfe der offenen Antworten). Alte Schlüssel `rzg_dyn2_*` werden nicht mehr gelesen. «🔀 Nochmals üben» setzt nur den Teil zurück, mit Rückfrage auf der Seite.
 - Grundlagen (privat): Dossier «Dynamik der Erde» mit Lösungen der Lehrperson und Lernziel-Blatt Teil 2. Teil 1 (Aufbau der Erde, Plattentektonik) war Test 1, nicht einbauen.
 
