@@ -921,7 +921,7 @@
       const review = isDue(w);
       // Wiederholung: einmal schreiben (lange Ausdrücke: Englisch → Deutsch)
       const stage = review ? (w.noType ? 2 : 3) : Math.min(levelOf(w), STAGES.length - 1);
-      Object.assign(Q, { starUp: 0, id: w.id, stage, review, hint: false, phase: 'ask', ok: false, ans: '', dontKnow: false, mastered: false, pick: -1, tried: [], nudge: -1 });
+      Object.assign(Q, { starUp: 0, id: w.id, stage, review, hint: false, phase: 'ask', ok: false, ans: '', dontKnow: false, mastered: false, pick: -1, tried: [], nudge: -1, wmiss: null });
       Q.opts = STAGES[stage].type === 'mc' ? mcOptions(w, STAGES[stage].dir) : [];
     }
     // Wort nach der Antwort einreihen
@@ -988,7 +988,16 @@
       const inp = $('pfad-in'), ans = dontKnow ? '' : (inp ? inp.value : '');
       if (!dontKnow && !ans.trim()) { if (inp) inp.focus(); return; }
       const w = BY_ID[Q.id], dir = STAGES[Q.stage].dir;
-      answer(!dontKnow && isOk(w, dir, ans), ans, dontKnow, dontKnow ? null : missInfo(w, dir, ans));
+      const ok = !dontKnow && isOk(w, dir, ans), miss = dontKnow ? null : missInfo(w, dir, ans);
+      // Erster Fehlversuch (Wunsch Lehrperson 3.12.2026): nicht gleich die Lösung zeigen. Fast richtig → sagen, was nicht stimmt;
+      // ganz falsch → erster Buchstabe als Hilfe. Nochmals schreiben. Erst beim zweiten Fehlversuch kommt die Lösung.
+      if (!ok && !dontKnow && !Q.tried.length) {
+        Q.tried.push('w'); Q.wmiss = miss || { type: 'wrong' }; if (!miss) Q.hint = true;
+        renderPfad(true);
+        if ($('pfad-in')) $('pfad-in').value = miss ? ans : '';
+        return;
+      }
+      answer(ok, ans, dontKnow, miss);
     }
     // Englisch → Deutsch geschrieben: eigene Antwort meint dasselbe
     function overrideAnswer() {
@@ -1121,6 +1130,7 @@
             <input id="pfad-in" type="text" placeholder="${tr(`auf ${ANSWER_LANG.de[st.dir]} schreiben …`, `escribe en ${ANSWER_LANG.es[st.dir]} …`)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${st.dir === 'de2en' ? 'en' : LANG}"
               onkeydown="if(event.key==='Enter'){event.preventDefault();submitWrite(false);}"
               class="w-full bg-white border-2 border-slate-300 rounded-xl px-4 py-3 text-lg font-semibold text-slate-800">
+            ${Q.wmiss ? `<div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status">${Q.wmiss.type === 'wrong' ? `<b>${tr('Noch nicht.', 'Todavía no.')}</b> ${tr('Schau die Hilfe an.', 'Mira la ayuda.')}` : `<b>${tr('Fast richtig!', '¡Casi!')}</b> ${missTip(Q.wmiss, st.dir, answerText(w, st.dir))}`} ${tr('Schreib es nochmals!', '¡Escríbelo otra vez!')}</div>` : ''}
             ${Q.hint ? `<div class="text-sm font-bold text-sky-800">💡 ${tr('Beginnt mit', 'Empieza por')} «${esc(firstLetter(w, st.dir))}»</div>` : `<button type="button" onclick="giveHint()" class="text-sm font-bold text-sky-700 underline">💡 ${tr('Hilfe: erster Buchstabe', 'Ayuda: primera letra')}</button>`}
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="submitWrite(true)" class="px-3 py-3 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50">🤷 ${tr('Weiss ich nicht', 'No lo sé')}</button>
@@ -1579,6 +1589,15 @@
         return;
       }
       G.review = false;
+      if (G.practiceQ && G.practiceQ.length) {
+        G.practice = true; G.id = G.practiceQ[0]; G.phase = 'ask';
+        const it = gItem(G.id);
+        if (it.key === 'be') G.opts = shuffle(it.data[0].startsWith('___') ? ['Am', 'Is', 'Are'] : ['am', 'is', 'are']);
+        else if (G_STAGES[it.stage].type === 'mc') G.opts = shuffle(it.data[1]);
+        if (G_STAGES[it.stage].type === 'tiles') G.pool = shuffle(it.data.t.map((t, k) => k));
+        return;
+      }
+      G.practice = false;
       gRefill();
       if (s.stage >= G_STAGES.length) { G.id = null; G.phase = 'done'; return; }
       if (!s.queue.length) { G.id = null; G.phase = 'stageDone'; return; }
@@ -1655,7 +1674,9 @@
       G.streak = ok ? G.streak + 1 : 0;
       G.answers++; if (got) G.right++;
       markToday();
-      if (G.review) {
+      if (G.practice) {
+        G.practiceQ = (G.practiceQ || []).filter(x => x !== id);
+      } else if (G.review) {
         s.revQueue = s.revQueue.filter(x => x !== id);
         if (!s.revQueue.length) { s.rev++; s.revDue = s.rev < REVIEW_DAYS.length ? Date.now() + REVIEW_DAYS[s.rev] * DAY - EARLY : 0; }
       } else {
@@ -1708,7 +1729,12 @@
     }
     function gPlace(k) { if (G.phase !== 'ask' || !G.pool.includes(k)) return; G.pool = G.pool.filter(x => x !== k); G.placed.push(k); renderGram(); }
     function gUnplace(pos) { if (G.phase !== 'ask') return; const k = G.placed[pos]; if (k === undefined) return; G.placed.splice(pos, 1); G.pool.push(k); renderGram(); }
-    function gCheckTiles(dontKnow) { if (G.phase !== 'ask' || (!dontKnow && G.pool.length)) return; const it = gItem(G.id); gAnswer(!dontKnow && gTilesOk(it, G.placed), dontKnow ? '' : G.placed.map(k => it.data.t[k]).join(' '), !!dontKnow); }
+    function gCheckTiles(dontKnow) {
+      if (G.phase !== 'ask' || (!dontKnow && G.pool.length)) return;
+      const it = gItem(G.id);
+      if (!dontKnow && !gTilesOk(it, G.placed) && !G.tried.length) { G.tried.push('t'); G.miss = { type: 'wrong' }; G.hint = false; gHint(); return; }
+      gAnswer(!dontKnow && gTilesOk(it, G.placed), dontKnow ? '' : G.placed.map(k => it.data.t[k]).join(' '), !!dontKnow);
+    }
     function gWrite(dontKnow) {
       if (G.phase !== 'ask') return;
       const inp = $('g-in'), ans = dontKnow ? '' : (inp ? inp.value : '');
@@ -1718,6 +1744,8 @@
       // Fast richtig: nicht die Lösung zeigen, kurzer Hinweis, nochmals probieren (wie bei der Auswahl)
       const miss = ok || dontKnow ? null : gMiss(d, ans, type);
       if (miss) { G.tried.push('w'); G.miss = miss; renderGram(true); if ($('g-in')) $('g-in').value = ans; return; }
+      // Ganz falsch beim ersten Versuch (Wunsch Lehrperson 3.12.2026): Hilfe zeigen und nochmals schreiben, die Lösung erst beim zweiten Mal
+      if (!ok && !dontKnow && !G.tried.length) { G.tried.push('w'); G.miss = { type: 'wrong' }; G.hint = true; if (type === 'tiles') gHint(); renderGram(true); return; }
       G.miss = null;
       gAnswer(ok, ans, dontKnow);
     }
@@ -1822,7 +1850,7 @@
     };
     const gLearn = () => { const s = GS(); return G_LEARN[GT] && s.stage < G_STAGES.length ? G_LEARN[GT][G_STAGES[s.stage].key] : null; };
     const gIntroKey = () => GT + '-' + G_STAGES[GS().stage].key;
-    const gIntroOpen = () => !G.review && G.phase === 'ask' && !!gLearn() && !STATE.gIntro[gIntroKey()];
+    const gIntroOpen = () => !G.review && !G.practice && G.phase === 'ask' && !!gLearn() && !STATE.gIntro[gIntroKey()];
     function gLearnCard(c, intro) {
       return `<div class="rounded-3xl border-2 border-sky-200 bg-sky-50 p-4 space-y-3 text-left">
         <div class="text-lg font-black text-slate-900">${intro ? '👀 Zuerst lesen <span class="text-sm font-bold text-slate-500">· 1 Minute</span>' : '⭐ Das Wichtigste'}</div>
@@ -1906,7 +1934,7 @@
         const it = gItem(G.id), st = G_STAGES[it.stage], right = gRight(it);
         const gx = gExHtml(it, right);
         let html = `
-          <div class="flex items-center justify-between text-sm font-semibold text-slate-600 mb-2 gap-2"><span>${G.review ? `🔁 ${tr('Wiederholen', 'Repasar')}: ${G_STAGES.find(x => x.key === G_TOPICS[GT].reviewKey).label}` : `${tr('Stufe', 'Nivel')} ${it.stage + 1}: ${st.label}`}</span><span class="shrink-0">${G.streak >= 3 ? '🔥 ' + G.streak : ''}</span></div>
+          <div class="flex items-center justify-between text-sm font-semibold text-slate-600 mb-2 gap-2"><span>${G.practice ? `🔀 ${tr('Übungsrunde', 'Ronda de práctica')}: ${G.practiceN - (G.practiceQ || []).length + (G.phase === 'answered' ? 0 : 1)} ${tr('von', 'de')} ${G.practiceN} · ${tr('zählt nicht, löscht nichts', 'no cuenta, no borra nada')}` : G.review ? `🔁 ${tr('Wiederholen', 'Repasar')}: ${G_STAGES.find(x => x.key === G_TOPICS[GT].reviewKey).label}` : `${tr('Stufe', 'Nivel')} ${it.stage + 1}: ${st.label}`}</span><span class="shrink-0">${G.streak >= 3 ? '🔥 ' + G.streak : ''}</span></div>
           ${G.review ? '' : `<div class="mb-2 text-sm text-slate-600" lang="en"><span class="font-bold" lang="${LANG}">${tr('Beispiel', 'Ejemplo')}:</span> ${st.example}</div>`}`;
         if (st.type === 'mc') {
           // Wie stark? (very / quite / not very): Frage mit Punkten von 10 steht in der Satzkarte, sonst würde jedes Wort passen
@@ -1951,7 +1979,7 @@
               <input id="g-in" type="text" placeholder="${st.placeholder || tr('am / is / are + Verb-ing …', 'am / is / are + verbo-ing …')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en"
                 onkeydown="if(event.key==='Enter'){event.preventDefault();gWrite(false);}"
                 class="w-full bg-white border-2 border-slate-300 rounded-xl px-4 py-3 text-lg font-semibold text-slate-800">
-              ${G.miss ? `<div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status"><b>${tr('Fast richtig!', '¡Casi!')}</b> ${esc(gNudgeText(G.miss, right, st.type))} ${tr('Probier nochmals!', '¡Prueba otra vez!')}</div>` : ''}
+              ${G.miss ? `<div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status">${G.miss.type === 'wrong' ? `<b>${tr('Noch nicht.', 'Todavía no.')}</b> ${tr('Lies die Hilfe unten.', 'Lee la ayuda de abajo.')}` : `<b>${tr('Fast richtig!', '¡Casi!')}</b> ${esc(gNudgeText(G.miss, right, st.type))}`} ${tr('Probier nochmals!', '¡Prueba otra vez!')}</div>` : ''}
               ${G.hint ? `<div class="text-sm font-bold text-sky-800">💡 ${st.hint ? esc(st.hint(right, it)) : `${tr('Beginnt mit', 'Empieza por')} «${esc(right.split(' ')[0])} …»`}</div>` : `<button type="button" onclick="gHint()" class="min-h-[44px] px-3 rounded-xl text-sm font-bold border-2 border-yellow-300 bg-yellow-50 text-yellow-900">💡 ${st.hint ? tr('Hilfe', 'Ayuda') : tr('Hilfe: erstes Wort', 'Ayuda: primera palabra')}</button>`}
               ${gx ? `<div>${gx.btn}${gx.box}</div>` : ''}
               <div class="grid grid-cols-2 gap-2">
@@ -2007,29 +2035,26 @@
     function backToTask() { $('task-' + BACK).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     // Leert nur diese Aufgabe und mischt neu
     function retryTask(id) {
+      // Nochmals üben löscht nie Sterne oder Fortschritt (Wunsch Lehrperson 3.12.2026): neu mischen und weiter
       if (id === 'pfad') {
-        let ok = true;
-        const pl = PARTS[STATE.part].label;
-        try { ok = window.confirm(tr(`Lernpfad ${pl} von vorne beginnen? Deine Sterne in ${pl} werden gelöscht.`, `¿Empezar la ruta de la ${pl.toLowerCase()} desde el principio? Se borran tus estrellas de la ${pl.toLowerCase()}.`)); } catch (e) {}
-        if (!ok) return;
-        STATE.path[pKey()] = { level: {}, queue: [], rev: {} };
+        P().queue = shuffle(P().queue);
         STREAK = 0;
-        save();
         newQuestion();
         renderPfad();
-        renderParts();
+        $('task-pfad').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       if (id === 'test') { STATE.tests[tKey()] = newTest(STATE.part); save(); renderTest(); }
+      // Übungsrunde: 8 Sätze aus dem, was schon gemacht ist. Zählt nicht und löscht nichts.
       if (id === 'gram') {
-        let ok = true;
-        const tl = G_TOPICS[GT].label;
-        try { ok = window.confirm(tr(`Grammatik-Pfad «${tl}» von vorne beginnen? Dein Fortschritt in diesem Thema wird gelöscht.`, `¿Empezar la ruta de gramática «${tl}» desde el principio? Se borra tu progreso en este tema.`)); } catch (e) {}
-        if (!ok) return;
-        STATE[G_TOPICS[GT].store] = null;
-        G.streak = 0;
+        const st = GS();
+        let pool = G_ALL.filter(x => st.done[x]);
+        if (!pool.length) pool = G_ALL.filter(x => G_STAGES[st.stage] && x.startsWith(G_STAGES[st.stage].key));
+        G.practiceQ = shuffle(pool).slice(0, 8); G.practiceN = G.practiceQ.length;
+        Object.assign(G, { streak: 0, answers: 0, right: 0, etappe: 0 });
+        G.token++;
         gNew();
-        save();
         renderGram();
+        backToTaskG();
       }
     }
     function renderAll() {

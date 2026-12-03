@@ -157,8 +157,8 @@
         </div>
       </a>
 
-      <!-- Tile 4: RZG (Dynamik der Erde · Test 2) -->
-      <a href="RZG%20Vulkane%20Erdbeben%20Tsunamis.html" class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-orange-500 transition-all duration-200 flex flex-col justify-between transform hover:-translate-y-1">
+      <!-- Tile 4: RZG (Dynamik der Erde · Test 2). Verschwindet am Fr 4.12.2026 um 12 Uhr (Wunsch Lehrperson: alle haben den Test gemacht). Danach Kachel ganz löschen. -->
+      <a data-bis="2026-12-04T12:00:00+01:00" href="RZG%20Vulkane%20Erdbeben%20Tsunamis.html" class="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-orange-500 transition-all duration-200 flex flex-col justify-between transform hover:-translate-y-1">
         <div class="space-y-4">
           <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-700 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-200 border border-orange-100">
             🌋
@@ -193,6 +193,10 @@
     <span data-l="es" lang="es">Plataforma de aprendizaje Schule Buchental · Todos los ejercicios guardan tu progreso automáticamente en este dispositivo.</span>
   </footer>
 
+  <script>
+    // Kacheln mit data-bis verschwinden ab diesem Zeitpunkt
+    document.querySelectorAll('[data-bis]').forEach(el => { if (Date.now() >= Date.parse(el.dataset.bis)) el.remove(); });
+  </script>
   <script>
     // Umschalter Deutsch | Español (gespeichert für alle Seiten unter «lernportal_lang»)
     const TITLE = { de: 'Lernportal · Schule Buchental', es: 'Portal de aprendizaje · Schule Buchental' };
