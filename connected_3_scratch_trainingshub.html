@@ -1255,6 +1255,12 @@
     function continuePart(pid) { newQuestion(pid); renderPart(pid, true); scrollToCard(pid); }
     function pausePart(pid) { const Q = curQ(pid); if (Q.phase !== 'etappe') return; Q.phase = 'pause'; renderPart(pid, true); }
     function startExtra(pid) { EXTRA[pid] = pickReview(pid); continuePart(pid); }
+    // «Nochmals üben» (Wunsch Lehrperson 3.12.2026): löscht nie Sterne. Übungsrunde mit bis zu 6 schon gelösten Aufgaben, zählt nicht.
+    function startPractice(pid) {
+      const s = PS(pid), ids = shuffle(ITEMS[pid].filter(it => s.done[it.id] && it.type !== 'mission').map(it => it.id)).slice(0, 6);
+      if (!ids.length) return;
+      EXTRA[pid] = ids; CONFIRM_RESET = null; continuePart(pid);
+    }
 
     // ---------- Eingaben pro Aufgabentyp ----------
     function pick(pid, i) {
@@ -1824,7 +1830,7 @@
             <button type="button" onclick="cancelReset()" class="${BTN_SOFT}">${tr('Abbrechen', 'Cancelar')}</button>
             <button type="button" onclick="doReset('${pid}')" class="${BTN_MAIN}">${tr('Ja, neu starten', 'Sí, empezar de nuevo')}</button>
           </div>
-        </div>` : `<div class="text-center"><button type="button" onclick="askReset('${pid}')" ${any ? '' : 'disabled'} class="min-h-[44px] px-3 text-sm font-semibold text-slate-500 hover:text-slate-700 underline underline-offset-2 ${any ? '' : 'opacity-40 cursor-not-allowed'}">${tr('🔀 Nochmals üben (diesen Teil von vorne)', '🔀 Practicar otra vez (esta parte desde el principio)')}</button></div>`;
+        </div>` : `<div class="text-center"><button type="button" onclick="startPractice('${pid}')" ${any ? '' : 'disabled'} class="min-h-[44px] px-3 text-sm font-semibold text-slate-500 hover:text-slate-700 underline underline-offset-2 ${any ? '' : 'opacity-40 cursor-not-allowed'}">${tr('🔀 Nochmals üben (Sterne bleiben)', '🔀 Practicar otra vez (las estrellas se quedan)')}</button></div>`;
     }
     function askReset(pid) { CONFIRM_RESET = pid; renderReset(pid); }
     function cancelReset() { const pid = CONFIRM_RESET; CONFIRM_RESET = null; if (pid) renderReset(pid); }

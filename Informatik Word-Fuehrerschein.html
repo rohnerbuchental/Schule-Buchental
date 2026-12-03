@@ -1455,6 +1455,12 @@
     function continuePart(pid) { newQuestion(pid); renderPart(pid, true); scrollToCard(pid); }
     function pausePart(pid) { const Q = curQ(pid); if (Q.phase !== 'etappe') return; Q.phase = 'pause'; renderPart(pid, true); }
     function startExtra(pid) { EXTRA[pid] = pickReview(pid); continuePart(pid); }
+    // «Nochmals üben» (Wunsch Lehrperson 3.12.2026): löscht nie Sterne. Übungsrunde mit bis zu 6 schon gelösten Aufgaben, zählt nicht.
+    function startPractice(pid) {
+      const s = PS(pid), ids = shuffle(ITEMS[pid].filter(it => s.done[it.id] && it.type !== 'mission').map(it => it.id)).slice(0, 6);
+      if (!ids.length) return;
+      EXTRA[pid] = ids; CONFIRM_RESET = null; continuePart(pid);
+    }
 
     // ---------- Eingaben pro Aufgabentyp ----------
     function pick(pid, i) {
@@ -1895,19 +1901,19 @@
             <button type="button" onclick="cancelReset()" class="${BTN_SOFT}">${tr('Abbrechen', 'Cancelar')}</button>
             <button type="button" onclick="doReset('${pid}')" class="${BTN_MAIN}">${tr('Ja, neu starten', 'Sí, empezar de nuevo')}</button>
           </div>
-        </div>` : `<div class="text-center"><button type="button" onclick="askReset('${pid}')" ${any ? '' : 'disabled'} class="min-h-[44px] px-3 text-sm font-semibold text-slate-500 hover:text-slate-700 underline underline-offset-2 ${any ? '' : 'opacity-40 cursor-not-allowed'}">${tr('🔀 Nochmals üben (diesen Teil von vorne)', '🔀 Practicar otra vez (esta parte desde el principio)')}</button></div>`);
+        </div>` : `<div class="text-center"><button type="button" onclick="startPractice('${pid}')" ${any ? '' : 'disabled'} class="min-h-[44px] px-3 text-sm font-semibold text-slate-500 hover:text-slate-700 underline underline-offset-2 ${any ? '' : 'opacity-40 cursor-not-allowed'}">${tr('🔀 Nochmals üben (Sterne bleiben)', '🔀 Practicar otra vez (las estrellas se quedan)')}</button></div>`);
     }
     // Mission nochmals öffnen (Wunsch Lehrperson 02.12.2026): Wer eine Mission abgehakt, aber nicht gemacht hat,
-    // kann sie wieder öffnen und von vorne machen. Häkchen werden leer, Sterne bleiben.
+    // kann sie wieder öffnen und von vorne machen. Häkchen werden leer; der 3. Stern kommt erst zurück, wenn die Mission wieder erledigt ist (3.12.2026).
     function missionsHtml(pid) {
       const s = PS(pid), ms = ITEMS[pid].filter(it => it.type === 'mission');
       if (!ms.some(it => s.done[it.id])) return '';
       const Q = QS[pid];
       return `<div class="mb-3 rounded-3xl border-2 border-slate-200 bg-white p-4 space-y-2">
           <div class="text-base font-black text-slate-900">${tr('📄 Deine Missionen in diesem Teil', '📄 Tus misiones en esta parte')}</div>
-          <div class="text-sm text-slate-600">${tr('Noch nicht fertig oder nicht abgegeben? Öffne die Mission nochmals und mach sie von vorne. Deine Sterne bleiben.', '¿No la terminaste o no la entregaste? Abre la misión otra vez y hazla desde el principio. Tus estrellas se quedan.')}</div>
+          <div class="text-sm text-slate-600">${tr('Noch nicht fertig oder nicht abgegeben? Öffne die Mission nochmals und mach sie von vorne. Den 3. Stern bekommst du wieder, wenn du sie fertig hast.', '¿No la terminaste o no la entregaste? Abre la misión otra vez y hazla desde el principio. Recuperas la 3.ª estrella cuando la termines.')}</div>
           ${ms.map(it => {
-            const d = !!s.done[it.id], cur = Q && Q.review === 'again' && Q.id === it.id;
+            const d = !!s.done[it.id], cur = Q && Q.id === it.id && !d && Q.phase === 'ask';
             const right = cur ? `<span class="text-sm font-bold text-indigo-700">${tr('↑ ist oben offen', '↑ está abierta arriba')}</span>`
               : d ? `<button type="button" onclick="againMission('${pid}','${it.id}')" class="${BTN_SMALL} bg-indigo-50 border-indigo-300 text-indigo-800 hover:bg-indigo-100">${tr('↺ Nochmals öffnen', '↺ Abrir otra vez')}</button>`
               : `<span class="text-sm text-slate-500">${tr('noch nicht gemacht', 'todavía no hecha')}</span>`;
@@ -1918,7 +1924,12 @@
     function againMission(pid, id) {
       const it = BY_ID[id];
       if (!it || it.type !== 'mission' || !PS(pid).done[id]) return;
-      STATE.again[pid] = id;
+      // Wunsch Lehrperson 3.12.2026: Mission verpatzt → wieder offen, der 3. Stern kommt erst zurück, wenn sie erledigt ist
+      const s = PS(pid);
+      delete s.done[id];
+      s.queue = [id].concat(s.queue.filter(x => x !== id));
+      delete STATE.again[pid];
+      EXTRA[pid] = [];
       delete STATE.ticks[id];
       save();
       newQuestion(pid);
