@@ -151,8 +151,8 @@
       <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
         <div id="week-days-g" class="pb-2 mb-1 border-b border-slate-100"></div>
         <!-- Thema wählen: Pläne (present continuous), Adverbs of manner, Adverbs of degree = je eine Kompetenz im Test -->
-        <div class="text-sm font-bold text-slate-700"><span data-l="de">Welches Thema?</span><span data-l="es" lang="es">¿Qué tema?</span></div>
-        <div class="grid grid-cols-3 gap-2 pb-2">
+        <div id="gt-choose" class="text-sm font-bold text-slate-700"><span data-l="de">Welches Thema?</span><span data-l="es" lang="es">¿Qué tema?</span></div>
+        <div id="gt-grid" class="grid grid-cols-3 gap-2 pb-2">
           <button type="button" id="gt-btn-pc" onclick="setGTopic('pc')"></button>
           <button type="button" id="gt-btn-man" onclick="setGTopic('man')"></button>
           <button type="button" id="gt-btn-deg" onclick="setGTopic('deg')"></button>
@@ -1453,7 +1453,7 @@
             hint: (r, it) => it.data[2] === 'y' ? tr('Endet auf -y: y wird zu -ily (heavy → heavily).', 'Termina en -y: la y pasa a -ily (heavy → heavily).')
               : it.data[2] === 'le' ? tr('Endet auf -le: e weg, dann -y (gentle → gently).', 'Termina en -le: quita la e y pon -y (gentle → gently).')
               : tr('Endet auf -ic: dazu -ally (magic → magically).', 'Termina en -ic: añade -ally (magic → magically).') },
-          { key: 'irr', type: 'write', get label() { return tr('Ausnahmen', 'excepciones'); }, example: 'good → <b>well</b> · fast → <b>fast</b> · hard → <b>hard</b> · late → <b>late</b> · early → <b>early</b>', get placeholder() { return tr('Adverb …', 'adverbio …'); },
+          { key: 'irr', type: 'write', get label() { return tr('Ausnahmen', 'excepciones'); }, example: 'good → <b>well</b>', get placeholder() { return tr('Adverb …', 'adverbio …'); },
             hint: r => r === 'well' ? tr('Ausnahme: Bei good heisst das Adverb ganz anders (siehe 📖 Theorie).', 'Excepción: con good el adverbio es muy distinto (mira 📖 Teoría).') : tr('Ausnahme: Hier gibt es kein -ly.', 'Excepción: aquí no hay -ly.') },
           { key: 'test', type: 'write', test: true, get label() { return tr('Wie im Test', 'como en el examen'); }, example: 'She talks ___ (calm). → <b>calmly</b> · They play ___ (good). → <b>well</b>', get placeholder() { return tr('Adverb …', 'adverbio …'); },
             hint: r => ['well', 'fast', 'hard', 'late', 'early'].includes(r) ? tr('Achtung, eine Ausnahme (siehe 📖 Theorie).', 'Ojo, es una excepción (mira 📖 Teoría).') : tr('Adjektiv + -ly. Schau den Schluss vom Adjektiv an (-y, -le, -ic?).', 'Adjetivo + -ly. Mira el final del adjetivo (¿-y, -le, -ic?).') }
@@ -1465,7 +1465,7 @@
             ['Please speak ___. The baby is sleeping.', ['quietly', 'quiet']], ['The music at the fête is very ___.', ['loud', 'loudly']],
             ['My grandpa walks ___ up the hill.', ['slowly', 'slow']], ['Moira plays the bagpipes ___.', ['brilliantly', 'brilliant']],
             ['It was a ___ game.', ['bad', 'badly']], ['Our team played ___ on Saturday.', ['badly', 'bad']],
-            ['Mia is a ___ singer.', ['good', 'well']], ['Mia sings ___.', ['well', 'good']]
+            ['Ben is a ___ boy.', ['polite', 'politely']], ['Ben asks ___ for help.', ['politely', 'polite']]
           ],
           // [Satz mit Adjektiv in Klammer, Adverb]: nur Adjektiv + -ly
           form: [
@@ -1480,14 +1480,15 @@
             ['The dog barked ___ (angry).', 'angrily', 'y'], ['The children played ___ (noisy).', 'noisily', 'y'],
             ['My brother sings ___ (terrible).', 'terribly', 'le'], ['Sit ___ (comfortable) on the sofa.', 'comfortably', 'le'],
             ['He explained the game ___ (simple).', 'simply', 'le'], ['The band played ___ (fantastic).', 'fantastically', 'ic'],
-            ['I ___ (basic) like all sports.', 'basically', 'ic']
+            ['The team won the game ___ (dramatic).', 'dramatically', 'ic']
           ],
           // Ausnahmen (LC L2.4): good → well, fast, hard, late, early
           irr: [
             ['Ben plays the guitar ___ (good).', 'well'], ['Moira runs ___ (fast).', 'fast'],
             ['The players train ___ (hard).', 'hard'], ['Tom arrived ___ (late) at the fête.', 'late'],
             ['We got up ___ (early) on Saturday.', 'early'], ['My grandma cooks ___ (good).', 'well'],
-            ['The man drives too ___ (fast).', 'fast'], ['You must work ___ (hard) for the test.', 'hard']
+            ['The man drives too ___ (fast).', 'fast'], ['You must work ___ (hard) for the test.', 'hard'],
+            ['Mia sings ___ (good).', 'well']
           ],
           // Wie im Test (Evaluation LS2/LS3): alles gemischt, kurze Einzelsätze, bekannte Wörter
           test: [
@@ -1873,6 +1874,10 @@
     }
     // Themen-Knöpfe (Pläne | Adverbien) mit Stand
     function renderGTopics() {
+      // Nur ein Thema offen: Themenwahl ausblenden, damit der Start sofort sichtbar ist (Entscheid Lehrperson 3.12.2026)
+      const one = G_OPEN().length < 2;
+      $('gt-choose').classList.toggle('hidden', one);
+      $('gt-grid').classList.toggle('hidden', one);
       Object.keys(G_TOPICS).forEach(t => {
         const b = $('gt-btn-' + t);
         if (!b) return;
