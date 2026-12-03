@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>window.__onReady=function(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else setTimeout(f,0);};</script>
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open World 2 · Unit 2: Weird and wonderful games · Wörter und Grammatik</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    input:focus { outline: none; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.3); }
+    .wrap-any { overflow-wrap: anywhere; }
+    [data-task], #theory, #theory-g { scroll-margin-top: 9.5rem; }
+    @keyframes pop { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.25s ease-out; }
+    .fly-star { position: fixed; z-index: 60; font-size: 2rem; pointer-events: none; transition: transform 0.8s cubic-bezier(.5,-0.3,.6,1), opacity 0.8s; }
+    @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+    .bump { animation: bump 0.45s ease-out; }
+    @media (prefers-reduced-motion: reduce) { .pop, .bump { animation: none; } .fly-star { display: none; } }
+    /* Sprachwechsel: feste Texte stehen doppelt (data-l="de" / data-l="es") */
+    html[lang="es"] [data-l="de"], html:not([lang="es"]) [data-l="es"] { display: none !important; }
+    html:not([lang="es"]) .lang-btn[data-setlang="de"], html[lang="es"] .lang-btn[data-setlang="es"] { background: #fff; color: #0f172a; }
+  </style>
+  <script>
+    // Sprache sofort setzen (gilt für alle Seiten des Lernportals), damit nichts kurz auf Deutsch aufblitzt
+    try { if (localStorage.getItem('lernportal_lang') === 'es') document.documentElement.lang = 'es'; } catch (e) {}
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Sprache: Deutsch | Español -->
+  <div class="bg-emerald-950 text-white">
+    <div class="max-w-3xl mx-auto px-4 pt-2 pb-1 flex justify-end">
+      <div class="inline-flex rounded-full bg-white/10 border border-white/15 p-0.5 text-xs font-bold" role="group" aria-label="Sprache · Idioma">
+        <button type="button" data-setlang="de" onclick="setLang('de')" lang="de" class="lang-btn px-3 py-1 rounded-full text-white/80">Deutsch</button>
+        <button type="button" data-setlang="es" onclick="setLang('es')" lang="es" class="lang-btn px-3 py-1 rounded-full text-white/80">Español</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kopf -->
+  <header class="bg-gradient-to-r from-emerald-900 via-teal-900 to-sky-900 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
+      <span class="text-2xl p-2 bg-white/10 rounded-2xl shrink-0">🎯</span>
+      <div class="min-w-0 flex-1">
+        <div class="text-[11px] font-bold tracking-wider uppercase text-emerald-200">Open World 2 · Unit 2</div>
+        <h1 class="text-lg sm:text-xl font-bold leading-tight">Weird and wonderful games</h1>
+      </div>
+      <div id="header-count" class="shrink-0 bg-white/10 px-2.5 py-1 rounded-xl border border-white/15 text-xs font-bold" title="Sterne">
+        <span id="header-icon">⭐</span> <span id="header-known" class="inline-block">0</span>
+      </div>
+    </div>
+    <nav class="max-w-3xl mx-auto px-4 pb-2.5 grid grid-cols-2 gap-2 text-sm font-bold">
+      <button type="button" id="tab-btn-woerter" onclick="switchTab('woerter')" class="tab-btn"><span data-l="de">🔤 Wörter</span><span data-l="es" lang="es">🔤 Palabras</span></button>
+      <button type="button" id="tab-btn-grammatik" onclick="switchTab('grammatik')" class="tab-btn"><span data-l="de">🧩 Grammatik</span><span data-l="es" lang="es">🧩 Gramática</span></button>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl w-full mx-auto p-4 sm:p-6 flex-1">
+    <div id="view-woerter" class="tab-view space-y-5">
+
+    <!-- Teil wählen -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+      <div class="text-sm font-bold text-slate-700 mb-2"><span data-l="de">Welche Wörter?</span><span data-l="es" lang="es">¿Qué palabras?</span> <span class="font-normal text-slate-500">(Language Companion)</span></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="part-btn-t1" onclick="setPart('t1')"></button>
+        <button type="button" id="part-btn-t2" onclick="setPart('t2')"></button>
+      </div>
+      <div id="week-days" class="mt-3"></div>
+    </section>
+
+    <!-- Aufgabe 1: Lernpfad – alle Wörter, bis jedes sitzt | FS1E.5.B.1.c, FS1E.5.B.2.c -->
+    <section id="task-pfad" data-task="pfad" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">1 · <span data-l="de">Lernpfad</span><span data-l="es" lang="es">Ruta de aprendizaje</span></h2>
+        <p class="text-sm text-slate-600" data-l="de">3 Stufen: zuerst auswählen, dann Englisch → Deutsch schreiben, dann Deutsch → Englisch schreiben. Jede Stufe gibt einen ⭐, alle 3 Sterne = Medaille 🏅. Fehler sind okay: Das Wort kommt einfach nochmals.</p>
+        <p class="text-sm text-slate-600" data-l="es" lang="es">3 niveles: primero elegir, después escribir inglés → español, después español → inglés. Cada nivel da una ⭐, las 3 estrellas = medalla 🏅. Equivocarse está bien: la palabra simplemente vuelve.</p>
+      </div>
+      <div id="pfad-progress"></div>
+      <div id="body-pfad"></div>
+      <div id="tip-pfad" class="hidden rounded-xl border border-yellow-300 bg-yellow-50 p-3 text-sm text-slate-800 leading-relaxed">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-800 mb-1"><span data-l="de">💡 Tipp</span><span data-l="es" lang="es">💡 Pista</span></div>
+        <span data-l="de">Sag jedes Wort laut, bevor du antwortest. Ein Fehler ist nicht schlimm: Das Wort kommt gleich nochmals – so lange, bis es sitzt. Lieber jeden Tag 10 Minuten als einmal eine Stunde. Dein Fortschritt bleibt auf diesem Gerät gespeichert.</span>
+        <span data-l="es" lang="es">Di cada palabra en voz alta antes de responder. Equivocarse no es grave: la palabra vuelve enseguida, hasta que te la sepas. Mejor 10 minutos cada día que una hora de una vez. Tu progreso queda guardado en este dispositivo.</span>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+        <button type="button" onclick="toggleTip('pfad')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-yellow-50 border-yellow-300 text-yellow-900"><span data-l="de">💡 Tipp</span><span data-l="es" lang="es">💡 Pista</span></button>
+        <button type="button" onclick="openTheory('pfad')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">📖 Theorie</span><span data-l="es" lang="es">📖 Teoría</span></button>
+        <button type="button" onclick="retryTask('pfad')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">🔀 Nochmals üben</span><span data-l="es" lang="es">🔀 Practicar otra vez</span></button>
+      </div>
+    </section>
+
+    <!-- Aufgabe 2: Wörtertest wie in der Prüfung | FS1E.5.B.1.c, FS1E.5.E.1.c -->
+    <section id="task-test" data-task="test" class="bg-white rounded-2xl p-5 shadow-sm border-2 border-amber-300 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 class="text-lg font-bold text-slate-900">2 · <span data-l="de">Wörtertest</span><span data-l="es" lang="es">Prueba de vocabulario</span></h2>
+          <p class="text-sm text-slate-600" data-l="de">Wie in der Prüfung, aber nur zum Üben: Niemand ausser dir sieht das Ergebnis.</p>
+          <p class="text-sm text-slate-600" data-l="es" lang="es">Como en el examen, pero solo para practicar: nadie más que tú ve el resultado.</p>
+        </div>
+        <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"><span id="test-max">–</span> <span data-l="de">P.</span><span data-l="es" lang="es">p.</span></span>
+      </div>
+      <div id="body-test"></div>
+      <div id="tip-test" class="hidden rounded-xl border border-yellow-300 bg-yellow-50 p-3 text-sm text-slate-800 leading-relaxed">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-800 mb-1"><span data-l="de">💡 Tipp</span><span data-l="es" lang="es">💡 Pista</span></div>
+        <span data-l="de">Mach zuerst die Wörter, die du sicher weisst. Dann die schwierigen. Am Schluss liest du alles nochmals – wie beim Packen: Ist alles da?</span>
+        <span data-l="es" lang="es">Haz primero las palabras que sabes seguro. Después, las difíciles. Al final lo lees todo otra vez, como cuando haces la maleta: ¿está todo?</span>
+      </div>
+      <div class="space-y-3 pt-3 border-t border-slate-100">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="check-test" onclick="checkTest()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm"><span data-l="de">✓ Test prüfen</span><span data-l="es" lang="es">✓ Corregir la prueba</span></button>
+          <button type="button" onclick="toggleTip('test')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-yellow-50 border-yellow-300 text-yellow-900"><span data-l="de">💡 Tipp</span><span data-l="es" lang="es">💡 Pista</span></button>
+          <button type="button" onclick="openTheory('test')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">📖 Theorie</span><span data-l="es" lang="es">📖 Teoría</span></button>
+          <button type="button" onclick="retryTask('test')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">🔀 Nochmals üben</span><span data-l="es" lang="es">🔀 Practicar otra vez</span></button>
+        </div>
+        <div id="fb-test"></div>
+      </div>
+    </section>
+
+    <!-- Theorie (kurz, zugeklappt) -->
+    <details id="theory" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+      <summary class="text-base font-bold text-slate-900 cursor-pointer"><span data-l="de">📖 Theorie: So lernst du Wörter</span><span data-l="es" lang="es">📖 Teoría: así aprendes palabras</span></summary>
+      <ul class="mt-3 space-y-1.5 text-sm text-slate-700 leading-relaxed list-disc pl-5" data-l="de">
+        <li><b>Die 4 Stufen:</b> 1 Englisch → Deutsch auswählen · 2 Deutsch → Englisch auswählen · 3 Englisch → Deutsch schreiben · 4 Deutsch → Englisch schreiben. Zuerst erkennen, dann selber wissen.</li>
+        <li><b>Oft und kurz:</b> Jeden Tag 10 Minuten bringt mehr als einmal eine Stunde. Darum kommen gemeisterte Wörter nach 1 und nach 3 Tagen nochmals kurz dran.</li>
+        <li><b>Fehler gehören dazu:</b> Wer eine Antwort sucht und dann die Lösung sieht, lernt mehr als beim blossen Lesen.</li>
+        <li><b>Gross- und Kleinschreibung zählt:</b> Im Deutschen schreibt man Nomen gross (Dudelsack), im Englischen fast alles klein (bagpipes), ausser Namen (Highland Games).</li>
+        <li><b>So prüft die Seite:</b> «ae» gilt wie «ä». Bei Englisch → Deutsch zählt jede Bedeutung aus der Wortliste.</li>
+      </ul>
+      <ul class="mt-3 space-y-1.5 text-sm text-slate-700 leading-relaxed list-disc pl-5" data-l="es" lang="es">
+        <li><b>Los 4 niveles:</b> 1 elegir inglés → español · 2 elegir español → inglés · 3 escribir inglés → español · 4 escribir español → inglés. Primero reconocer, después saberlo sin ayuda.</li>
+        <li><b>A menudo y poco rato:</b> 10 minutos cada día sirven más que una hora de una vez. Por eso las palabras que ya dominas vuelven brevemente después de 1 día y otra vez después de 3 días.</li>
+        <li><b>Los errores son parte del aprendizaje:</b> Quien busca una respuesta y después ve la solución aprende más que solo leyendo.</li>
+        <li><b>En inglés cuentan las mayúsculas:</b> En inglés casi todo se escribe en minúscula (bagpipes), excepto los nombres (Highland Games).</li>
+        <li><b>Así corrige la página:</b> En español, los acentos no cuentan (á = a). En inglés → español vale cada significado de la lista. Masculino y femenino valen los dos (pesado/a).</li>
+      </ul>
+      <button type="button" onclick="backToTask()" class="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">↩ Zurück zur Aufgabe</span><span data-l="es" lang="es">↩ Volver a la tarea</span></button>
+    </details>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- REITER GRAMMATIK                                                -->
+    <!-- ============================================================== -->
+    <div id="view-grammatik" class="tab-view hidden space-y-5">
+      <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-2">
+        <div id="week-days-g" class="pb-2 mb-1 border-b border-slate-100"></div>
+        <!-- Thema wählen: Pläne (present continuous), Adverbs of manner, Adverbs of degree = je eine Kompetenz im Test -->
+        <div class="text-sm font-bold text-slate-700"><span data-l="de">Welches Thema?</span><span data-l="es" lang="es">¿Qué tema?</span></div>
+        <div class="grid grid-cols-3 gap-2 pb-2">
+          <button type="button" id="gt-btn-pc" onclick="setGTopic('pc')"></button>
+          <button type="button" id="gt-btn-man" onclick="setGTopic('man')"></button>
+          <button type="button" id="gt-btn-deg" onclick="setGTopic('deg')"></button>
+        </div>
+        <div class="gt-pc space-y-2">
+          <h2 class="text-lg font-bold text-slate-900"><span data-l="de">🧩 Pläne für die Zukunft</span><span data-l="es" lang="es">🧩 Planes para el futuro</span></h2>
+          <p class="text-sm text-slate-700" data-l="de">Ist etwas schon <b>abgemacht</b>? Dann brauchst du <b>am / is / are + Verb-ing</b>.</p>
+          <p class="text-sm text-slate-700" data-l="es" lang="es">¿Algo ya está <b>acordado</b>? Entonces necesitas <b>am / is / are + verbo-ing</b>.</p>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-slate-800" lang="en"><b>We're flying</b> to London on Friday. <span class="text-slate-500" lang="de" data-l="de">= Wir fliegen am Freitag nach London (das ist abgemacht).</span><span class="text-slate-500" lang="es" data-l="es">= Volamos a Londres el viernes (ya está acordado).</span></div>
+        </div>
+        <div id="gt-head-man" class="gt-man hidden space-y-2">
+          <h2 class="text-lg font-bold text-slate-900"><span data-l="de">🏃 Wie macht man etwas?</span><span data-l="es" lang="es">🏃 ¿Cómo se hace algo?</span></h2>
+          <p class="text-sm text-slate-700" data-l="de">Sagst du, <b>wie</b> jemand etwas macht? Dann brauchst du ein <b>Adverb</b>: meistens <b class="whitespace-nowrap">Adjektiv + -ly</b>.</p>
+          <p class="text-sm text-slate-700" data-l="es" lang="es">¿Dices <b>cómo</b> alguien hace algo? Entonces necesitas un <b>adverbio</b>: casi siempre <b class="whitespace-nowrap">adjetivo + -ly</b>.</p>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-slate-800" lang="en">She is a <b>calm</b> person. She talks <b>calmly</b>. <span class="text-slate-500" lang="de" data-l="de">= Sie ist ruhig. Sie spricht ruhig.</span><span class="text-slate-500" lang="es" data-l="es">= Es una persona tranquila. Habla con calma.</span></div>
+        </div>
+        <div class="gt-deg hidden space-y-2">
+          <h2 class="text-lg font-bold text-slate-900"><span data-l="de">🌡️ Wie stark ist etwas?</span><span data-l="es" lang="es">🌡️ ¿Qué tan fuerte es algo?</span></h2>
+          <p class="text-sm text-slate-700" data-l="de">Mit <b>a bit, quite, very, extremely …</b> sagst du, <b>wie stark</b> etwas ist. Das Wort steht <b>vor dem Adjektiv</b>.</p>
+          <p class="text-sm text-slate-700" data-l="es" lang="es">Con <b>a bit, quite, very, extremely …</b> dices <b>qué tan fuerte</b> es algo. La palabra va <b>delante del adjetivo</b>.</p>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-slate-800" lang="en">The day was <b>rather</b> warm. <span class="text-slate-500" lang="de" data-l="de">= Der Tag war ziemlich warm.</span><span class="text-slate-500" lang="es" data-l="es">= El día fue bastante cálido.</span></div>
+        </div>
+      </section>
+
+      <!-- Aufgabe 3: Grammatik-Pfad «present continuous für Abmachungen» (erkennen → auswählen → Satz bauen → schreiben) | FS1E.5.D.1.c -->
+      <!-- Aufgabe 4: Grammatik-Pfad «Adverbs of manner» (Adjektiv oder Adverb → -ly → -ily / -bly / -ically → Ausnahmen → wie im Test) | FS1E.5.D.1.c -->
+      <!-- Aufgabe 5: Grammatik-Pfad «Adverbs of degree» (wie stark? → wo steht das Wort? → Satz neu schreiben wie im Test) | FS1E.5.D.1.c -->
+      <section id="task-gram" data-task="gram" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900"><span data-l="de">Grammatik-Pfad</span><span data-l="es" lang="es">Ruta de gramática</span></h2>
+          <p class="text-sm text-slate-600" data-l="de">Zuerst leicht, dann Stufe für Stufe schwieriger. Die letzte Stufe ist wie im Test. Fehler sind okay.</p>
+          <p class="text-sm text-slate-600" data-l="es" lang="es">Primero fácil, después cada nivel un poco más difícil. El último nivel es como en el examen. Equivocarse está bien.</p>
+        </div>
+        <div id="gram-progress"></div>
+        <div id="body-gram"></div>
+        <div id="tip-gram" class="hidden rounded-xl border border-yellow-300 bg-yellow-50 p-3 text-sm text-slate-800 leading-relaxed">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-800 mb-1"><span data-l="de">💡 Tipp</span><span data-l="es" lang="es">💡 Pista</span></div>
+          <span class="gt-pc" data-l="de">Frag dich zuerst: Wer macht es? Schau dann in die Tabelle in der Theorie. Wie bei einem Zug mit zwei Wagen: Zuerst kommt der Wagen «am / is / are», dann der Wagen «Verb + ing». Bei «not» kommt «not» zwischen die Wagen. Bei einer Frage tauschen der Wagen «am / is / are» und die Person den Platz.</span>
+          <span class="gt-pc" data-l="es" lang="es">Pregúntate primero: ¿quién lo hace? Después mira la tabla de la teoría. Como un tren con dos vagones: primero va el vagón «am / is / are», después el vagón «verbo + ing». Con «not», «not» va entre los vagones. En una pregunta, el vagón «am / is / are» y la persona cambian de sitio.</span>
+          <span class="gt-man hidden" id="tip-man-stage"></span>
+          <span class="gt-deg hidden" data-l="de">Denk an einen Lautstärke-Regler: wenig (a bit, not very), mittel (quite, rather, relatively), viel (very, extremely). Schau die Punkte an: Sind es wenige, mittel viele oder viele? Das Wort kommt immer direkt vor das Wort, das es beschreibt (cold, old, well …).</span>
+          <span class="gt-deg hidden" data-l="es" lang="es">Piensa en el botón del volumen: poco (a bit, not very), medio (quite, rather, relatively), mucho (very, extremely). Mira los puntos: ¿son pocos, en el medio o muchos? La palabra va siempre justo delante de la palabra que describe (cold, old, well …).</span>
+        </div>
+        <div id="gram-tools" class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="toggleTip('gram')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-yellow-50 border-yellow-300 text-yellow-900"><span data-l="de">💡 Tipp</span><span data-l="es" lang="es">💡 Pista</span></button>
+          <button type="button" onclick="openTheoryG()" class="px-3 py-2 rounded-xl text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">📖 Theorie</span><span data-l="es" lang="es">📖 Teoría</span></button>
+          <button type="button" onclick="retryTask('gram')" class="px-3 py-2 rounded-xl text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">🔀 Nochmals üben</span><span data-l="es" lang="es">🔀 Practicar otra vez</span></button>
+        </div>
+      </section>
+
+      <!-- Theorie Grammatik (kurz, zugeklappt) -->
+      <details id="theory-g" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <summary class="text-base font-bold text-slate-900 cursor-pointer"><span class="gt-pc" data-l="de">📖 Theorie: Pläne mit am / is / are + Verb-ing</span><span class="gt-pc" data-l="es" lang="es">📖 Teoría: planes con am / is / are + verbo-ing</span><span class="gt-man hidden" data-l="de">📖 Theorie: Adverbien (wie?)</span><span class="gt-man hidden" data-l="es" lang="es">📖 Teoría: adverbios (¿cómo?)</span><span class="gt-deg hidden" data-l="de">📖 Theorie: Wie stark?</span><span class="gt-deg hidden" data-l="es" lang="es">📖 Teoría: ¿qué tan fuerte?</span></summary>
+        <div class="gt-man hidden mt-3 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <div id="theory-man-card"></div>
+          <div class="text-base font-black text-slate-900">Mehr dazu <span class="text-sm font-semibold text-slate-500">· Language Companion L2.3–L2.4</span></div>
+          <p data-l="de"><b>Adjektiv:</b> beschreibt eine Person oder Sache. <span lang="en">She is a <b>calm</b> person.</span></p>
+          <p data-l="es" lang="es"><b>Adjetivo:</b> describe a una persona o cosa. <span lang="en">She is a <b>calm</b> person.</span></p>
+          <p data-l="de"><b>Adverb:</b> sagt, <b>wie</b> jemand etwas tut. Es gehört zum Verb, meistens steht es danach. <span lang="en">She talks <b>calmly</b>.</span> Es kann auch vor dem Verb stehen: <span lang="en">She <b>calmly</b> opens the door.</span></p>
+          <p data-l="es" lang="es"><b>Adverbio:</b> dice <b>cómo</b> alguien hace algo. Va después del verbo o al final de la frase. <span lang="en">She talks <b>calmly</b>.</span></p>
+          <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden" lang="en">
+            <tbody>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold"><span lang="de" data-l="de">meistens</span><span lang="es" data-l="es">casi siempre</span></td><td class="p-2">calm → calm<b>ly</b>, nice → nice<b>ly</b></td></tr>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold">-y → -ily</td><td class="p-2">heav<b>y</b> → heav<b>ily</b></td></tr>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold">-le → -ly</td><td class="p-2">gent<b>le</b> → gent<b>ly</b></td></tr>
+              <tr><td class="p-2 font-bold">-ic → -ically</td><td class="p-2">mag<b>ic</b> → mag<b>ically</b></td></tr>
+            </tbody>
+          </table>
+          <p data-l="de"><b>Ausnahmen</b> (auswendig lernen):</p>
+          <p data-l="es" lang="es"><b>Excepciones</b> (apréndelas de memoria):</p>
+          <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden" lang="en">
+            <tbody>
+              <tr class="border-b border-slate-200"><td class="p-2">good → <b>well</b></td><td class="p-2">fast → <b>fast</b></td><td class="p-2">hard → <b>hard</b></td></tr>
+              <tr><td class="p-2">late → <b>late</b></td><td class="p-2">early → <b>early</b></td><td class="p-2"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gt-deg hidden mt-3 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <p data-l="de"><b>Wie stark?</b> Das Wort steht <b>direkt vor dem Adjektiv</b> (oder vor dem Adverb). <span lang="en">It was <b>extremely</b> warm. She sings <b>very</b> nicely.</span></p>
+          <p data-l="es" lang="es"><b>¿Qué tan fuerte?</b> La palabra va <b>justo delante del adjetivo</b> (o del adverbio). <span lang="en">It was <b>extremely</b> warm. She sings <b>very</b> nicely.</span></p>
+          <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+            <tbody>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold whitespace-nowrap">8–10</td><td class="p-2" lang="en"><b>extremely</b>, <b>very</b></td><td class="p-2"><span data-l="de">äusserst, sehr</span><span data-l="es" lang="es">extremadamente, muy</span></td></tr>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold whitespace-nowrap">4–7</td><td class="p-2" lang="en"><b>quite</b>, <b>rather</b>, <b>relatively</b></td><td class="p-2"><span data-l="de">ziemlich, recht, relativ</span><span data-l="es" lang="es">bastante, más bien, relativamente</span></td></tr>
+              <tr><td class="p-2 font-bold whitespace-nowrap">1–3</td><td class="p-2" lang="en"><b>a bit</b>, <b>not very</b></td><td class="p-2"><span data-l="de">ein bisschen, nicht sehr</span><span data-l="es" lang="es">un poco, no muy</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gt-pc mt-3 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <p data-l="de"><b>Wann?</b> Für feste Abmachungen in der Zukunft. Oft steht eine Zeit dabei: <i lang="en">at 6 pm, on Saturday, tomorrow, tonight</i>.</p>
+          <p data-l="es" lang="es"><b>¿Cuándo?</b> Para planes fijos en el futuro, ya acordados. A menudo hay una hora o un día: <i lang="en">at 6 pm, on Saturday, tomorrow, tonight</i>.</p>
+          <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden" lang="en">
+            <tbody>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold">I</td><td class="p-2"><b>am</b> ('m) reading</td></tr>
+              <tr class="border-b border-slate-200"><td class="p-2 font-bold">he / she / it / Lea</td><td class="p-2"><b>is</b> ('s) reading</td></tr>
+              <tr><td class="p-2 font-bold">we / you / they</td><td class="p-2"><b>are</b> ('re) reading</td></tr>
+            </tbody>
+          </table>
+          <p><b><span data-l="de">nicht:</span><span data-l="es" lang="es">no:</span></b> <span lang="en">I'm <b>not</b> reading. He <b>isn't</b> (is not) reading. They <b>aren't</b> (are not) reading.</span></p>
+          <p><b><span data-l="de">Frage:</span><span data-l="es" lang="es">Pregunta:</span></b> <span lang="en">When <b>are</b> you <b>leaving</b> on Monday? – I'm <b>leaving</b> at 8 am.</span> <span data-l="de">In der Frage kommt am / is / are vor die Person.</span><span data-l="es" lang="es">En la pregunta, am / is / are va delante de la persona.</span></p>
+          <p data-l="de"><b>-ing:</b> <span lang="en">read → reading, fly → flying.</span> Endet das Verb auf -e, fällt das e weg: <span lang="en">ride → riding</span>.</p>
+          <p data-l="es" lang="es"><b>-ing:</b> <span lang="en">read → reading, fly → flying.</span> Si el verbo termina en -e, la e se quita: <span lang="en">ride → riding</span>.</p>
+        </div>
+        <button type="button" onclick="backToTaskG()" class="mt-3 px-3 py-1.5 rounded-lg text-xs font-bold border bg-white border-slate-300 text-slate-700"><span data-l="de">↩ Zurück zur Aufgabe</span><span data-l="es" lang="es">↩ Volver a la tarea</span></button>
+      </details>
+    </div>
+
+  </main>
+
+  <script>
+    // ==========================================================
+    // WÖRTER (Language Companion, Open World 2 Unit 2)
+    // Eine Zeile pro Wort: englisch | deutsch
+    // ==========================================================
+    const WORD_TEXT = {
+      t1: `
+        bagpipes | Dudelsack
+        brilliant | hervorragend, fantastisch
+        competition | Wettbewerb, Wettkampf
+        event | Veranstaltung, Ereignis
+        Highland Games | Hochlandspiele
+        invent | erfinden
+        prize | Preis
+        throw | werfen
+        toss | werfen (hochwerfen, schleudern)
+        village fête | Dorffest
+        amazing | erstaunlich, toll
+        arrangement | Abmachung, Verabredung
+        attend | anwesend sein bei, besuchen
+        be game | bereit sein, dabei sein
+        brilliantly | brillant, hervorragend (Adverb)
+        complicated | kompliziert
+        concert | Konzert
+        fantastic | fantastisch
+        have fun | Spass haben
+        heavy | schwer
+        hill | Hügel
+        metal | Metall
+        noon | Mittag
+        strange | merkwürdig
+        weird | seltsam, komisch
+        wonderful | wunderbar`,
+      t2: `
+        at the bottom | unten
+        at the top | oben
+        be allowed to | dürfen
+        corner | Ecke
+        entertaining | unterhaltsam
+        entertainment | Unterhaltung
+        equipment | Ausrüstung, Ausstattung
+        find one's way (to) | den Weg finden (zu)
+        finishing point | Endpunkt, Zielort
+        foreground | Vordergrund
+        in the top left-hand corner | links oben, oben links in der Ecke
+        knock down / knock over | umwerfen, treffen
+        nowadays | heutzutage
+        popular | beliebt
+        right-hand | rechte(r, s)
+        starting point | Ausgangspunkt
+        take place | stattfinden
+        tell someone the way | jemandem den Weg beschreiben
+        tie | binden
+        unusual | ungewöhnlich
+        volunteer | Freiwillige/-r
+        winner | Gewinner/-in
+        attitude | Haltung, Einstellung
+        hit the target | das Ziel treffen, ins Ziel treffen
+        quite | ziemlich, ganz, völlig
+        rather | ziemlich, eher
+        really | wirklich
+        require | brauchen, benötigen
+        sketch | Skizze
+        space | Raum, Platz`
+    };
+    const PARTS = {
+      t1: { get label() { return tr('Teil 1', 'Parte 1'); }, get page() { return tr('S. 12', 'p. 12'); } },
+      t2: { get label() { return tr('Teil 2', 'Parte 2'); }, get page() { return tr('S. 13', 'p. 13'); } }
+    };
+
+    // Deutsch → Englisch: weitere richtige Schreibweisen (alt), Zusatz zur Frage (hint).
+    // noType = langer Ausdruck: wird nie auf Englisch geschrieben (nur ausgewählt). Seit 17.11.2026 nicht mehr verwendet:
+    // Lehrperson will jedes Wort in beiden Richtungen geschrieben haben.
+    const EXTRA = {
+      'bagpipes': { alt: ['bagpipe'] },
+      'prize': { hint: 'beim Gewinnen' },
+      'heavy': { hint: 'Gewicht' },
+      'noon': { alt: ['midday'] },
+      'be allowed to': { alt: ['be allowed'] },
+      "find one's way (to)": { alt: ["find one's way", "find one's way to", 'find your way', 'find your way to'] },
+      'in the top left-hand corner': { alt: ['top left-hand corner', 'in the top left corner', 'top left corner'] },
+      'knock down / knock over': { alt: ['knock down', 'knock over', 'knock over / knock down', 'knock down or knock over', 'knock down, knock over'] },
+      'tell someone the way': { alt: ['tell somebody the way'] },
+      'require': { hint: 'nicht «need»' },
+      'space': { hint: 'freier Platz' }
+    };
+    // Ähnliche deutsche Bedeutung: nie zusammen in einer Auswahl (beim Schreiben gilt SAME_TYPE)
+    const SAME = [['throw', 'toss'], ['brilliant', 'fantastic', 'amazing', 'wonderful', 'brilliantly'], ['strange', 'weird', 'unusual'], ['quite', 'rather'], ['finishing point', 'hit the target'], ['complicated', 'heavy']];
+    // Wortfamilien: nie zusammen in einer Auswahl, im Test nie in Teil A und Teil B zugleich
+    const FAMILY = [['brilliant', 'brilliantly'], ['entertaining', 'entertainment'], ['corner', 'in the top left-hand corner'], ['at the top', 'in the top left-hand corner'], ['knock down / knock over', 'hit the target'], ['attend', 'be game'], ['starting point', 'finishing point'], ['at the top', 'at the bottom'], ['right-hand', 'in the top left-hand corner']];
+    // Beim Schreiben wirklich gleichwertig (Deutsch → Englisch)
+    const SAME_TYPE = [['throw', 'toss'], ['brilliant', 'fantastic'], ['strange', 'weird'], ['quite', 'rather']];
+    // Englisch → Deutsch: weitere richtige deutsche Antworten (zusätzlich zu allen Bedeutungen aus der Liste)
+    const DE_ALT = {
+      'bagpipes': ['Dudelsäcke'],
+      'brilliant': ['brillant', 'super', 'toll', 'genial'],
+      'competition': ['Wettstreit', 'Turnier'],
+      'event': ['Anlass', 'Event', 'Fest'],
+      'Highland Games': ['Highland Games', 'Highlandspiele'],
+      'prize': ['Gewinn'],
+      'throw': ['schmeissen'],
+      'toss': ['hochwerfen', 'schleudern', 'schmeissen'],
+      'village fête': ['Dorffescht', 'Fest im Dorf'],
+      'amazing': ['unglaublich', 'super', 'fantastisch', 'erstaunlich'],
+      'arrangement': ['Vereinbarung', 'Termin'],
+      'attend': ['anwesend sein', 'teilnehmen', 'dabei sein'],
+      'be game': ['bereit', 'dabei'],
+      'brilliantly': ['super', 'toll', 'genial', 'fantastisch'],
+      'complicated': ['schwierig'],
+      'fantastic': ['toll', 'super', 'genial'],
+      'noon': ['12 Uhr', 'Mittagszeit'],
+      'strange': ['seltsam', 'komisch'],
+      'weird': ['merkwürdig'],
+      'wonderful': ['wundervoll', 'toll', 'super'],
+      'be allowed to': ['erlaubt sein'],
+      'entertaining': ['unterhaltend', 'lustig'],
+      'equipment': ['Material'],
+      "find one's way (to)": ['den Weg finden', 'den Weg finden zu', 'Weg finden', 'hinfinden'],
+      'finishing point': ['Ziel', 'Endpunkt', 'Ende'],
+      'in the top left-hand corner': ['oben links', 'links oben', 'links oben in der Ecke', 'oben links in der Ecke', 'in der Ecke oben links'],
+      'knock down / knock over': ['umstossen', 'umschmeissen', 'umhauen'],
+      'nowadays': ['heute'],
+      'popular': ['populär'],
+      'right-hand': ['rechte', 'rechter', 'rechtes', 'recht', 'rechts'],
+      'starting point': ['Start', 'Startpunkt', 'Anfang'],
+      'tell someone the way': ['den Weg beschreiben', 'Weg beschreiben', 'den Weg erklären', 'jemandem den Weg erklären'],
+      'tie': ['festbinden', 'anbinden', 'zusammenbinden'],
+      'unusual': ['aussergewöhnlich', 'speziell'],
+      'volunteer': ['Freiwillige', 'Freiwilliger', 'Helfer', 'Helferin'],
+      'winner': ['Gewinner', 'Gewinnerin', 'Sieger', 'Siegerin'],
+      'hit the target': ['Ziel treffen', 'treffen'],
+      'really': ['echt'],
+      'require': ['verlangen'],
+      'sketch': ['Zeichnung', 'Entwurf']
+    };
+
+    // ==========================================================
+    // SPANISCH (Sprachwechsel, Entscheid Lehrperson 6.11.2026: Wörter Englisch–Spanisch)
+    // Eine Zeile pro Wort: englisch | spanisch. «o/a» = männlich und weiblich richtig (pesado/a).
+    // ==========================================================
+    const WORD_ES_TEXT = `
+      bagpipes | gaita
+      brilliant | brillante, genial
+      competition | competición, concurso
+      event | evento, acontecimiento
+      Highland Games | Juegos de las Tierras Altas (Escocia)
+      invent | inventar
+      prize | premio
+      throw | lanzar, tirar
+      toss | lanzar (al aire)
+      village fête | fiesta del pueblo
+      amazing | asombroso/a, increíble
+      arrangement | acuerdo, cita
+      attend | asistir a
+      be game | estar dispuesto/a
+      brilliantly | de forma brillante (adverbio)
+      complicated | complicado/a
+      concert | concierto
+      fantastic | fantástico/a
+      have fun | divertirse
+      heavy | pesado/a
+      hill | colina
+      metal | metal
+      noon | mediodía
+      strange | extraño/a
+      weird | raro/a
+      wonderful | maravilloso/a
+      at the bottom | abajo
+      at the top | arriba
+      be allowed to | tener permiso (para), poder
+      corner | esquina, rincón
+      entertaining | entretenido/a
+      entertainment | entretenimiento
+      equipment | equipo, material
+      find one's way (to) | encontrar el camino (a)
+      finishing point | punto de llegada, meta
+      foreground | primer plano
+      in the top left-hand corner | arriba a la izquierda
+      knock down / knock over | derribar, tirar
+      nowadays | hoy en día
+      popular | popular
+      right-hand | derecho/a (de la derecha)
+      starting point | punto de partida
+      take place | tener lugar
+      tell someone the way | indicar el camino a alguien
+      tie | atar
+      unusual | poco común, inusual
+      volunteer | voluntario/a
+      winner | ganador/a
+      attitude | actitud
+      hit the target | dar en el blanco
+      quite | bastante, completamente
+      rather | bastante, más bien
+      really | realmente, de verdad
+      require | requerir, necesitar
+      sketch | boceto
+      space | espacio, lugar`;
+    const WORD_ES = {};
+    WORD_ES_TEXT.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => { const [en, es] = line.split(' | ').map(x => x.trim()); WORD_ES[en] = es; });
+    // Spanisch → Englisch: Zusatz zur Frage (wie hint)
+    const HINT_ES = { 'prize': 'al ganar', 'heavy': 'peso', 'require': 'no «need»', 'space': 'lugar libre' };
+    // Englisch → Spanisch: weitere richtige Antworten (Akzente und Gross/Klein egal)
+    const ES_ALT = {
+      'bagpipes': ['gaitas', 'gaita escocesa'],
+      'brilliant': ['excelente', 'estupendo/a', 'fantástico/a'],
+      'competition': ['competencia', 'campeonato', 'torneo'],
+      'event': ['fiesta', 'acto', 'suceso'],
+      'Highland Games': ['Highland Games', 'juegos de las Highlands', 'juegos escoceses'],
+      'prize': ['recompensa'],
+      'throw': ['arrojar', 'echar'],
+      'toss': ['tirar', 'arrojar', 'lanzar al aire', 'tirar al aire'],
+      'village fête': ['fiesta de pueblo', 'fiesta popular', 'feria del pueblo'],
+      'amazing': ['impresionante', 'sorprendente', 'genial', 'fantástico/a'],
+      'arrangement': ['plan', 'compromiso', 'arreglo'],
+      'attend': ['asistir', 'ir a', 'participar', 'estar presente'],
+      'be game': ['dispuesto/a', 'animarse', 'apuntarse', 'estar listo/a', 'listo/a', 'estar preparado/a'],
+      'brilliantly': ['brillantemente', 'genial', 'muy bien', 'estupendamente', 'de maravilla'],
+      'complicated': ['difícil'],
+      'fantastic': ['genial', 'estupendo/a', 'increíble'],
+      'have fun': ['pasarlo bien', 'pasarla bien', 'pasar un buen rato', 'disfrutar'],
+      'hill': ['cerro', 'loma'],
+      'noon': ['las doce', 'las 12', 'medio día', 'doce del mediodía', '12 del mediodía'],
+      'strange': ['raro/a', 'curioso/a'],
+      'weird': ['extraño/a', 'curioso/a'],
+      'wonderful': ['estupendo/a', 'genial', 'precioso/a', 'fantástico/a'],
+      'at the bottom': ['debajo', 'en la parte de abajo', 'abajo del todo'],
+      'at the top': ['encima', 'en la parte de arriba', 'arriba del todo'],
+      'be allowed to': ['tener permiso para', 'estar permitido', 'permitido'],
+      'entertaining': ['divertido/a', 'ameno/a'],
+      'entertainment': ['diversión', 'ocio', 'espectáculo'],
+      'equipment': ['equipamiento'],
+      "find one's way (to)": ['encontrar el camino a', 'encontrar el camino hacia', 'orientarse'],
+      'finishing point': ['llegada', 'final', 'fin'],
+      'foreground': ['el primer plano'],
+      'in the top left-hand corner': ['arriba izquierda', 'a la izquierda arriba', 'en la esquina superior izquierda', 'esquina superior izquierda', 'en la esquina de arriba a la izquierda'],
+      'knock down / knock over': ['tumbar', 'volcar', 'tirar al suelo', 'golpear'],
+      'nowadays': ['hoy', 'actualmente', 'en la actualidad'],
+      'right-hand': ['derecha', 'de la derecha', 'a la derecha'],
+      'starting point': ['salida', 'inicio', 'comienzo', 'principio', 'punto de inicio'],
+      'take place': ['celebrarse', 'realizarse', 'ocurrir', 'suceder'],
+      'tell someone the way': ['indicar el camino', 'explicar el camino', 'decir el camino', 'mostrar el camino', 'indicarle el camino a alguien', 'explicarle el camino a alguien', 'decirle el camino a alguien'],
+      'tie': ['amarrar', 'anudar'],
+      'unusual': ['poco habitual', 'especial', 'fuera de lo común', 'insólito/a', 'extraordinario/a'],
+      'volunteer': ['ayudante'],
+      'winner': ['vencedor/a', 'campeón', 'campeona'],
+      'attitude': ['postura'],
+      'hit the target': ['acertar', 'dar en el objetivo', 'atinar'],
+      'quite': ['del todo', 'totalmente'],
+      'rather': ['algo', 'un poco'],
+      'really': ['en serio', 'verdaderamente'],
+      'require': ['exigir', 'hacer falta'],
+      'sketch': ['dibujo', 'croquis', 'esbozo', 'bosquejo'],
+      'space': ['sitio']
+    };
+
+    // ==========================================================
+    // SPRACHE (Deutsch | Español). Gespeichert für alle Seiten unter «lernportal_lang».
+    // Feste Texte stehen im HTML doppelt (data-l), Texte aus dem Skript mit tr('Deutsch', 'Español').
+    // Intern heisst die Muttersprache-Seite weiter «de» (de2en = Muttersprache → Englisch).
+    // ==========================================================
+    const LANG_KEY = 'lernportal_lang';
+    let LANG = 'de';
+    try { LANG = localStorage.getItem(LANG_KEY) === 'es' ? 'es' : 'de'; } catch (e) {}
+    const ES = () => LANG === 'es';
+    const tr = (de, es) => ES() ? es : de;
+    const TITLE = { de: 'Open World 2 · Unit 2: Weird and wonderful games · Wörter und Grammatik', es: 'Open World 2 · Unit 2: Weird and wonderful games · Palabras y gramática' };
+
+    // ==========================================================
+    // EINSTELLUNGEN
+    // ==========================================================
+    const ACTIVE_N = 7;               // so viele Wörter sind im Lernpfad gleichzeitig dran
+    const ETAPPE_N = 10;              // nach so vielen Antworten: «Etappe geschafft» (weitermachen oder Pause)
+    const STAGES = [
+      { dir: 'en2de', type: 'mc', get label() { return tr('Englisch → Deutsch auswählen', 'elegir inglés → español'); } },
+      { dir: 'de2en', type: 'mc', get label() { return tr('Deutsch → Englisch auswählen', 'elegir español → inglés'); } },
+      { dir: 'en2de', type: 'write', get label() { return tr('Englisch → Deutsch schreiben', 'escribir inglés → español'); } },
+      { dir: 'de2en', type: 'write', get label() { return tr('Deutsch → Englisch schreiben', 'escribir español → inglés'); } }
+    ];
+    const MEDALS = [
+      { min: 0.9, icon: '🥇', name: 'Gold', es: 'Oro' },
+      { min: 0.75, icon: '🥈', name: 'Silber', es: 'Plata' },
+      { min: 0.6, icon: '🥉', name: 'Bronze', es: 'Bronce' }
+    ];
+    const medalName = m => ES() ? m.es : m.name;   // gespeichert wird immer der deutsche Name
+    const ANSWER_LANG = { de: { de2en: 'Englisch', en2de: 'Deutsch' }, es: { de2en: 'inglés', en2de: 'español' } };
+
+    // ==========================================================
+    // DATEN AUFBEREITEN
+    // ==========================================================
+    const $ = id => document.getElementById(id);
+    const slug = en => en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, '');
+    const WORDS = [];
+    Object.entries(WORD_TEXT).forEach(([part, text]) => {
+      text.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+        const [en, de] = line.split(' | ').map(x => x.trim());
+        WORDS.push({ id: slug(en), en, de, es: WORD_ES[en] || de, part, alt: [], hint: '', noType: false, ...(EXTRA[en] || {}) });
+      });
+    });
+    const BY_ID = {}, BY_EN = {};
+    WORDS.forEach(w => { BY_ID[w.id] = w; BY_EN[w.en] = w; });
+    const groupIds = list => list.map(g => g.map(en => BY_EN[en]).filter(Boolean).map(w => w.id));
+    const SAME_IDS = groupIds(SAME), FAMILY_IDS = groupIds(FAMILY), TYPE_IDS = groupIds(SAME_TYPE);
+    const related = (w, groups) => [...new Set(groups.filter(g => g.includes(w.id)).flat())].filter(id => id !== w.id);
+    const partWords = (part = STATE.part) => WORDS.filter(w => w.part === part);
+
+    // ==========================================================
+    // HILFSFUNKTIONEN
+    // ==========================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const fmt = p => String(Math.round(p * 10) / 10);
+    const medalOf = (pts, max) => MEDALS.find(m => max && pts / max >= m.min - 1e-9) || null;
+    const mean = w => ES() ? w.es : w.de;                 // Bedeutung in der gewählten Sprache
+    const hintOf = w => ES() ? (HINT_ES[w.en] || '') : w.hint;
+    const askText = (w, dir) => dir === 'de2en' ? mean(w) : w.en;
+    const answerText = (w, dir) => dir === 'de2en' ? w.en : mean(w);
+
+    // Englisch prüfen: Gross/Klein zählt (Wunsch Lehrperson). Akzente, Apostroph, Bindestrich und «to»/«the» am Anfang egal.
+    // loose = ohne Gross/Klein: nur um «Fast! Gross-/Kleinschreibung» anzuzeigen
+    function normEn(s, loose) {
+      let t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (loose) t = t.toLowerCase();
+      return t.replace(/[’‘´`']/g, '').replace(/\(.*?\)/g, ' ').replace(/[-‐–]/g, ' ').replace(/[.,!?;:]/g, ' ')
+        .replace(/\s+/g, ' ').trim().replace(/^(to|the|a|an) /, '');
+    }
+    function enOk(w, input, loose) {
+      const u = normEn(input, loose);
+      if (!u) return false;
+      const forms = [w.en, ...w.alt];
+      related(w, TYPE_IDS).forEach(id => forms.push(BY_ID[id].en, ...BY_ID[id].alt));
+      return forms.map(f => normEn(f, loose)).includes(u);
+    }
+    // Deutsch prüfen: Gross/Klein zählt (Nomen gross), ä = ae = a, ß = ss, Artikel am Anfang egal
+    function normDe(s, plain, loose) {
+      let t = String(s || '').replace(/ß/g, 'ss');
+      if (loose) t = t.toLowerCase();
+      t = plain ? t.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/Ä/g, 'A').replace(/Ö/g, 'O').replace(/Ü/g, 'U')
+        : t.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue');
+      return t.replace(/[.,!?;:«»"]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(der|die|das|ein|eine|einen) /i, '');
+    }
+    function deForms(w) {
+      const out = [];
+      // Bedeutungen trennen, Klammern weg, «/-r» und «/-in» auflösen
+      w.de.replace(/\(.*?\)/g, '').split(',').map(p => p.trim()).filter(Boolean).forEach(p => {
+        const m = p.match(/^(.*?)\/-(\S+)$/);
+        if (m) out.push(m[1], m[1] + m[2]); else out.push(p);
+      });
+      return out.concat(DE_ALT[w.en] || []);
+    }
+    function deOne(w, input, loose) {
+      return deForms(w).some(f => normDe(f, false, loose) === normDe(input, false, loose) || normDe(f, true, loose) === normDe(input, true, loose));
+    }
+    // Mehrere Bedeutungen («Wettbewerb, Wettkampf») sind richtig, wenn jede einzelne stimmt
+    function deOk(w, input, loose) {
+      const raw = String(input || '').trim();
+      if (!raw) return false;
+      if (deOne(w, raw, loose)) return true;
+      const pieces = raw.split(/\s*(?:,|;|\/|\bund\b|\boder\b)\s*/).filter(Boolean);
+      return pieces.length > 1 && pieces.every(x => deOne(w, x, loose));
+    }
+    // Spanisch prüfen: Gross/Klein und Akzente egal (á = a, ñ = n), Artikel am Anfang egal, «o/a» = beide Formen richtig
+    function normEs(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[.,!?;:«»"¿¡]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(el|la|los|las|un|una|unos|unas) /, '');
+    }
+    const oa = p => { let m = p.match(/^(.+)o\/a$/); if (m) return [m[1] + 'o', m[1] + 'a']; m = p.match(/^(.+)\/a$/); return m ? [m[1], m[1] + 'a'] : [p]; };
+    function esForms(w) {
+      const parts = w.es.replace(/\(.*?\)/g, '').split(',').map(p => p.trim()).filter(Boolean);
+      return parts.concat(ES_ALT[w.en] || []).flatMap(p => [...oa(p), p]);
+    }
+    const esOne = (w, input) => esForms(w).some(f => normEs(f) === normEs(input));
+    function esOk(w, input) {
+      const raw = String(input || '').trim();
+      if (!raw) return false;
+      if (esOne(w, raw)) return true;
+      const pieces = raw.split(/\s*(?:,|;|\/(?!a\b)|\by\b|\bo\b)\s*/).filter(Boolean);   // «asombroso/a» nicht trennen
+      return pieces.length > 1 && pieces.every(x => esOne(w, x));
+    }
+    // Muttersprache-Seite: Deutsch oder Spanisch, je nach Umschalter
+    const l1Forms = w => ES() ? esForms(w) : deForms(w);
+    const l1Ok = (w, input, loose) => ES() ? esOk(w, input) : deOk(w, input, loose);
+    const isOk = (w, dir, input, loose) => dir === 'de2en' ? enOk(w, input, loose) : l1Ok(w, input, loose);
+    // Nur die Gross-/Kleinschreibung stimmt nicht
+    const caseOnly = (w, dir, input) => !isOk(w, dir, input) && isOk(w, dir, input, true);
+    const caseTip = dir => dir === 'en2de' ? 'Im Deutschen schreibt man Nomen gross.' : tr('Im Englischen schreibt man fast alles klein, ausser Namen.', 'En inglés casi todo se escribe en minúscula, excepto los nombres.');
+
+    // ==========================================================
+    // FAST RICHTIG (Wunsch Lehrperson): nur Gross/Klein, ein Buchstabe oder die Endung anders.
+    // Zählt noch nicht als richtig (kommt nochmals), zeigt aber: Du bist nah dran.
+    // ==========================================================
+    function dist(a, b) {   // Einfügen, Löschen, Ersetzen, zwei Buchstaben vertauscht
+      const m = a.length, n = b.length, d = [];
+      for (let i = 0; i <= m; i++) d[i] = [i];
+      for (let j = 0; j <= n; j++) d[0][j] = j;
+      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      return d[m][n];
+    }
+    // forms und input schon ohne Gross/Klein
+    function nearType(forms, input) {
+      if (!input) return null;
+      if (forms.some(f => f.length >= 4 && dist(f, input) === 1)) return { type: 'letter' };
+      if (forms.some(f => f !== input && Math.min(f.length, input.length) >= 3 && (f.startsWith(input) || input.startsWith(f)) && Math.abs(f.length - input.length) <= 3)) return { type: 'ending' };
+      return null;
+    }
+    function missInfo(w, dir, input) {
+      if (!String(input || '').trim() || isOk(w, dir, input)) return null;
+      if (isOk(w, dir, input, true)) return { type: 'case' };
+      if (dir === 'de2en') {
+        const forms = [w.en, ...w.alt, ...related(w, TYPE_IDS).flatMap(id => [BY_ID[id].en, ...BY_ID[id].alt])].map(f => normEn(f, true));
+        return nearType(forms, normEn(input, true));
+      }
+      if (ES()) return nearType(esForms(w).map(normEs), normEs(input));
+      return nearType(deForms(w).map(f => normDe(f, false, true)), normDe(input, false, true));
+    }
+    const MISS_TITLE = {
+      get case() { return tr('Fast richtig! Nur die Gross- und Kleinschreibung stimmt noch nicht:', '¡Casi correcto! Solo las mayúsculas y minúsculas no están bien todavía:'); },
+      get letter() { return tr('Fast richtig! Nur ein Buchstabe stimmt noch nicht:', '¡Casi correcto! Solo una letra no está bien todavía:'); },
+      get ending() { return tr('Fast richtig! Achte auf die Endung:', '¡Casi correcto! Fíjate en el final:'); },
+      get well() { return tr('Fast richtig! Achte auf die Ausnahme:', '¡Casi correcto! Fíjate en la excepción:'); },
+      get irr() { return tr('Fast richtig! Achte auf die Ausnahme:', '¡Casi correcto! Fíjate en la excepción:'); },
+      get order() { return tr('Fast richtig! Nur die Reihenfolge stimmt noch nicht:', '¡Casi correcto! Solo el orden no está bien todavía:'); }
+    };
+    function missTip(m, dir, right) {
+      if (!m) return '';
+      if (m.type === 'case') return caseTip(dir);
+      if (m.type === 'irr') return tr(`Ausnahme: «${right}» bleibt gleich, ohne -ly.`, `Excepción: «${right}» se queda igual, sin -ly.`);
+      if (m.type === 'order') return tr('Das Wort (very, quite …) steht direkt vor dem Adjektiv oder Adverb.', 'La palabra (very, quite …) va justo delante del adjetivo o adverbio.');
+      if (m.type === 'well') return tr('Ausnahme: good wird zu well (nicht «goodly»).', 'Excepción: good se convierte en well (no «goodly»).');
+      if (m.type === 'ending') return /ly$/.test(right) ? tr('Wie macht man etwas? Dann braucht es -ly.', '¿Cómo se hace algo? Entonces hace falta -ly.') : /ing$/.test(right) ? tr('Nach am / is / are kommt das Verb mit -ing.', 'Después de am / is / are, el verbo va con -ing.') : tr('Schau den Schluss vom Wort genau an.', 'Mira bien el final de la palabra.');
+      return tr('Schau das Wort genau an und schreib es einmal richtig ab.', 'Mira bien la palabra y cópiala una vez correctamente.');
+    }
+    // «auch richtig» bei Deutsch → Englisch
+    const alsoText = w => { const r = related(w, TYPE_IDS).map(id => BY_ID[id].en); return r.length ? `<span class="text-xs font-semibold text-slate-600">${tr('auch richtig', 'también correcto')}: ${r.map(esc).join(', ')}</span>` : ''; };
+
+    // ==========================================================
+    // SPEICHERN (jeder Zugriff in try/catch)
+    // ==========================================================
+    const SAVE_KEY = 'ow2u2_vorschau_adverbien_3dez';   // nur Vorschau: eigener Speicher
+    const STATE = { part: 't1', tab: 'grammatik', path: {}, medal: {}, tests: {}, testOpen: {}, days: [], gram: null, gramMan: null, gramDeg: null, gtopic: 'man', gIntro: {}, pathSplit: true };
+    function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(STATE)); } catch (e) {} }
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+        if (!s || typeof s !== 'object') return;
+        if (PARTS[s.part]) STATE.part = s.part;
+        if (s.path && typeof s.path === 'object') STATE.path = s.path;
+        if (s.medal && typeof s.medal === 'object') STATE.medal = s.medal;
+        // Früher war der Fortschritt für beide Sprachen gleich: einmal für Spanisch kopieren, damit nichts verloren geht
+        if (!s.pathSplit) {
+          Object.keys(PARTS).forEach(k => {
+            if (STATE.path[k] && !STATE.path[k + '_es']) STATE.path[k + '_es'] = JSON.parse(JSON.stringify(STATE.path[k]));
+            if (STATE.medal[k] && !STATE.medal[k + '_es']) STATE.medal[k + '_es'] = STATE.medal[k];
+          });
+        }
+        if (s.tests && typeof s.tests === 'object') STATE.tests = s.tests;
+        if (s.testOpen && typeof s.testOpen === 'object') STATE.testOpen = s.testOpen;
+        if (Array.isArray(s.days)) STATE.days = s.days.filter(d => typeof d === 'string').slice(-60);
+        if (s.tab === 'woerter' || s.tab === 'grammatik') STATE.tab = s.tab;
+        if (s.gram && typeof s.gram === 'object') STATE.gram = s.gram;
+        if (s.gramMan && typeof s.gramMan === 'object') STATE.gramMan = s.gramMan;
+        if (s.gramDeg && typeof s.gramDeg === 'object') STATE.gramDeg = s.gramDeg;
+        // Früher ein Thema «Adverbien» (bis 12.11.2026): Stufe 1 (Adjektiv oder Adverb) und -ly übernehmen
+        if (!s.gramMan && s.gramAdv && typeof s.gramAdv === 'object' && s.gramAdv.done && typeof s.gramAdv.done === 'object') {
+          const done = {};
+          Object.keys(s.gramAdv.done).filter(id => /^pick\d+$/.test(id)).forEach(id => { done[id] = true; });
+          const stage = Math.min(Number(s.gramAdv.stage) || 0, 2);
+          if (stage >= 2) G_TOPICS.man.items.form.forEach((_, i) => { done['form' + i] = true; });
+          STATE.gramMan = { stage, done, queue: [], rev: 0, revDue: 0, revQueue: [] };
+        }
+        if (s.gIntro && typeof s.gIntro === 'object') STATE.gIntro = s.gIntro;
+        if (['pc', 'man', 'deg'].includes(s.gtopic)) STATE.gtopic = s.gtopic;
+        else if (s.gtopic === 'adv') STATE.gtopic = 'man';
+      } catch (e) {}
+    }
+
+    // ==========================================================
+    // BEWERTUNG: eine Stelle für den Lernpfad und den Wörtertest
+    // ==========================================================
+    const TASKS = {
+      pfad: {
+        get max() { return partWords().length; },
+        score() { return partWords().filter(w => isMastered(w)).length; }
+      },
+      gram: {
+        get max() { return G_ALL.length; },
+        score() { return gDoneCount(); }
+      },
+      test: {
+        get max() { return T().a.length + T().b.length; },
+        score() { return T().a.filter(it => enOk(BY_ID[it.w], it.ans)).length + T().b.filter(it => testBOk(it)).length; }
+      }
+    };
+    // Schweizer Note: Punkte ÷ Total × 5 + 1, auf 0.1 gerundet. Bestanden ab 60 %.
+    const gradeOf = (pts, max) => Math.round((pts / max * 5 + 1) * 10) / 10;
+    const passPoints = max => Math.ceil(max * 0.6);
+
+    // ==========================================================
+    // TEIL WÄHLEN
+    // ==========================================================
+    function setPart(part) {
+      if (!PARTS[part] || part === STATE.part) return;
+      STATE.part = part;
+      save();
+      renderAll();
+    }
+    function renderParts() {
+      Object.keys(PARTS).forEach(p => {
+        const on = p === STATE.part, words = partWords(p);
+        const done = words.filter(w => isMastered(w, p)).length;
+        const b = $('part-btn-' + p);
+        b.innerHTML = `<span class="block text-base font-black">${PARTS[p].label}</span><span class="block text-xs font-semibold ${on ? 'text-emerald-100' : 'text-slate-500'}">${PARTS[p].page} · ${wStars(p) >= 3 ? '🏅' : starsMini(wStars(p))}</span>`;
+        b.className = 'px-3 py-2.5 rounded-xl border-2 text-center transition ' + (on ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50');
+        b.setAttribute('aria-pressed', on);
+      });
+      renderHeader();
+      renderWeek();
+    }
+
+    // ==========================================================
+    // AUFGABE 1: LERNPFAD
+    // Jedes Wort hat eine Stufe (0–4). Richtig = eine Stufe höher. Falsch = gleiche Stufe, kommt nach 2 anderen Wörtern wieder.
+    // Immer nur ACTIVE_N Wörter gleichzeitig. Gemeistert = alle Stufen geschafft.
+    // Wiederholen an späteren Tagen (successive relearning): Gemeisterte Wörter kommen nach 1 Tag und nach
+    // weiteren 3 Tagen je einmal zum Schreiben. Vergessen = zurück auf Stufe 3 (nicht von vorne).
+    // ==========================================================
+    const REVIEW_DAYS = [1, 3];
+    const DAY = 864e5, EARLY = 4 * 36e5;          // «morgen» = schon nach 20 Stunden
+    const maxLevel = w => w.noType ? 3 : 4;      // lange Ausdrücke: ohne «Deutsch → Englisch schreiben»
+    // Fortschritt pro Sprache getrennt: zuerst Englisch–Spanisch, danach Englisch–Deutsch lernen (Wunsch Lehrperson 6.11.2026)
+    const pKey = (part = STATE.part) => ES() ? part + '_es' : part;
+    function P(part = STATE.part) {
+      const k = pKey(part), p = STATE.path[k];
+      if (!p || typeof p !== 'object' || !p.level || !Array.isArray(p.queue)) STATE.path[k] = { level: {}, queue: [], rev: {} };
+      if (!STATE.path[k].rev || typeof STATE.path[k].rev !== 'object') STATE.path[k].rev = {};
+      return STATE.path[k];
+    }
+    const levelOf = (w, part = w.part) => Math.max(0, Math.min(maxLevel(w), Number(P(part).level[w.id]) || 0));
+    const isMastered = (w, part = w.part) => levelOf(w, part) >= maxLevel(w);
+    function isDue(w, part = w.part) {
+      const r = P(part).rev[w.id];
+      return isMastered(w, part) && !!r && r.n < REVIEW_DAYS.length && Number(r.due) <= Date.now();
+    }
+    // BELOHNUNG (Entscheid Lehrperson 18.11.2026, gleich auf allen Lernseiten): ⭐ pro Stufe, 🏅 pro fertigem Lernpfad, 🏆 wenn alle Lernpfade des Themas fertig sind.
+    // Wörter: 3 Stufen für alle Wörter zusammen: 1 auswählen (beide Richtungen), 2 Englisch → Deutsch schreiben, 3 Deutsch → Englisch schreiben.
+    const W_TARGETS = [2, 3, 4];
+    const W_STAGE_LABEL = () => [tr('Auswählen', 'Elegir'), tr('Englisch → Deutsch schreiben', 'Escribir inglés → español'), tr('Deutsch → Englisch schreiben', 'Escribir español → inglés')];
+    const wStars = (part = STATE.part) => { const ws = partWords(part); let k = 0; while (k < W_TARGETS.length && ws.every(w => levelOf(w, part) >= Math.min(W_TARGETS[k], maxLevel(w)))) k++; return k; };
+    const wTarget = (part = STATE.part) => W_TARGETS[wStars(part)] || 99;
+    const starsMini = (n, max = 3) => Array.from({ length: max }, (_, k) => k < n ? '⭐' : '<span class="opacity-25 grayscale">⭐</span>').join('');
+    function themeStars() {
+      let n = 0, max = 0;
+      Object.keys(PARTS).forEach(p => { n += wStars(p); max += W_TARGETS.length; });
+      G_OPEN().forEach(t => { n += Math.min(GS(t).stage, G_TOPICS[t].stages.length); max += G_TOPICS[t].stages.length; });
+      return { n, max };
+    }
+    const pathsLeft = () => Object.keys(PARTS).filter(p => wStars(p) < W_TARGETS.length).length + G_OPEN().filter(t => GS(t).stage < G_TOPICS[t].stages.length).length;
+    const trophyLine = () => pathsLeft() ? tr(`Noch ${pathsLeft()} ${pathsLeft() === 1 ? 'Lernpfad' : 'Lernpfade'} bis zum Pokal 🏆.`, `Faltan ${pathsLeft()} ${pathsLeft() === 1 ? 'ruta' : 'rutas'} para la copa 🏆.`) : tr('🏆 Pokal! Du hast alle Lernpfade von Unit 2 geschafft.', '🏆 ¡Copa! Has superado todas las rutas de la Unit 2.');
+    const reviewsLeft = (part = STATE.part) => partWords(part).some(w => { const r = P(part).rev[w.id]; return isMastered(w, part) && r && r.n < REVIEW_DAYS.length; });
+    // Nächste Wiederholung planen
+    function schedule(w) {
+      const p = P(), r = p.rev[w.id] || { n: 0 };
+      if (r.n < REVIEW_DAYS.length) r.due = Date.now() + REVIEW_DAYS[r.n] * DAY - EARLY;
+      p.rev[w.id] = r;
+    }
+    function refill(part = STATE.part) {
+      const p = P(part);
+      const goal = wTarget(part);
+      const open = w => (!isMastered(w, part) && levelOf(w, part) < goal) || isDue(w, part);
+      p.queue = [...new Set(p.queue.filter(id => BY_ID[id] && BY_ID[id].part === part && open(BY_ID[id])))];
+      const waiting = partWords(part).filter(w => open(w) && !p.queue.includes(w.id));
+      // zuerst Wiederholungen, dann angefangene, dann neue Wörter
+      const due = shuffle(waiting.filter(w => isDue(w, part)));
+      const started = shuffle(waiting.filter(w => !isMastered(w, part) && levelOf(w, part) > 0));
+      const fresh = shuffle(waiting.filter(w => levelOf(w, part) === 0));
+      for (const w of due.concat(started, fresh)) { if (p.queue.length >= ACTIVE_N) break; p.queue.push(w.id); }
+    }
+    // Aktuelle Frage (wird nicht gespeichert, beim Laden neu gemischt)
+    const Q = { id: null, stage: 0, review: false, hint: false, opts: [], phase: 'ask', ok: false, ans: '', dontKnow: false, mastered: false, pick: -1, token: 0 };
+    let STREAK = 0;
+    let SAMMLUNG_OPEN = false;
+    const SESSION = { answers: 0, right: 0, etappe: 0, newMastered: [], lastPraise: '' };   // nur für diese Sitzung
+    // Wechselndes Lob (kurz, ehrlich, nie übertrieben)
+    const PRAISE = { de: ['Richtig!', 'Genau!', 'Stark!', 'Super!', 'Sitzt!', 'Perfekt!', 'Klasse!', 'Bravo!'],
+      es: ['¡Correcto!', '¡Exacto!', '¡Muy bien!', '¡Súper!', '¡Eso es!', '¡Perfecto!', '¡Genial!', '¡Bravo!'] };
+    function praise() {
+      const list = PRAISE[LANG];
+      let t = list[Math.floor(Math.random() * list.length)];
+      if (t === SESSION.lastPraise) t = list[(list.indexOf(t) + 1) % list.length];
+      SESSION.lastPraise = t;
+      return '✔ ' + t;
+    }
+    // Übungstage: auf diesem Gerät, nie «Serie verloren»
+    const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    function markToday() {
+      const k = dayKey(new Date());
+      if (!STATE.days.includes(k)) { STATE.days.push(k); STATE.days = STATE.days.slice(-60); }
+    }
+    function renderWeek() {
+      const now = new Date(), monday = new Date(now);
+      monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+      const names = ES() ? ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'] : ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const cells = names.map((n, i) => {
+        const d = new Date(monday); d.setDate(monday.getDate() + i);
+        const done = STATE.days.includes(dayKey(d)), today = dayKey(d) === dayKey(now);
+        return `<div class="flex flex-col items-center gap-0.5"><span class="text-[11px] font-semibold ${today ? 'text-slate-900' : 'text-slate-500'}">${n}</span><span class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-black ${done ? 'bg-emerald-500 text-white' : today ? 'border-2 border-emerald-400 text-emerald-600' : 'bg-slate-100 text-slate-300'}">${done ? '✓' : ''}</span></div>`;
+      }).join('');
+      const n = names.filter((_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return STATE.days.includes(dayKey(d)); }).length;
+      const weekHtml = `<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-600">${tr('Diese Woche geübt', 'Practicado esta semana')}${n ? `: ${n} ${n === 1 ? tr('Tag', 'día') : tr('Tage', 'días')}` : ''}</span><div class="flex gap-1.5">${cells}</div></div>`;
+      $('week-days').innerHTML = weekHtml;
+      if ($('week-days-g')) $('week-days-g').innerHTML = weekHtml;
+    }
+    // Stern fliegt vom Wort zum Zähler oben
+    function flyStar(fromEl) {
+      try {
+        const target = $('header-known');
+        if (!fromEl || !target || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        const a = fromEl.getBoundingClientRect(), t = target.getBoundingClientRect();
+        const star = document.createElement('span');
+        star.className = 'fly-star';
+        star.textContent = '⭐';
+        star.style.left = (a.left + a.width / 2 - 16) + 'px';
+        star.style.top = (a.top + 8) + 'px';
+        document.body.appendChild(star);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          star.style.transform = `translate(${t.left - a.left - a.width / 2 + 16}px, ${t.top - a.top - 8}px) scale(0.5)`;
+          star.style.opacity = '0.3';
+        }));
+        setTimeout(() => { star.remove(); target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump'); }, 820);
+      } catch (e) {}
+    }
+    function noteMastered(w) {
+      if (!SESSION.newMastered.includes(w.en)) SESSION.newMastered.push(w.en);
+    }
+    function mcOptions(w, dir) {
+      const block = new Set([w.id, ...related(w, SAME_IDS), ...related(w, FAMILY_IDS)]);
+      const text = x => dir === 'en2de' ? mean(x) : x.en;
+      const seen = new Set([text(w)]);
+      const others = [];
+      for (const x of shuffle(partWords(w.part))) {
+        if (others.length >= 3) break;
+        if (block.has(x.id) || seen.has(text(x))) continue;
+        seen.add(text(x));
+        others.push(text(x));
+      }
+      return shuffle([text(w), ...others]);
+    }
+    function newQuestion() {
+      refill();
+      const p = P();
+      if (!p.queue.length) { Q.id = null; Q.phase = 'done'; return; }
+      const w = BY_ID[p.queue[0]];
+      const review = isDue(w);
+      // Wiederholung: einmal schreiben (lange Ausdrücke: Englisch → Deutsch)
+      const stage = review ? (w.noType ? 2 : 3) : Math.min(levelOf(w), STAGES.length - 1);
+      Object.assign(Q, { starUp: 0, id: w.id, stage, review, hint: false, phase: 'ask', ok: false, ans: '', dontKnow: false, mastered: false, pick: -1, tried: [], nudge: -1, wmiss: null });
+      Q.opts = STAGES[stage].type === 'mc' ? mcOptions(w, STAGES[stage].dir) : [];
+    }
+    // Wort nach der Antwort einreihen
+    function placeWord(id, ok) {
+      const p = P(), w = BY_ID[id];
+      p.queue = p.queue.filter(x => x !== id);
+      if ((isMastered(w) || levelOf(w) >= wTarget()) && !isDue(w)) { refill(); return; }
+      if (ok) p.queue.push(id);                                  // ans Ende
+      else p.queue.splice(Math.min(2, p.queue.length), 0, id);   // nach 2 anderen Wörtern nochmals
+    }
+    // Punkte und Stufen nachführen (auch für «meine Antwort bedeutet dasselbe»)
+    function applyResult(w, ok) {
+      const p = P();
+      if (Q.review) {
+        if (ok) { p.level[w.id] = maxLevel(w); const r = p.rev[w.id] || { n: 0 }; r.n++; p.rev[w.id] = r; schedule(w); }
+        else p.level[w.id] = maxLevel(w) - 2;                     // vergessen: nochmals schreiben üben
+      } else if (ok) {
+        p.level[w.id] = levelOf(w) + 1;
+        if (isMastered(w)) schedule(w);
+      }
+    }
+    function answer(ok, ans, dontKnow, miss) {
+      const w = BY_ID[Q.id];
+      // Erst nach einem falschen Versuch richtig: Lob, aber keine Stufe höher; das Wort kommt nach 2 anderen nochmals
+      const retry = ok && (Q.tried || []).length > 0, got = ok && !retry;
+      const starsBefore = wStars();
+      applyResult(w, got);
+      Q.starUp = wStars() > starsBefore ? wStars() : 0;
+      Object.assign(Q, { phase: 'answered', ok, ans, dontKnow, miss: miss || null, mastered: got && !Q.review && isMastered(w) });
+      STREAK = ok ? STREAK + 1 : 0;
+      SESSION.answers++;
+      if (got) SESSION.right++;
+      Q.praise = retry ? tr('✔ Jetzt stimmt’s! Gut nachgedacht.', '✔ ¡Ahora sí! Bien pensado.') : ok ? praise() : '';
+      markToday();
+      if (Q.mastered) noteMastered(w);
+      placeWord(w.id, got);
+      save();
+      renderPfad(true);
+      renderParts();
+      if (Q.starUp) { setTimeout(() => flyStar(document.querySelector('#body-pfad .feedback-box')), 60); renderTest(); }
+      // Richtig: automatisch weiter (Auswahl schneller als Schreiben). Neue Stufe geschafft: stehen bleiben, damit man den Stern sieht.
+      if (ok && !Q.starUp) {
+        const t = ++Q.token;
+        setTimeout(() => { if (Q.token === t && Q.phase === 'answered') nextQuestion(); }, Q.mastered ? 1400 : (STAGES[Q.stage].type === 'mc' ? 700 : 1100));
+      }
+    }
+    // Falsch gewählt: nicht die Lösung zeigen. Antwort durchstreichen, kurz sagen, was das gewählte Wort heisst, nochmals probieren (didaktik.md 1b)
+    function pickOption(i) {
+      if (Q.phase !== 'ask' || !Q.opts[i] || (Q.tried || []).includes(i)) return;
+      const w = BY_ID[Q.id], dir = STAGES[Q.stage].dir;
+      Q.pick = i;
+      if (Q.opts[i] !== answerText(w, dir)) { Q.tried.push(i); Q.nudge = i; renderPfad(); return; }
+      Q.nudge = -1;
+      answer(true, Q.opts[i], false);
+    }
+    function pickDontKnow() { if (Q.phase !== 'ask') return; Q.pick = -1; Q.nudge = -1; answer(false, '', true); }
+    // Kurzer Grund: Was heisst das gewählte Wort?
+    function whyNotWord(o, dir) {
+      const x = WORDS.find(v => answerText(v, dir) === o);
+      return x ? tr(`«${o}» heisst «${askText(x, dir)}».`, `«${o}» significa «${askText(x, dir)}».`) : '';
+    }
+    function submitWrite(dontKnow) {
+      if (Q.phase !== 'ask') return;
+      const inp = $('pfad-in'), ans = dontKnow ? '' : (inp ? inp.value : '');
+      if (!dontKnow && !ans.trim()) { if (inp) inp.focus(); return; }
+      const w = BY_ID[Q.id], dir = STAGES[Q.stage].dir;
+      const ok = !dontKnow && isOk(w, dir, ans), miss = dontKnow ? null : missInfo(w, dir, ans);
+      // Erster Fehlversuch (Wunsch Lehrperson 3.12.2026): nicht gleich die Lösung zeigen. Fast richtig → sagen, was nicht stimmt;
+      // ganz falsch → erster Buchstabe als Hilfe. Nochmals schreiben. Erst beim zweiten Fehlversuch kommt die Lösung.
+      if (!ok && !dontKnow && !Q.tried.length) {
+        Q.tried.push('w'); Q.wmiss = miss || { type: 'wrong' }; if (!miss) Q.hint = true;
+        renderPfad(true);
+        if ($('pfad-in')) $('pfad-in').value = miss ? ans : '';
+        return;
+      }
+      answer(ok, ans, dontKnow, miss);
+    }
+    // Englisch → Deutsch geschrieben: eigene Antwort meint dasselbe
+    function overrideAnswer() {
+      if (Q.phase !== 'answered' || Q.ok || Q.dontKnow || STAGES[Q.stage].dir !== 'en2de' || STAGES[Q.stage].type !== 'write') return;
+      const w = BY_ID[Q.id];
+      if (Q.review) P().level[w.id] = maxLevel(w);               // Rückstufung zurücknehmen
+      const starsBefore = wStars();
+      applyResult(w, true);
+      Q.starUp = wStars() > starsBefore ? wStars() : 0;
+      Q.ok = true;
+      Q.mastered = !Q.review && isMastered(w);
+      Q.praise = praise();
+      STREAK++;
+      if (Q.mastered) noteMastered(w);
+      placeWord(w.id, true);
+      save();
+      renderPfad(true);
+      renderParts();
+      if (Q.starUp) { setTimeout(() => flyStar(document.querySelector('#body-pfad .feedback-box')), 60); renderTest(); }
+    }
+    function nextQuestion() {
+      if (Q.phase !== 'answered') return;
+      Q.token++;
+      refill();
+      // Nach jeder Etappe kurz innehalten: Erfolg sehen, weitermachen oder Pause
+      if (P().queue.length && SESSION.answers % ETAPPE_N === 0 && SESSION.etappe !== SESSION.answers) {
+        SESSION.etappe = SESSION.answers;
+        Q.phase = 'etappe';
+        renderPfad(true);
+        return;
+      }
+      newQuestion();
+      renderPfad(true);
+    }
+    function continuePfad() { if (Q.phase !== 'etappe' && Q.phase !== 'pause') return; newQuestion(); renderPfad(true); }
+    function pausePfad() { if (Q.phase !== 'etappe') return; Q.phase = 'pause'; renderPfad(true); }
+    // Hilfe vor «Weiss ich nicht»: erster Buchstabe
+    function giveHint() {
+      if (Q.phase !== 'ask' || STAGES[Q.stage].type !== 'write' || Q.hint) return;
+      const inp = $('pfad-in'), val = inp ? inp.value : '';
+      Q.hint = true;
+      renderPfad(true);
+      if ($('pfad-in')) $('pfad-in').value = val;
+    }
+    const firstLetter = (w, dir) => (dir === 'de2en' ? w.en : l1Forms(w)[0]).trim().charAt(0);
+    function renderPfad(keepFocus) {
+      const words = partWords(), done = words.filter(w => isMastered(w)).length;
+      const dueN = words.filter(w => isDue(w)).length;
+      // Balken wächst mit jedem richtigen Schritt (nicht erst, wenn ein Wort ganz fertig ist)
+      const steps = words.reduce((a, w) => a + levelOf(w), 0), allSteps = words.reduce((a, w) => a + maxLevel(w), 0);
+      const pct = Math.round(steps / allSteps * 100);
+      const ws = wStars();
+      const status = dueN ? `🔁 ${tr('heute wiederholen', 'repasar hoy')}: ${dueN}` : ws >= 3 ? `🏅 ${tr('gemeistert', 'dominada')}` : `${tr('Stufe', 'Nivel')} ${ws + 1} ${tr('von', 'de')} 3: ${W_STAGE_LABEL()[ws]}`;
+      $('pfad-progress').innerHTML = `
+        <div class="flex justify-between items-end text-sm font-bold text-slate-700 mb-1 gap-2">
+          <span>${tr('Fortschritt', 'Progreso')}: ${pct} %</span>
+          <span class="text-xs font-semibold text-slate-500 text-right">${status}</span>
+        </div>
+        <div class="h-4 rounded-full bg-slate-100 border border-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 transition-all" style="width:${pct}%"></div></div>
+        <div class="mt-2 flex gap-1.5">${W_STAGE_LABEL().map((l, k) => `<span class="flex-1 min-w-0 text-center text-[11px] font-bold rounded-lg px-1 py-1 ${k < ws ? 'bg-emerald-100 text-emerald-800' : k === ws ? 'bg-sky-100 text-sky-800 ring-1 ring-sky-300' : 'bg-slate-100 text-slate-400'}">${k < ws ? '⭐' : k + 1} ${l}</span>`).join('')}</div>
+        <details id="sammlung" class="mt-2 rounded-xl border border-emerald-200 bg-emerald-50/50 px-3 py-2" ${SAMMLUNG_OPEN ? 'open' : ''} ontoggle="SAMMLUNG_OPEN=this.open">
+          <summary class="text-sm font-bold text-emerald-900 cursor-pointer">📚 ${tr('Meine Sammlung', 'Mi colección')}: ${done} ${done === 1 ? tr('Wort', 'palabra') : tr('Wörter', 'palabras')}</summary>
+          <div class="mt-2 flex flex-wrap gap-1.5">${words.filter(w => isMastered(w)).map(w => `<span title="${esc(mean(w))}" class="px-2.5 py-1 rounded-full bg-white border border-emerald-300 text-xs font-bold text-emerald-800 ${SESSION.newMastered.includes(w.en) ? 'ring-2 ring-amber-300' : ''}">✔ ${esc(w.en)}</span>`).join('') || `<span class="text-xs text-slate-600">${tr('Hier sammelst du jedes Wort, das du gemeistert hast.', 'Aquí reúnes cada palabra que ya dominas.')}</span>`}</div>
+          ${done ? `<div class="mt-1.5 text-[11px] text-slate-500">${tr('Gelber Rand = heute neu.', 'Borde amarillo = nueva de hoy.')}</div>` : ''}
+        </details>`;
+      const box = $('body-pfad');
+      if (Q.phase === 'etappe' || Q.phase === 'pause') {
+        box.innerHTML = Q.phase === 'etappe' ? `
+          <div class="rounded-2xl border-2 border-sky-300 bg-sky-50 p-5 text-center space-y-2 pop">
+            <div class="text-4xl">🎉</div>
+            <div class="text-lg font-black text-slate-900">${tr('Etappe geschafft!', '¡Etapa superada!')}</div>
+            <div class="text-sm text-slate-700">${SESSION.answers} ${tr('Antworten, davon', 'respuestas,')} ${SESSION.right} ${tr('richtig', 'correctas')}. ${SESSION.newMastered.length ? `${tr('Heute neu gemeistert', 'Nuevas dominadas hoy')}: <b>${SESSION.newMastered.map(esc).join(', ')}</b> ✔` : tr('Deine Wörter sind auf gutem Weg: Bald kommt der nächste Stern.', 'Tus palabras van por buen camino: pronto llegan las primeras estrellas.')}</div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="pausePfad()" class="px-3 py-3 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50">${tr('Für heute fertig', 'Terminar por hoy')}</button>
+              <button type="button" id="next-btn" onclick="continuePfad()" class="px-3 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">${tr('Weiter üben →', 'Seguir practicando →')}</button>
+            </div>
+          </div>` : `
+          <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 text-center space-y-2 pop">
+            <div class="text-4xl">👍</div>
+            <div class="text-lg font-black text-slate-900">${tr('Super gemacht!', '¡Muy bien hecho!')}</div>
+            <div class="text-sm text-slate-700">${tr('Dein Fortschritt ist gespeichert. Komm morgen wieder: 10 Minuten reichen.', 'Tu progreso está guardado. Vuelve mañana: 10 minutos son suficientes.')}</div>
+            <button type="button" id="next-btn" onclick="continuePfad()" class="mt-1 px-4 py-2 rounded-xl text-sm font-bold border-2 border-emerald-400 bg-white text-emerald-800">${tr('Doch weiter üben', 'Seguir practicando')}</button>
+          </div>`;
+        if (keepFocus && $('next-btn')) $('next-btn').focus({ preventScroll: true });
+        return;
+      }
+      if (Q.phase === 'done') {
+        box.innerHTML = `
+          <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 text-center space-y-2 pop">
+            <div class="text-5xl">${pathsLeft() ? '🏅' : '🏆'}</div>
+            <div class="text-2xl">${starsMini(3)}</div>
+            <div class="text-lg font-black text-slate-900">${tr(`Lernpfad ${PARTS[STATE.part].label} gemeistert!`, `¡Ruta de la ${PARTS[STATE.part].label.toLowerCase()} dominada!`)}</div>
+            <div class="text-sm text-slate-700">${tr(`Du kannst alle ${words.length} Wörter. Du bekommst die Medaille 🏅. Teste dich jetzt im Wörtertest.`, `Sabes las ${words.length} palabras. Recibes la medalla 🏅. Ahora ponte a prueba.`)}</div>
+            <div class="text-sm font-bold text-slate-800">${trophyLine()}</div>
+            ${reviewsLeft() ? `<div class="text-sm text-slate-700">${tr('🔁 In den nächsten Tagen kommen die Wörter kurz zum Wiederholen. So bleiben sie im Kopf.', '🔁 En los próximos días las palabras vuelven brevemente para repasar. Así se quedan en la cabeza.')}</div>` : ''}
+            <button type="button" onclick="document.getElementById('task-test').scrollIntoView({behavior:'smooth'})" class="mt-1 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">${tr('Zum Wörtertest ↓', 'A la prueba ↓')}</button>
+            ${ES() ? `<div class="mt-2 rounded-xl border border-sky-200 bg-white p-3 text-sm text-slate-700 text-left">👉 <b>Siguiente paso:</b> la prueba en clase es en alemán. Aprende ahora las mismas palabras en inglés y alemán: cambia arriba a «Deutsch». Tus estrellas en español se quedan guardadas.</div>` : ''}
+          </div>`;
+        return;
+      }
+      const w = BY_ID[Q.id], st = STAGES[Q.stage], lvl = levelOf(w), max = maxLevel(w);
+      const dots = Array.from({ length: max }, (_, k) => `<span class="inline-block w-2.5 h-2.5 rounded-full ${k < lvl ? 'bg-emerald-500' : k === Q.stage && Q.phase === 'ask' ? 'bg-sky-400' : 'bg-slate-200'}"></span>`).join('');
+      const hint = st.dir === 'de2en' && hintOf(w) ? ` <span class="text-sm font-medium text-slate-500">(${esc(hintOf(w))})</span>` : '';
+      let html = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2 gap-2">
+          <span class="flex items-center gap-1.5">${Q.review ? `🔁 ${tr('Wiederholen', 'Repasar')}: ${st.label}` : `${tr('Stufe', 'Nivel')} ${Q.stage + 1}: ${st.label} <span class="flex gap-1 ml-1">${dots}</span>`}</span>
+          <span class="shrink-0">${STREAK >= 3 ? '🔥 ' + STREAK : ''}</span>
+        </div>
+        <div class="rounded-2xl border-2 ${st.dir === 'de2en' ? 'border-amber-300 bg-amber-50' : 'border-emerald-300 bg-emerald-50'} p-5 text-center">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-2xl sm:text-3xl font-black text-slate-900 wrap-any" lang="${st.dir === 'de2en' ? LANG : 'en'}">${esc(askText(w, st.dir))}${hint}</span>
+            
+          </div>
+        </div>`;
+      const right = answerText(w, st.dir);
+      if (st.type === 'mc') {
+        html += `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">${Q.opts.map((o, i) => {
+          const tried = (Q.tried || []).includes(i);
+          let cls = tried ? 'bg-yellow-50 border-yellow-300 text-slate-400 line-through' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50';
+          if (Q.phase === 'answered' && !tried) cls = o === right ? 'bg-emerald-100 border-emerald-500 text-emerald-900' : 'bg-white border-slate-200 text-slate-400';
+          return `<button type="button" onclick="pickOption(${i})" ${Q.phase !== 'ask' || tried ? 'disabled' : ''} lang="${st.dir === 'de2en' ? 'en' : LANG}" class="w-full min-h-[3.25rem] px-3 py-2.5 rounded-xl border-2 text-base font-bold text-left wrap-any transition ${cls}">${esc(o)}</button>`;
+        }).join('')}</div>`;
+        if (Q.phase === 'ask') {
+          if (Q.nudge >= 0 && Q.opts[Q.nudge]) html += `<div class="mt-3 rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status"><b>${tr('Noch nicht.', 'Todavía no.')}</b> ${esc(whyNotWord(Q.opts[Q.nudge], st.dir))} ${tr('Probier nochmals!', '¡Prueba otra vez!')}</div>`;
+          html += `<button type="button" onclick="pickDontKnow()" class="mt-2 w-full px-3 py-2.5 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50">🤷 ${tr('Weiss ich nicht', 'No lo sé')}</button>`;
+        }
+      } else if (Q.phase === 'ask') {
+        html += `
+          <div class="mt-3 space-y-2">
+            <input id="pfad-in" type="text" placeholder="${tr(`auf ${ANSWER_LANG.de[st.dir]} schreiben …`, `escribe en ${ANSWER_LANG.es[st.dir]} …`)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${st.dir === 'de2en' ? 'en' : LANG}"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitWrite(false);}"
+              class="w-full bg-white border-2 border-slate-300 rounded-xl px-4 py-3 text-lg font-semibold text-slate-800">
+            ${Q.wmiss ? `<div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status">${Q.wmiss.type === 'wrong' ? `<b>${tr('Noch nicht.', 'Todavía no.')}</b> ${tr('Schau die Hilfe an.', 'Mira la ayuda.')}` : `<b>${tr('Fast richtig!', '¡Casi!')}</b> ${missTip(Q.wmiss, st.dir, answerText(w, st.dir))}`} ${tr('Schreib es nochmals!', '¡Escríbelo otra vez!')}</div>` : ''}
+            ${Q.hint ? `<div class="text-sm font-bold text-sky-800">💡 ${tr('Beginnt mit', 'Empieza por')} «${esc(firstLetter(w, st.dir))}»</div>` : `<button type="button" onclick="giveHint()" class="text-sm font-bold text-sky-700 underline">💡 ${tr('Hilfe: erster Buchstabe', 'Ayuda: primera letra')}</button>`}
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="submitWrite(true)" class="px-3 py-3 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50">🤷 ${tr('Weiss ich nicht', 'No lo sé')}</button>
+              <button type="button" onclick="submitWrite(false)" class="px-3 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">✓ ${tr('Prüfen', 'Comprobar')}</button>
+            </div>
+          </div>`;
+      }
+      if (Q.phase === 'answered') {
+        const write = st.type === 'write';
+        const title = Q.starUp ? tr(`⭐ Stufe ${Q.starUp} geschafft! Du bekommst einen Stern.`, `⭐ ¡Nivel ${Q.starUp} superado! Recibes una estrella.`) : Q.mastered ? tr(`✔ Gelernt! «${esc(w.en)}» kommt in deine Sammlung.`, `✔ ¡Aprendida! «${esc(w.en)}» va a tu colección.`) : Q.ok ? (Q.review ? tr('✔ Sitzt noch!', '✔ ¡Todavía te la sabes!') : (STREAK >= 5 && STREAK % 5 === 0 ? tr(`🔥 ${STREAK} richtig hintereinander!`, `🔥 ¡${STREAK} correctas seguidas!`) : (Q.praise || tr('✔ Richtig!', '✔ ¡Correcto!')))) : (Q.dontKnow ? tr('So heisst es:', 'Se dice así:') : Q.miss ? MISS_TITLE[Q.miss.type] : tr('Noch nicht ganz. Richtig ist:', 'Todavía no del todo. Lo correcto es:'));
+        const calm = Q.review ? tr('Vergessen ist normal. Du übst es gleich nochmals.', 'Olvidar es normal. La practicas otra vez enseguida.') : tr('Kein Problem: Das Wort kommt gleich nochmals.', 'No pasa nada: la palabra vuelve enseguida.');
+        html += `
+          <div class="feedback-box mt-3 rounded-2xl border-2 ${Q.ok ? 'border-emerald-400 bg-emerald-50' : 'border-amber-300 bg-amber-50'} p-3 space-y-1.5 pop">
+            <div class="text-base font-black ${Q.ok ? 'text-emerald-800' : 'text-amber-900'}">${title}</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-lg font-black text-slate-900 wrap-any">${esc(right)}</span>${st.dir === 'de2en' && write ? alsoText(w) : ''}
+            </div>
+            ${!Q.ok && write && !Q.dontKnow ? `<div class="text-xs text-slate-600 wrap-any">${tr('Deine Antwort', 'Tu respuesta')}: <span class="font-semibold">${esc(Q.ans)}</span></div>` : ''}
+            ${!Q.ok && Q.miss ? `<div class="text-xs font-semibold text-amber-900">${missTip(Q.miss, st.dir, right)}</div>` : ''}
+            ${!Q.ok ? `<div class="text-xs text-slate-600">${calm}</div>` : ''}
+            ${!Q.ok && write && !Q.dontKnow && !Q.miss && st.dir === 'en2de' ? `<button type="button" onclick="overrideAnswer()" class="text-xs font-bold underline text-slate-600 text-left">${tr('Meine Antwort bedeutet dasselbe → zählt als richtig', 'Mi respuesta significa lo mismo → cuenta como correcta')}</button>` : ''}
+          </div>
+          <button type="button" id="next-btn" onclick="nextQuestion()" class="mt-3 w-full px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold">${tr('Weiter →', 'Seguir →')}</button>`;
+      }
+      box.innerHTML = html;
+      if (keepFocus) {
+        const f = Q.phase === 'ask' ? $('pfad-in') : $('next-btn');
+        if (f) f.focus({ preventScroll: true });
+      }
+    }
+    // Tasten 1–4 für die Auswahl, Enter für «Weiter»
+    document.addEventListener('keydown', e => {
+      if (e.target && e.target.tagName === 'INPUT') return;
+      if (Q.phase === 'ask' && Q.opts.length && /^[1-4]$/.test(e.key)) pickOption(Number(e.key) - 1);
+    });
+
+    // ==========================================================
+    // AUFGABE 2: WÖRTERTEST (Teil A: Deutsch → Englisch, Teil B: Englisch → Deutsch)
+    // ==========================================================
+    // Jede Sprache hat ihren eigenen Test (sonst würden deutsche Antworten nach dem Umschalten spanisch bewertet)
+    const tKey = (part = STATE.part) => ES() ? part + '_es' : part;
+    const T = () => STATE.tests[tKey()];
+    // Wunsch Lehrperson 17.11.2026: In jedem Durchgang kommt JEDES Wort des Teils in beiden Richtungen (Teil A und Teil B), neu gemischt.
+    // Damit Teil B die Antworten von Teil A nicht verrät: zuerst nur Teil A, dann wird Teil A zugeklappt und Teil B kommt. Geprüft wird am Schluss.
+    function newTest(part) {
+      const ids = shuffle(partWords(part)).map(w => w.id);
+      return { a: ids.map(id => ({ w: id, ans: '' })), b: shuffle(ids).map(id => ({ w: id, ans: '' })), step: 'a', checked: false, warned: false };
+    }
+    const testBOk = it => l1Ok(BY_ID[it.w], it.ans);
+    function validTest(t, part) {
+      const all = partWords(part).map(w => w.id).sort().join();
+      const ok = list => Array.isArray(list) && list.every(it => it && BY_ID[it.w] && typeof it.ans === 'string') && list.map(it => it.w).sort().join() === all;
+      return t && ok(t.a) && ok(t.b) && (t.step === 'a' || t.step === 'b');   // alter Test mit 20 zufälligen Wörtern: neuer Test
+    }
+    // Gespeicherten Test behalten, aber bei jedem Laden neu mischen
+    function ensureTest(part) {
+      const k = tKey(part), old = STATE.tests[k];
+      STATE.tests[k] = validTest(old, part) ? { ...old, a: shuffle(old.a), b: shuffle(old.b) } : newTest(part);
+    }
+    function testInput(key, id, val) {
+      const t = T();
+      if (t.checked) return;
+      const it = t[key].find(x => x.w === id);
+      if (it) { it.ans = val; save(); }
+    }
+    // Teil A fertig: Teil A zuklappen, Teil B zeigen
+    function nextTestPart() {
+      const t = T();
+      if (t.checked || t.step !== 'a') return;
+      const empty = t.a.filter(it => !it.ans.trim()).length;
+      if (empty && !t.warnedA) { t.warnedA = true; save(); renderTest(); return; }
+      t.step = 'b';
+      save();
+      renderTest();
+      const first = document.querySelector('#body-test .test-in');
+      if (first) { first.focus(); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+    function checkTest() {
+      const t = T();
+      if (t.checked || t.step !== 'b') return;
+      const empty = [...t.a, ...t.b].filter(it => !it.ans.trim()).length;
+      if (empty && !t.warned) { t.warned = true; save(); renderTest(); return; }
+      t.checked = true;
+      save();
+      renderTest();
+      $('fb-test').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function testRow(key, it, num, t) {
+      const w = BY_ID[it.w], dir = key === 'a' ? 'de2en' : 'en2de';
+      const ok = key === 'a' ? enOk(w, it.ans) : testBOk(it);
+      const hint = key === 'a' && hintOf(w) ? ` <span class="text-xs font-medium text-slate-500">(${esc(hintOf(w))})</span>` : '';
+      const fb = !t.checked ? '' : `
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold ${ok ? 'text-emerald-800' : 'text-amber-900'}">
+          <span>${ok ? '✔' : missInfo(w, dir, it.ans) ? tr('Fast richtig! Richtig ist:', '¡Casi! Lo correcto es:') : tr('Richtig wäre:', 'Lo correcto sería:')}</span>
+          ${ok ? '' : `<span class="font-black text-slate-900 wrap-any">${esc(answerText(w, dir))}</span>`}
+          ${key === 'a' && !ok ? alsoText(w) : ''}
+        </div>`;
+      return `
+        <div class="p-3 rounded-xl border ${!t.checked ? 'bg-slate-50 border-slate-200' : ok ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'}">
+          <div class="flex items-start gap-2">
+            <span class="text-xs font-bold text-slate-500 w-6 shrink-0 pt-2.5">${num}.</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span class="text-sm font-bold text-slate-800 wrap-any" lang="${key === 'a' ? LANG : 'en'}">${esc(askText(w, dir))}${hint}</span>
+                <input type="text" value="${esc(it.ans)}" ${t.checked ? 'disabled' : ''} oninput="testInput('${key}','${it.w}',this.value)" onkeydown="testEnter(event,this)"
+                  placeholder="${tr(`auf ${ANSWER_LANG.de[dir]} …`, `en ${ANSWER_LANG.es[dir]} …`)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${key === 'a' ? 'en' : LANG}"
+                  class="test-in min-w-0 flex-1 basis-40 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800">
+              </div>
+              ${fb}
+            </div>
+          </div>
+        </div>`;
+    }
+    // Enter springt ins nächste Feld
+    function testEnter(ev, el) {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      const all = [...document.querySelectorAll('#body-test .test-in:not([disabled])')];
+      const next = all[all.indexOf(el) + 1];
+      if (next) next.focus(); else el.blur();
+    }
+    function openTest() {
+      STATE.testOpen[STATE.part] = true;
+      save();
+      renderTest();
+      const first = document.querySelector('#body-test .test-in');
+      if (first) first.focus();
+    }
+    function renderTest() {
+      const t = T();
+      $('test-max').textContent = TASKS.test.max;
+      // Erst auf Wunsch aufklappen: keine Wand aus 20 Feldern beim Öffnen der Seite
+      const open = STATE.testOpen[STATE.part] || t.checked || [...t.a, ...t.b].some(it => it.ans.trim());
+      $('check-test').classList.toggle('hidden', !open);
+      if (!open) {
+        $('body-test').innerHTML = `
+          <div class="rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-5 text-center space-y-2">
+            <div class="text-3xl">📝</div>
+            <p class="text-sm font-bold text-slate-900">${tr(`Zuerst den Lernpfad oben machen, bis du alle 3 ⭐ hast. Erst dann den Wörtertest.`, `Primero haz la ruta de aprendizaje de arriba, hasta que tengas las 3 ⭐. Después, la prueba.`)} <span class="whitespace-nowrap">(${wStars() >= 3 ? '🏅' : starsMini(wStars())})</span></p>
+            <p class="text-sm text-slate-700">${tr(`Im Wörtertest kommen alle ${t.a.length} Wörter dran, zuerst Deutsch → Englisch (Teil A), dann Englisch → Deutsch (Teil B).`, `En la prueba salen las ${t.a.length} palabras, primero español → inglés (parte A), después inglés → español (parte B).`)}</p>
+            <button type="button" onclick="openTest()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">${tr('▶ Wörtertest starten', '▶ Empezar la prueba')}</button>
+          </div>`;
+        $('fb-test').innerHTML = '';
+        return;
+      }
+      const head = (txt, n) => `<div class="flex items-center justify-between gap-2 bg-slate-100 rounded-lg px-3 py-2 mb-2"><h3 class="text-sm font-black text-slate-800">${txt}</h3><span class="text-xs font-bold text-slate-600">${n} ${tr('P.', 'p.')}</span></div>`;
+      const partA = `<div>${head(tr('Teil A: Deutsch → Englisch', 'Parte A: español → inglés'), t.a.length)}<div class="space-y-2">${t.a.map((it, i) => testRow('a', it, i + 1, t)).join('')}</div></div>`;
+      const partB = `<div>${head(tr('Teil B: Englisch → Deutsch', 'Parte B: inglés → español'), t.b.length)}<div class="space-y-2">${t.b.map((it, i) => testRow('b', it, t.a.length + i + 1, t)).join('')}</div></div>`;
+      const emptyA = t.a.filter(it => !it.ans.trim()).length;
+      // Teil A: nur Teil A und «Weiter zu Teil B». Teil B: Teil A zugeklappt (sonst verrät Teil B die Antworten). Geprüft: beide Teile.
+      $('body-test').innerHTML = t.checked ? `<div class="space-y-5">${partA}${partB}</div>`
+        : t.step === 'a' ? `
+        <div class="space-y-4">
+          <p class="text-xs font-semibold text-slate-600">${tr(`Schritt 1 von 2 · Alle ${t.a.length} Wörter kommen dran.`, `Paso 1 de 2 · Salen las ${t.a.length} palabras.`)}</p>
+          ${partA}
+          ${t.warnedA && emptyA ? `<div class="text-sm font-bold text-amber-700">${tr(`Noch ${emptyA} leer. Füll alles aus oder drück nochmals auf «Weiter zu Teil B».`, `Faltan ${emptyA}. Completa todo o toca otra vez «Seguir con la parte B».`)}</div>` : ''}
+          <button type="button" onclick="nextTestPart()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold">${tr('Weiter zu Teil B ▶', 'Seguir con la parte B ▶')}</button>
+        </div>`
+        : `
+        <div class="space-y-4">
+          <div class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900">${tr(`✔ Teil A gemacht (${t.a.length - emptyA} von ${t.a.length} ausgefüllt). Er wird am Schluss zusammen mit Teil B geprüft.`, `✔ Parte A hecha (${t.a.length - emptyA} de ${t.a.length} completadas). Se corrige al final junto con la parte B.`)}</div>
+          <p class="text-xs font-semibold text-slate-600">${tr('Schritt 2 von 2', 'Paso 2 de 2')}</p>
+          ${partB}
+        </div>`;
+      const btn = $('check-test');
+      btn.classList.toggle('hidden', !t.checked && t.step === 'a');
+      btn.disabled = t.checked;
+      btn.classList.toggle('opacity-50', t.checked);
+      const fb = $('fb-test');
+      if (!t.checked) {
+        const empty = [...t.a, ...t.b].filter(it => !it.ans.trim()).length;
+        fb.innerHTML = t.step === 'b' && t.warned && empty ? `<div class="text-sm font-bold text-amber-700">${tr(`Noch ${empty} leer. Füll alles aus oder drück nochmals auf «Test prüfen».`, `Faltan ${empty}. Completa todo o toca otra vez «Corregir la prueba».`)}</div>` : '';
+        return;
+      }
+      // Entscheid Lehrperson 18.11.2026: keine Medaille, keine Note, nur «X von Y richtig» (Medaillen gibt es nur im Lernpfad)
+      const pts = TASKS.test.score(), max = TASKS.test.max, all = pts >= max;
+      fb.innerHTML = `
+        <div class="rounded-2xl border-2 ${all ? 'border-emerald-300 bg-emerald-50' : 'border-sky-300 bg-sky-50'} p-4 space-y-1 pop">
+          <div class="text-lg font-black text-slate-900">${fmt(pts)} ${tr('von', 'de')} ${max} ${tr('richtig', 'correctas')}</div>
+          <div class="text-sm text-slate-700">${all ? tr('Super, alles richtig!', '¡Súper, todo correcto!') : tr('Gut geübt! Die gelben Wörter übst du nochmals, dann sitzen sie.', '¡Bien practicado! Las palabras amarillas las practicas otra vez y se te quedan.')}</div>
+          <div class="text-xs text-slate-600">${tr('Mit «🔀 Nochmals üben» kommen alle Wörter neu gemischt.', 'Con «🔀 Practicar otra vez» salen todas las palabras en otro orden.')}</div>
+        </div>`;
+    }
+
+    // ==========================================================
+    // REITER
+    // ==========================================================
+    // Zähler oben: Wörter (⭐) oder Grammatik (🧩), je nach Reiter
+    function renderHeader() {
+      const t = themeStars(), icon = $('header-icon');
+      if (icon) icon.textContent = pathsLeft() ? '⭐' : '🏆';
+      $('header-known').textContent = `${t.n} / ${t.max}`;
+      $('header-count').title = tr('Sterne in Unit 2: einer pro Stufe. Alle Lernpfade geschafft = Pokal 🏆', 'Estrellas de la Unit 2: una por nivel. Todas las rutas = copa 🏆');
+    }
+    // Umschalter Deutsch | Español: alles neu zeichnen, Fortschritt bleibt gleich
+    function setLang(l) {
+      LANG = l === 'es' ? 'es' : 'de';
+      try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+      document.documentElement.lang = LANG;
+      document.title = TITLE[LANG];
+      document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.setlang === LANG));
+      newQuestion();   // jede Sprache hat ihren eigenen Lernpfad
+      if (Q.praise) Q.praise = praise();
+      if (G.praise) G.praise = praise();
+      ensureTest(STATE.part);
+      save();
+      renderParts();
+      renderPfad();
+      renderTest();
+      renderGram();
+    }
+    function switchTab(tab) {
+      if (tab !== 'woerter' && tab !== 'grammatik') tab = 'woerter';
+      STATE.tab = tab;
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('hidden', v.id !== 'view-' + tab));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.id === 'tab-btn-' + tab;
+        b.className = 'tab-btn px-3 py-2 rounded-xl transition ' + (on ? 'bg-white text-emerald-900 shadow-sm' : 'bg-white/10 text-emerald-50 hover:bg-white/20');
+        b.setAttribute('aria-pressed', on);
+      });
+      renderHeader();
+      save();
+    }
+
+    // ==========================================================
+    // GRAMMATIK-PFAD: present continuous für Abmachungen
+    // Eigene Sätze (nicht aus dem Lehrmittel). 4 Stufen: erkennen/auswählen → Satz bauen → selber schreiben.
+    // Jede Stufe: alle Sätze einmal gemacht (falsche kommen nicht nochmals, Regel 25.11.2026).
+    // Danach Wiederholung nach 1 und nach weiteren 3 Tagen (4 Sätze schreiben).
+    // ==========================================================
+    // Mehrere Themen im Reiter Grammatik. Jedes Thema hat eigene Stufen, Sätze und einen eigenen Speicherplatz.
+    const G_TOPICS = {
+      pc: {
+        store: 'gram', reviewKey: 'test',
+        get label() { return tr('Pläne', 'Planes'); }, sub: 'is + -ing',
+        get doneText() { return tr('Du kannst Pläne mit am / is / are + Verb-ing bilden.', 'Ya sabes formar planes con am / is / are + verbo-ing.'); },
+        stages: [
+          { key: 'be', type: 'mc', get label() { return tr('am / is / are auswählen', 'elegir am / is / are'); }, example: '<b>He is</b> playing tennis on Monday.' },
+          { key: 'ing', type: 'mc', get label() { return tr('Verb + ing auswählen', 'elegir verbo + ing'); }, example: 'I am <b>reading</b> a book tonight.' },
+          { key: 'build', type: 'tiles', get label() { return tr('Satz bauen', 'construir la frase'); }, example: 'She · is · reading · a book · tonight' },
+          { key: 'write', type: 'write', get label() { return tr('Selber schreiben', 'escribirlo tú'); }, example: 'He ___ (read) a book tonight. → <b>is reading</b>' },
+          { key: 'neg', type: 'mc', get label() { return tr('nicht und Fragen', 'no y preguntas'); }, example: 'She ___ (not / ride) today. → <b>isn’t riding</b> · When ___ (you / fly)? → <b>are you flying</b>' },
+          { key: 'test', type: 'write', test: true, get label() { return tr('Wie im Test', 'como en el examen'); }, example: 'He ___ (not / read) tonight. → <b>isn’t reading</b> · When ___ (they / leave)? → <b>are they leaving</b>',
+            get placeholder() { return tr('am / is / are (+ not) + Verb-ing …', 'am / is / are (+ not) + verbo-ing …'); },
+            hint: (r, it) => /\bnot\b/.test(r) ? tr('am / is / are + not + Verb-ing.', 'am / is / are + not + verbo-ing.')
+              : /\(\s*\S+.*\/.*\)/.test(it.data[0]) ? tr('Frage: zuerst am / is / are, dann die Person, dann Verb-ing.', 'Pregunta: primero am / is / are, después la persona, después verbo-ing.')
+              : `${tr('Beginnt mit', 'Empieza por')} «${r.split(' ')[0]} …»` }
+        ],
+        items: {
+          be: [
+            ['I ___ meeting my friends at 6 pm.', 'am'], ['Lea ___ visiting her cousin on Sunday.', 'is'],
+            ['We ___ watching a football match at 2 pm.', 'are'], ['My brother ___ playing ice hockey tomorrow.', 'is'],
+            ['They ___ having pizza tonight.', 'are'], ['___ you coming to the party on Friday?', 'are'],
+            ['Ben ___ meeting his coach at the sports hall at 5 pm.', 'is'], ['I ___ going to the zoo on Saturday.', 'am'],
+            ['Tom and Mia ___ travelling to Scotland next week.', 'are'], ['My mum ___ working late on Monday.', 'is']
+          ],
+          ing: [
+            ['We are ___ basketball on Thursday.', ['playing', 'play', 'plays']],
+            ['I am ___ my grandma on Sunday.', ['visiting', 'visit', 'visits']],
+            ['She is ___ to the cinema tonight.', ['going', 'go', 'goes']],
+            ['They are ___ the bus at 8 am.', ['taking', 'take', 'takes']],
+            ['Lea is ___ her grandpa after dinner.', ['calling', 'call', 'calls']],
+            ['Are you ___ to the Highland Games on Saturday?', ['coming', 'come', 'comes']],
+            ['My dad is ___ dinner tonight.', ['cooking', 'cook', 'cooks']],
+            ['We are ___ the fireworks at 10 pm.', ['watching', 'watch', 'watches']],
+            ['I am ___ my friends at the bus stop at 4 pm.', ['meeting', 'meet', 'meets']],
+            ['Moira is ___ in a race on Sunday.', ['running', 'run', 'runs']]
+          ],
+          build: [
+            { t: ['I', 'am', 'meeting', 'Tom', 'at 6 pm'], time: true },
+            { t: ['Lea', 'is', 'visiting', 'her cousin', 'on Sunday'], time: true },
+            { t: ['we', 'are', 'playing', 'table tennis', 'after school'], time: true },
+            { t: ['my sister', 'is', 'having', 'a party', 'on Friday'], time: true },
+            { t: ['they', 'are', 'watching', 'a film', 'tonight'], time: true },
+            { t: ['are', 'you', 'coming', 'to the fête', 'on Saturday'], time: false, q: true },
+            { t: ['what', 'are', 'you', 'doing', 'this weekend'], time: false, q: true }
+          ],
+          write: [
+            ['I ___ (meet) my friends at the station at 4 pm.', 'am meeting'], ['Lea ___ (visit) her cousin on Sunday.', 'is visiting'],
+            ['We ___ (watch) the Highland Games on Saturday.', 'are watching'], ['My cousin ___ (play) ice hockey on Friday.', 'is playing'],
+            ['They ___ (go) to the swimming pool tonight.', 'are going'], ['Ben ___ (call) his aunt tonight.', 'is calling'],
+            ['I ___ (help) my mum in the garden on Wednesday.', 'am helping'], ['We ___ (eat) pizza on Sunday.', 'are eating']
+          ],
+          // [Satz, [richtig, falsch, falsch]]: nicht = am / is / are + not + -ing; Frage = am / is / are vor der Person (Evaluation LS1)
+          neg: [
+            ['Tom ___ (not / come) to the party on Friday.', ['isn’t coming', 'doesn’t coming', 'isn’t come']],
+            ['We ___ (not / play) football on Saturday.', ['aren’t playing', 'don’t playing', 'aren’t play']],
+            ['I ___ (not / work) tomorrow.', ['am not working', 'don’t working', 'am not work']],
+            ['My parents ___ (not / go) to the concert tonight.', ['aren’t going', 'don’t going', 'aren’t go']],
+            ['When ___ (you / leave) on Monday?', ['are you leaving', 'you are leaving', 'do you leaving']],
+            ['What time ___ (they / arrive)?', ['are they arriving', 'they are arriving', 'are they arrive']],
+            ['Where ___ (Lea / meet) her friends tonight?', ['is Lea meeting', 'Lea is meeting', 'does Lea meeting']],
+            ['Who ___ (you / invite) to your party?', ['are you inviting', 'you are inviting', 'are you invite']]
+          ],
+          // Endstufe wie Evaluation LS1 / Test Unit 1 A3: Verb in Klammer, auch Verneinung und Frage mit Person. Kurze Einzelsätze.
+          test: [
+            ['We ___ (start) with brunch at 11 am.', 'are starting'],
+            ['The Browns ___ (not / come) on Saturday.', 'are not coming'],
+            ['What time ___ (they / arrive)?', 'are they arriving'],
+            ['I ___ (visit) the castle at 2 pm.', 'am visiting'],
+            ['My sister ___ (not / play) in the match tomorrow.', 'is not playing'],
+            ['Where ___ (we / have) dinner tonight?', 'are we having'],
+            ['Mia ___ (meet) her friends at the station at 5 pm.', 'is meeting'],
+            ['I ___ (not / go) to school on Monday.', 'am not going'],
+            ['Who ___ (Tom / invite) to his party?', 'is Tom inviting']
+          ]
+        }
+      },
+      // Adverbs of manner (CB 5; LC L2.3–L2.4; LZ3–4): Adjektiv oder Adverb, -ly, -ily / -bly / -ically, Ausnahmen, dann wie im Test (Evaluation LS2/LS3, vereinfacht)
+      man: {
+        store: 'gramMan', reviewKey: 'test',
+        get label() { return tr('Adverbien', 'Adverbios'); }, sub: 'slowly, well',
+        get doneText() { return tr('Du kannst Adverbien bilden und sagen, wie jemand etwas macht.', 'Ya sabes formar adverbios y decir cómo alguien hace algo.'); },
+        stages: [
+          { key: 'pick', type: 'mc', get label() { return tr('Adjektiv oder Adverb?', '¿adjetivo o adverbio?'); }, example: 'She is a <b>calm</b> person. She talks <b>calmly</b>.' },
+          { key: 'form', type: 'write', get label() { return tr('Adverb mit -ly', 'adverbio con -ly'); }, example: 'She talks ___ (calm). → <b>calmly</b>', get placeholder() { return tr('Adjektiv + -ly …', 'adjetivo + -ly …'); }, hint: () => tr('Adjektiv + -ly.', 'Adjetivo + -ly.') },
+          { key: 'spell', type: 'write', get label() { return tr('-ily, -bly, -ically', '-ily, -bly, -ically'); }, example: 'heav<b>y</b> → heav<b>ily</b> · gent<b>le</b> → gent<b>ly</b> · mag<b>ic</b> → mag<b>ically</b>', get placeholder() { return tr('Adverb …', 'adverbio …'); },
+            hint: (r, it) => it.data[2] === 'y' ? tr('Endet auf -y: y wird zu -ily (heavy → heavily).', 'Termina en -y: la y pasa a -ily (heavy → heavily).')
+              : it.data[2] === 'le' ? tr('Endet auf -le: e weg, dann -y (gentle → gently).', 'Termina en -le: quita la e y pon -y (gentle → gently).')
+              : tr('Endet auf -ic: dazu -ally (magic → magically).', 'Termina en -ic: añade -ally (magic → magically).') },
+          { key: 'irr', type: 'write', get label() { return tr('Ausnahmen', 'excepciones'); }, example: 'good → <b>well</b> · fast → <b>fast</b> · hard → <b>hard</b> · late → <b>late</b> · early → <b>early</b>', get placeholder() { return tr('Adverb …', 'adverbio …'); },
+            hint: r => r === 'well' ? tr('Ausnahme: Bei good heisst das Adverb ganz anders (siehe 📖 Theorie).', 'Excepción: con good el adverbio es muy distinto (mira 📖 Teoría).') : tr('Ausnahme: Hier gibt es kein -ly.', 'Excepción: aquí no hay -ly.') },
+          { key: 'test', type: 'write', test: true, get label() { return tr('Wie im Test', 'como en el examen'); }, example: 'She talks ___ (calm). → <b>calmly</b> · They play ___ (good). → <b>well</b>', get placeholder() { return tr('Adverb …', 'adverbio …'); },
+            hint: r => ['well', 'fast', 'hard', 'late', 'early'].includes(r) ? tr('Achtung, eine Ausnahme (siehe 📖 Theorie).', 'Ojo, es una excepción (mira 📖 Teoría).') : tr('Adjektiv + -ly. Schau den Schluss vom Adjektiv an (-y, -le, -ic?).', 'Adjetivo + -ly. Mira el final del adjetivo (¿-y, -le, -ic?).') }
+        ],
+        items: {
+          // [Satz, [richtig, falsch]]
+          pick: [
+            ['Tom is a ___ driver.', ['careful', 'carefully']], ['Tom drives ___.', ['carefully', 'careful']],
+            ['Please speak ___. The baby is sleeping.', ['quietly', 'quiet']], ['The music at the fête is very ___.', ['loud', 'loudly']],
+            ['My grandpa walks ___ up the hill.', ['slowly', 'slow']], ['Moira plays the bagpipes ___.', ['brilliantly', 'brilliant']],
+            ['It was a ___ game.', ['bad', 'badly']], ['Our team played ___ on Saturday.', ['badly', 'bad']],
+            ['Mia is a ___ singer.', ['good', 'well']], ['Mia sings ___.', ['well', 'good']]
+          ],
+          // [Satz mit Adjektiv in Klammer, Adverb]: nur Adjektiv + -ly
+          form: [
+            ['Lea runs ___ (quick) to the bus stop.', 'quickly'], ['The children laugh ___ (loud).', 'loudly'],
+            ['Please carry the box ___ (careful).', 'carefully'], ['My dad sings ___ (bad).', 'badly'],
+            ['The band played ___ (brilliant) at the fête.', 'brilliantly'], ['The old man walks ___ (slow).', 'slowly'],
+            ['She dances ___ (beautiful).', 'beautifully'], ['Please close the door ___ (quiet).', 'quietly']
+          ],
+          // [Satz, Adverb, Regel]: y → ily, le → ly, ic → ically (CB 5 D/E)
+          spell: [
+            ['Lea smiled ___ (happy).', 'happily', 'y'], ['We found the way ___ (easy).', 'easily', 'y'],
+            ['The dog barked ___ (angry).', 'angrily', 'y'], ['The children played ___ (noisy).', 'noisily', 'y'],
+            ['My brother sings ___ (terrible).', 'terribly', 'le'], ['Sit ___ (comfortable) on the sofa.', 'comfortably', 'le'],
+            ['He explained the game ___ (simple).', 'simply', 'le'], ['The band played ___ (fantastic).', 'fantastically', 'ic'],
+            ['I ___ (basic) like all sports.', 'basically', 'ic']
+          ],
+          // Ausnahmen (LC L2.4): good → well, fast, hard, late, early
+          irr: [
+            ['Ben plays the guitar ___ (good).', 'well'], ['Moira runs ___ (fast).', 'fast'],
+            ['The players train ___ (hard).', 'hard'], ['Tom arrived ___ (late) at the fête.', 'late'],
+            ['We got up ___ (early) on Saturday.', 'early'], ['My grandma cooks ___ (good).', 'well'],
+            ['The man drives too ___ (fast).', 'fast'], ['You must work ___ (hard) for the test.', 'hard']
+          ],
+          // Wie im Test (Evaluation LS2/LS3): alles gemischt, kurze Einzelsätze, bekannte Wörter
+          test: [
+            ['The festival takes place ___ (regular) in May.', 'regularly'], ['The team ___ (careful) carries the barrel.', 'carefully'],
+            ['The barrel gets ___ (terrible) hot.', 'terribly'], ['The children wait ___ (impatient).', 'impatiently'],
+            ['The parents watch ___ (nervous).', 'nervously'], ['The children run ___ (fast) around the church.', 'fast'],
+            ['The crowd sings ___ (happy).', 'happily'], ['They swing the balls ___ (wild).', 'wildly'],
+            ['The children do their job ___ (good).', 'well'], ['Spring comes ___ (early) this year.', 'early']
+          ]
+        }
+      },
+      // Adverbs of degree (CB 10; LC L2.5; LZ5): Wie stark? → Wo steht das Wort? → Satz neu schreiben wie im Test (Evaluation LS4, vereinfacht)
+      // Stärke-Gruppen: wenig (a bit, not very) · mittel (quite, rather, relatively) · viel (very, extremely). Pro Aufgabe aus jeder Gruppe nur ein Wort,
+      // darum nie quite / rather / relatively gegeneinander und nie very gegen extremely.
+      deg: {
+        store: 'gramDeg', reviewKey: 'test',
+        get label() { return tr('Wie stark?', '¿Qué tan fuerte?'); }, sub: 'quite, very',
+        get doneText() { return tr('Du kannst sagen, wie stark etwas ist, und setzt das Wort an die richtige Stelle.', 'Ya sabes decir qué tan fuerte es algo y pones la palabra en el sitio correcto.'); },
+        stages: [
+          { key: 'mean', type: 'mc', get label() { return tr('Wie stark?', '¿qué tan fuerte?'); }, get example() { return tr('Wie warm? 10 von 10', '¿Qué tan cálido? 10 de 10') + ' → It was <b>extremely</b> warm.'; } },
+          { key: 'pos', type: 'tiles', get label() { return tr('Wo steht das Wort?', '¿dónde va la palabra?'); }, example: 'The day · was · <b>rather</b> · warm', get tilesHint() { return tr('Das Wort (very, quite …) steht direkt vor dem Adjektiv oder Adverb.', 'La palabra (very, quite …) va justo delante del adjetivo o adverbio.'); } },
+          { key: 'test', type: 'rewrite', test: true, get label() { return tr('Wie im Test', 'como en el examen'); }, example: 'The day was warm. <i>(rather)</i> → <b>The day was rather warm.</b>', get placeholder() { return tr('Ganzer Satz …', 'Frase entera …'); },
+            hint: (r, it) => tr(`«${it.data[2]}» kommt direkt vor das Adjektiv oder Adverb. Beginnt mit «${r.split(' ').slice(0, 2).join(' ')} …»`, `«${it.data[2]}» va justo delante del adjetivo o adverbio. Empieza por «${r.split(' ').slice(0, 2).join(' ')} …»`) }
+        ],
+        items: {
+          // [Satz, [richtig, …], Punkte von 10, Frage Deutsch, Frage Spanisch]. Die Frage mit den Punkten gehört zur Aufgabe, sonst passt jedes Wort.
+          mean: [
+            ['The water was ___ cold.', ['extremely', 'quite', 'a bit'], 10, 'Wie kalt war das Wasser?', '¿Qué tan fría estaba el agua?'],
+            ['Mia was ___ good at darts.', ['very', 'relatively', 'not very'], 9, 'Wie gut war Mia im Darts?', '¿Qué tan bien jugó Mia a los dardos?'],
+            ['The test was ___ easy.', ['rather', 'very', 'not very'], 6, 'Wie einfach war der Test?', '¿Qué tan fácil fue el examen?'],
+            ['The film was ___ boring.', ['a bit', 'extremely', 'quite'], 3, 'Wie langweilig war der Film?', '¿Qué tan aburrida fue la película?'],
+            ['Tom was ___ good at chess.', ['not very', 'very', 'rather'], 2, 'Wie gut war Tom im Schach?', '¿Qué tan bien jugó Tom al ajedrez?'],
+            ['The concert was ___ loud.', ['extremely', 'rather', 'a bit'], 10, 'Wie laut war das Konzert?', '¿Qué tan fuerte fue el concierto?'],
+            ['The hill was ___ high.', ['quite', 'very', 'not very'], 5, 'Wie hoch war der Hügel?', '¿Qué tan alta era la colina?'],
+            ['I was ___ tired after the race.', ['a bit', 'very', 'relatively'], 2, 'Wie müde warst du nach dem Rennen?', '¿Qué tan cansado estabas después de la carrera?'],
+            ['The Highland Games are ___ old.', ['relatively', 'extremely', 'a bit'], 6, 'Wie alt sind die Highland Games?', '¿Qué tan antiguos son los Highland Games?']
+          ],
+          // Satz bauen: Grad-Wort vor dem Adjektiv (oder vor dem Adverb)
+          pos: [
+            { t: ['the castle', 'is', 'rather', 'old'] }, { t: ['the bagpipes', 'sound', 'a bit', 'strange'] },
+            { t: ['the water', 'was', 'extremely', 'cold'] }, { t: ['Moira', 'plays', 'very', 'well'] },
+            { t: ['the test', 'was', 'relatively', 'easy'] }, { t: ['we', 'were', 'quite', 'tired'] },
+            { t: ['they', 'drove', 'rather', 'fast'] }
+          ],
+          // Wie im Test (Evaluation LS4): [Satz, neuer Satz, Wort]
+          test: [
+            ['Scottish traditions are interesting.', 'Scottish traditions are rather interesting.', 'rather'],
+            ['The Highland Games are old.', 'The Highland Games are relatively old.', 'relatively'],
+            ['The caber is heavy.', 'The caber is extremely heavy.', 'extremely'],
+            ['The sword dance is difficult.', 'The sword dance is quite difficult.', 'quite'],
+            ['The bagpipes sound strange.', 'The bagpipes sound a bit strange.', 'a bit'],
+            ['You have to be brave.', 'You have to be very brave.', 'very'],
+            ['Moira plays the bagpipes well.', 'Moira plays the bagpipes extremely well.', 'extremely'],
+            ['The weather was cold.', 'The weather was rather cold.', 'rather']
+          ]
+        }
+      }
+    };
+    // Gesperrte Themen (Entscheid Lehrperson 3.12.2026): Zuerst nur die Wörter und die Adverbien üben. Zum Öffnen das Thema hier entfernen.
+    const G_LOCKED = ['pc', 'deg'];
+    const gOpen = t => !!G_TOPICS[t] && !G_LOCKED.includes(t);
+    const G_OPEN = () => Object.keys(G_TOPICS).filter(gOpen);
+    let GT = 'pc', G_STAGES = G_TOPICS.pc.stages, G_ITEMS = G_TOPICS.pc.items, G_ALL = [];
+    const gAllOf = t => G_TOPICS[t].stages.flatMap(st => G_TOPICS[t].items[st.key].map((_, i) => st.key + i));
+    function applyGTopic(t) {
+      GT = gOpen(t) ? t : G_OPEN()[0];
+      G_STAGES = G_TOPICS[GT].stages; G_ITEMS = G_TOPICS[GT].items; G_ALL = gAllOf(GT);
+      Object.keys(G_TOPICS).forEach(t => document.querySelectorAll('.gt-' + t).forEach(el => el.classList.toggle('hidden', GT !== t)));
+    }
+    G_ALL = gAllOf('pc');
+    const gItem = id => { const key = id.replace(/\d+$/, ''), i = Number(id.match(/\d+$/)[0]); return { key, i, data: G_ITEMS[key][i], stage: G_STAGES.findIndex(s => s.key === key) }; };
+    const G = { id: null, phase: 'ask', ok: false, ans: '', dontKnow: false, hint: false, opts: [], pick: -1, placed: [], pool: [], token: 0, streak: 0, answers: 0, right: 0, etappe: 0, review: false };
+    function GS(t) {
+      const k = G_TOPICS[t || GT].store, g = STATE[k];
+      if (!g || typeof g !== 'object' || typeof g.done !== 'object' || !Array.isArray(g.queue)) STATE[k] = { stage: 0, done: {}, queue: [], rev: 0, revDue: 0, revQueue: [] };
+      const s = STATE[k];
+      s.stage = Math.max(0, Math.min(G_TOPICS[t || GT].stages.length, Number(s.stage) || 0));
+      if (!Array.isArray(s.revQueue)) s.revQueue = [];
+      return s;
+    }
+    const gDoneCount = () => G_ALL.filter(id => GS().done[id]).length;
+    const gReviewDue = () => { const s = GS(); return s.stage >= G_STAGES.length && s.rev < REVIEW_DAYS.length && Number(s.revDue) <= Date.now(); };
+    function gRefill() {
+      const s = GS();
+      if (s.stage >= G_STAGES.length) return;
+      const key = G_STAGES[s.stage].key;
+      const open = G_ITEMS[key].map((_, i) => key + i).filter(id => !s.done[id]);
+      s.queue = s.queue.filter(id => open.includes(id));
+      shuffle(open.filter(id => !s.queue.includes(id))).forEach(id => s.queue.push(id));
+    }
+    function gNew() {
+      const s = GS();
+      G.hint = false; G.pick = -1; G.ans = ''; G.ok = false; G.dontKnow = false; G.miss = null; G.placed = []; G.pool = []; G.tried = []; G.nudge = -1; G.ex = false;
+      // Wiederholung an späteren Tagen: 4 Sätze schreiben
+      if (gReviewDue()) {
+        const rk = G_TOPICS[GT].reviewKey;
+        if (!s.revQueue.length) s.revQueue = shuffle(G_ITEMS[rk].map((_, i) => rk + i)).slice(0, 4);
+        G.review = true;
+        G.id = s.revQueue[0];
+        G.phase = 'ask';
+        return;
+      }
+      G.review = false;
+      if (G.practiceQ && G.practiceQ.length) {
+        G.practice = true; G.id = G.practiceQ[0]; G.phase = 'ask';
+        const it = gItem(G.id);
+        if (it.key === 'be') G.opts = shuffle(it.data[0].startsWith('___') ? ['Am', 'Is', 'Are'] : ['am', 'is', 'are']);
+        else if (G_STAGES[it.stage].type === 'mc') G.opts = shuffle(it.data[1]);
+        if (G_STAGES[it.stage].type === 'tiles') G.pool = shuffle(it.data.t.map((t, k) => k));
+        return;
+      }
+      G.practice = false;
+      gRefill();
+      if (s.stage >= G_STAGES.length) { G.id = null; G.phase = 'done'; return; }
+      if (!s.queue.length) { G.id = null; G.phase = 'stageDone'; return; }
+      G.id = s.queue[0];
+      G.phase = 'ask';
+      const it = gItem(G.id);
+      if (it.key === 'be') G.opts = shuffle(it.data[0].startsWith('___') ? ['Am', 'Is', 'Are'] : ['am', 'is', 'are']);
+      else if (G_STAGES[it.stage].type === 'mc') G.opts = shuffle(it.data[1]);   // erste Antwort in der Liste = richtig
+      if (G_STAGES[it.stage].type === 'tiles') G.pool = shuffle(it.data.t.map((t, k) => k));
+    }
+    const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+    const gRight = it => it.key === 'be' ? (it.data[0].startsWith('___') ? cap(it.data[1]) : it.data[1])
+      : Array.isArray(it.data[1]) ? it.data[1][0] : ['write', 'rewrite'].includes(G_STAGES[it.stage].type) ? it.data[1] : cap(it.data.t.join(' ')) + (it.data.q ? '?' : '.');
+    // Erlaubte Kurzformen: «am meeting» = «'m meeting», «are not coming» = «aren't coming» = «'re not coming». In Fragen keine Kurzform («are they arriving»).
+    function gForms(a, sentence) {
+      if (/\?/.test(String(sentence || ''))) return [a];
+      const f = [a];
+      const neg = { am: ["'m not"], is: ["isn't", "'s not"], are: ["aren't", "'re not"] }, pos = { am: "'m", is: "'s", are: "'re" };
+      const m = a.match(/^(am|is|are) not (.+)$/);
+      if (m) neg[m[1]].forEach(x => f.push(x + ' ' + m[2]));
+      else { const p = a.match(/^(am|is|are) (.+)$/); if (p) f.push(pos[p[1]] + ' ' + p[2]); }
+      return f;
+    }
+    // Schreiben: «am meeting» oder «'m meeting». Gross/Klein zählt (loose = nur für den Hinweis «Fast!»), Leerzeichen egal
+    function gWriteOk(answer, input, sentence, loose) {
+      const n = x => { const t = String(x || '').replace(/[’‘´`]/g, "'").replace(/[.!?,;:]+/g, ' ').replace(/\s+/g, ' ').trim(); return loose ? t.toLowerCase() : t; };
+      let u = n(input);
+      const a = n(answer);
+      if (!u) return false;
+      // Subjekt aus dem Satz darf mitgeschrieben werden: «I'm meeting», «Lea's visiting», «I am meeting»
+      const subj = n(String(sentence || '').split('___')[0]);
+      if (subj && u.toLowerCase().startsWith(subj.toLowerCase())) u = u.slice(subj.length).trim();
+      return gForms(a, sentence).includes(u);
+    }
+    // Satz neu schreiben (Adverbs of degree, wie im Test): ganzer Satz, Gross/Klein zählt, Schlusspunkt egal
+    function gRewriteOk(answer, input, loose) {
+      const n = x => { const t = String(x || '').replace(/[’‘´`]/g, "'").replace(/\s+/g, ' ').trim().replace(/\s*[.!]+$/, ''); return loose ? t.toLowerCase() : t; };
+      return !!n(input) && n(input) === n(answer);
+    }
+    // Fast richtig beim Schreiben: Gross/Klein, ein Buchstabe oder die Endung (z.B. «is visit»)
+    function gMiss(d, ans, type) {
+      if (type === 'rewrite') {
+        if (gRewriteOk(d[1], ans)) return null;
+        if (gRewriteOk(d[1], ans, true)) return { type: 'case' };
+        const w = x => String(x || '').toLowerCase().replace(/[.!?,]/g, ' ').split(/\s+/).filter(Boolean);
+        const a = w(d[1]), u = w(ans);
+        if (a.length === u.length && a.slice().sort().join(' ') === u.slice().sort().join(' ')) return { type: 'order' };
+        return nearType([a.join(' ')], u.join(' '));
+      }
+      if (gWriteOk(d[1], ans, d[0])) return null;
+      if (['fast', 'hard', 'late', 'early'].includes(d[1]) && /^\s*(fastly|hardly|lately|earlily|earlyly)\s*$/i.test(ans)) return { type: 'irr' };
+      if (d[1] === 'well' && /good/i.test(ans)) return { type: 'well' };
+      if (gWriteOk(d[1], ans, d[0], true)) return { type: 'case' };
+      const n = x => String(x || '').toLowerCase().replace(/[’‘´`]/g, "'").replace(/[.!?,;:]+/g, ' ').replace(/\s+/g, ' ').trim();
+      let u = n(ans);
+      const subj = n(String(d[0]).split('___')[0]);
+      if (subj && u.startsWith(subj)) u = u.slice(subj.length).trim();
+      const a = n(d[1]);
+      return nearType(gForms(a, d[0]), u);
+    }
+    function gTilesOk(it, placed) {
+      const words = placed.map(k => it.data.t[k]);
+      const target = it.data.t;
+      if (words.join(' ').toLowerCase() === target.join(' ').toLowerCase()) return true;
+      // Zeitangabe darf auch vorne stehen: «At 6 pm I am meeting Tom»
+      return it.data.time && words.join(' ').toLowerCase() === [target[target.length - 1], ...target.slice(0, -1)].join(' ').toLowerCase();
+    }
+    function gAnswer(ok, ans, dontKnow) {
+      const s = GS(), id = G.id;
+      // Grammatik (Regel Lehrperson 25.11.2026): falsche Sätze kommen nicht nochmals, nur beim Wörterlernen
+      const retry = ok && (G.tried || []).length > 0, got = ok && !retry;
+      G.phase = 'answered'; G.ok = ok; G.ans = ans; G.dontKnow = dontKnow;
+      G.praise = retry ? tr('✔ Jetzt stimmt’s! Gut nachgedacht.', '✔ ¡Ahora sí! Bien pensado.') : ok ? praise() : '';
+      G.streak = ok ? G.streak + 1 : 0;
+      G.answers++; if (got) G.right++;
+      markToday();
+      if (G.practice) {
+        G.practiceQ = (G.practiceQ || []).filter(x => x !== id);
+      } else if (G.review) {
+        s.revQueue = s.revQueue.filter(x => x !== id);
+        if (!s.revQueue.length) { s.rev++; s.revDue = s.rev < REVIEW_DAYS.length ? Date.now() + REVIEW_DAYS[s.rev] * DAY - EARLY : 0; }
+      } else {
+        s.queue = s.queue.filter(x => x !== id);
+        s.done[id] = true;
+      }
+      save();
+      renderGram(true);
+      renderWeek();
+      renderHeader();
+      if (ok) {
+        const t = ++G.token;
+        setTimeout(() => { if (G.token === t && G.phase === 'answered') gNext(); }, G_STAGES[gItem(id).stage].type === 'mc' ? 800 : 1300);
+      }
+    }
+    // Falsch gewählt: nicht die Lösung zeigen. Antwort durchstreichen, kurzer Grund, nochmals probieren (didaktik.md 1b)
+    function gPick(i) {
+      if (G.phase !== 'ask' || !G.opts[i] || (G.tried || []).includes(i)) return;
+      const it = gItem(G.id);
+      G.pick = i;
+      if (G.opts[i].toLowerCase() !== gRight(it).toLowerCase()) { G.tried.push(i); G.nudge = i; renderGram(); return; }
+      G.nudge = -1;
+      gAnswer(true, G.opts[i], false);
+    }
+    // Hinweis bei «Fast richtig» (ein Satz)
+    function gNudgeText(m, right, type) {
+      if (m.type === 'case') return type === 'rewrite' ? tr('Der Satz beginnt mit einem Grossbuchstaben.', 'La frase empieza con mayúscula.') : tr('Achte auf Gross- und Kleinschreibung.', 'Fíjate en las mayúsculas y minúsculas.');
+      if (m.type === 'letter') return tr('Ein Buchstabe stimmt noch nicht.', 'Una letra todavía no está bien.');
+      if (m.type === 'irr') return tr('Das ist eine Ausnahme: Hier gibt es kein -ly.', 'Es una excepción: aquí no hay -ly.');
+      if (m.type === 'well') return tr('Ausnahme: Bei good heisst das Adverb ganz anders.', 'Excepción: con good el adverbio es muy distinto.');
+      return missTip(m, 'de2en', right);
+    }
+    function gPickDontKnow() { if (G.phase !== 'ask') return; G.pick = -1; G.nudge = -1; gAnswer(false, '', true); }
+    // Kurzer Grund, warum die gewählte Antwort nicht passt (ein Satz)
+    function gWhyNot(it, o) {
+      const x = o.toLowerCase();
+      if (it.key === 'be') return x === 'am' ? tr('«am» passt nur zu I.', '«am» solo va con I.')
+        : x === 'is' ? tr('«is» passt zu einer Person oder Sache (he, she, it).', '«is» va con una persona o cosa (he, she, it).')
+        : tr('«are» passt zu you, we, they.', '«are» va con you, we, they.');
+      if (it.key === 'ing') return tr('Nach am / is / are kommt das Verb mit -ing.', 'Después de am / is / are va el verbo con -ing.');
+      if (it.key === 'neg') return /\b(do|does|don’t|doesn’t)\b/.test(x) ? tr('Bei Plänen braucht es am / is / are, nicht do / does.', 'Para planes hace falta am / is / are, no do / does.')
+        : !/ing\b/.test(x) ? tr('Das Verb braucht -ing.', 'El verbo necesita -ing.')
+        : tr('In der Frage kommt am / is / are vor die Person.', 'En la pregunta, am / is / are va delante de la persona.');
+      if (it.key === 'pick') return /ly$/.test(x) || x === 'well' ? tr(`«${o}» sagt, wie jemand etwas tut.`, `«${o}» dice cómo alguien hace algo.`)
+        : tr(`«${o}» beschreibt eine Person oder Sache.`, `«${o}» describe a una persona o cosa.`);
+      if (it.key === 'mean') return ['very', 'extremely'].includes(x) ? tr(`«${o}» heisst: viel (8 bis 10 Punkte).`, `«${o}» significa: mucho (8 a 10 puntos).`)
+        : ['a bit', 'not very'].includes(x) ? tr(`«${o}» heisst: wenig (1 bis 3 Punkte).`, `«${o}» significa: poco (1 a 3 puntos).`)
+        : tr(`«${o}» heisst: mittel (4 bis 7 Punkte).`, `«${o}» significa: medio (4 a 7 puntos).`);
+      return '';
+    }
+    function gPlace(k) { if (G.phase !== 'ask' || !G.pool.includes(k)) return; G.pool = G.pool.filter(x => x !== k); G.placed.push(k); renderGram(); }
+    function gUnplace(pos) { if (G.phase !== 'ask') return; const k = G.placed[pos]; if (k === undefined) return; G.placed.splice(pos, 1); G.pool.push(k); renderGram(); }
+    function gCheckTiles(dontKnow) {
+      if (G.phase !== 'ask' || (!dontKnow && G.pool.length)) return;
+      const it = gItem(G.id);
+      if (!dontKnow && !gTilesOk(it, G.placed) && !G.tried.length) { G.tried.push('t'); G.miss = { type: 'wrong' }; G.hint = false; gHint(); return; }
+      gAnswer(!dontKnow && gTilesOk(it, G.placed), dontKnow ? '' : G.placed.map(k => it.data.t[k]).join(' '), !!dontKnow);
+    }
+    function gWrite(dontKnow) {
+      if (G.phase !== 'ask') return;
+      const inp = $('g-in'), ans = dontKnow ? '' : (inp ? inp.value : '');
+      if (!dontKnow && !ans.trim()) { if (inp) inp.focus(); return; }
+      const it = gItem(G.id), d = it.data, type = G_STAGES[it.stage].type;
+      const ok = !dontKnow && (type === 'rewrite' ? gRewriteOk(d[1], ans) : gWriteOk(d[1], ans, d[0]));
+      // Fast richtig: nicht die Lösung zeigen, kurzer Hinweis, nochmals probieren (wie bei der Auswahl)
+      const miss = ok || dontKnow ? null : gMiss(d, ans, type);
+      if (miss) { G.tried.push('w'); G.miss = miss; renderGram(true); if ($('g-in')) $('g-in').value = ans; return; }
+      // Ganz falsch beim ersten Versuch (Wunsch Lehrperson 3.12.2026): Hilfe zeigen und nochmals schreiben, die Lösung erst beim zweiten Mal
+      if (!ok && !dontKnow && !G.tried.length) { G.tried.push('w'); G.miss = { type: 'wrong' }; G.hint = true; if (type === 'tiles') gHint(); renderGram(true); return; }
+      G.miss = null;
+      gAnswer(ok, ans, dontKnow);
+    }
+    // Hilfe vor der Lösung: beim Bauen das erste Wort, beim Schreiben «am / is / are»
+    function gHint() {
+      if (G.phase !== 'ask' || G.hint) return;
+      const it = gItem(G.id);
+      if (G_STAGES[it.stage].type === 'tiles') { G.pool = G.pool.concat(G.placed); G.placed = [0]; G.pool = G.pool.filter(x => x !== 0); }
+      const val = $('g-in') ? $('g-in').value : '';
+      G.hint = true;
+      renderGram(true);
+      if ($('g-in')) $('g-in').value = val;
+    }
+    function gNext() {
+      if (G.phase !== 'answered') return;
+      G.token++;
+      if (G.answers % ETAPPE_N === 0 && G.etappe !== G.answers && (G.review || GS().queue.length)) { G.etappe = G.answers; G.phase = 'etappe'; renderGram(true); return; }
+      gNew();
+      renderGram(true);
+    }
+    function gContinue() {
+      const s = GS();
+      if (G.phase === 'stageDone') { s.stage++; s.queue = []; if (s.stage >= G_STAGES.length && !s.revDue) s.revDue = Date.now() + REVIEW_DAYS[0] * DAY - EARLY; save(); }
+      if (!['stageDone', 'etappe', 'pause'].includes(G.phase)) return;
+      gNew();
+      renderGram(true);
+    }
+    function gPause() { if (G.phase !== 'etappe') return; G.phase = 'pause'; renderGram(true); }
+    function gSentence(it, fill) {
+      // Lücke hervorheben oder mit der Lösung füllen
+      const s = fill ? it.data[0].replace(/\s*\(.*?\)/, '') : it.data[0];
+      const gap = fill ? `<b class="text-emerald-800">${esc(fill)}</b>` : '<span class="inline-block min-w-[3.5rem] border-b-2 border-sky-500 align-bottom">&nbsp;</span>';
+      return esc(s).replace('___', gap);
+    }
+
+    // ==========================================================
+    // ZUERST LESEN, TIPP, KURZ ERKLÄRT je Stufe (Regeln 24.11. und 30.11.2026; Adverbien umgebaut 3.12.2026)
+    // Beispiele nur mit calm, nice, useful, heavy, gentle, magic: Diese Wörter kommen in keiner Aufgabe vor.
+    // Neue Texte zuerst nur Deutsch; Spanisch folgt nach der Freigabe (eigene Sitzung).
+    // ==========================================================
+    const chip = (a, b, col) => `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border-2 ${col} text-base font-bold" lang="en"><span>${a}</span>${b ? `<span class="text-slate-400">→</span><span>${b}</span>` : ''}</span>`;
+    const G_LEARN = {
+      man: {
+        pick: {
+          pic: () => chip('a <b class="text-sky-700">calm</b> girl', '', 'border-sky-300') + chip('she talks <b class="text-emerald-700">calmly</b>', '', 'border-emerald-300'),
+          rows: [
+            ['🧍', 'Adjektiv', 'sagt, wie jemand oder etwas <b>ist</b>: <span lang="en">a <b>calm</b> girl</span>.'],
+            ['🏃', 'Adverb', 'sagt, wie jemand etwas <b>macht</b>: <span lang="en">she talks <b>calmly</b></span>.'],
+            ['🔎', 'Nach is / was / are', 'kommt das Adjektiv: <span lang="en">The girl is <b>calm</b>.</span>']
+          ],
+          try: 'Lies den Satz. Steht ein <b>Tun-Wort</b> (talks, plays, runs) da und fragst du «wie macht er das?» → Adverb. Sonst → Adjektiv.',
+          tip: 'Frag dich: Geht es darum, wie jemand <b>ist</b>, oder wie jemand etwas <b>macht</b>?',
+          ex: () => 'Adjektiv = wie jemand oder etwas ist (a calm girl, the girl is calm). Adverb = wie jemand etwas macht (she talks calmly).'
+        },
+        form: {
+          pic: () => chip('calm', 'calm<b class="text-emerald-700">ly</b>', 'border-emerald-300') + chip('nice', 'nice<b class="text-emerald-700">ly</b>', 'border-emerald-300'),
+          rows: [
+            ['✏️', 'So geht’s', 'Adjektiv abschreiben, dann <b>-ly</b> anhängen.'],
+            ['🧩', 'Beispiel', '<span lang="en">useful → useful<b>ly</b></span>, <span lang="en">nice → nice<b>ly</b></span> (das e bleibt).']
+          ],
+          try: 'Das Wort in der Klammer abschreiben und <b>ly</b> dazu. Fertig.',
+          tip: 'Schreib das Wort aus der Klammer ab. Welche zwei Buchstaben kommen dazu?',
+          ex: () => 'Adverb = Adjektiv + -ly: calm → calmly, nice → nicely.'
+        },
+        spell: {
+          pic: () => chip('heav<b>y</b>', 'heav<b class="text-emerald-700">ily</b>', 'border-emerald-300') + chip('gent<b>le</b>', 'gent<b class="text-emerald-700">ly</b>', 'border-emerald-300') + chip('mag<b>ic</b>', 'mag<b class="text-emerald-700">ically</b>', 'border-emerald-300'),
+          rows: [
+            ['🍬', 'Endet auf -y', 'y wird zu <b>-ily</b>: <span lang="en">heavy → heav<b>ily</b></span>'],
+            ['🧶', 'Endet auf -le', 'e weg, dann <b>y</b>: <span lang="en">gentle → gent<b>ly</b></span>'],
+            ['✨', 'Endet auf -ic', '<b>-ally</b> dazu: <span lang="en">magic → magic<b>ally</b></span>']
+          ],
+          try: 'Schau zuerst die <b>letzten zwei Buchstaben</b> vom Wort in der Klammer an. Dann die passende Regel.',
+          tip: 'Schau die letzten zwei Buchstaben vom Wort in der Klammer an: -y, -le oder -ic?',
+          ex: (r, it) => it.data[2] === 'y' ? 'Endet das Adjektiv auf -y, wird y zu -ily: heavy → heavily.'
+            : it.data[2] === 'le' ? 'Endet das Adjektiv auf -le, fällt das e weg und y kommt dazu: gentle → gently.'
+            : 'Endet das Adjektiv auf -ic, kommt -ally dazu: magic → magically.'
+        },
+        irr: {
+          pic: () => chip('good', '<b class="text-emerald-700">well</b>', 'border-amber-300') + chip('fast', '<b class="text-emerald-700">fast</b>', 'border-amber-300'),
+          rows: [
+            ['⭐', 'good → well', 'Hier ist das Adverb ein ganz anderes Wort.'],
+            ['🟰', 'fast, hard, late, early', 'Das Adverb bleibt <b>gleich</b>, <span class="whitespace-nowrap">kein -ly</span>.'],
+            ['⚠️', 'Achtung', '<span lang="en">hardly</span> heisst «kaum». Das ist etwas anderes.']
+          ],
+          try: 'Diese fünf Wörter musst du auswendig wissen: <span lang="en"><b>good, fast, hard, late, early</b></span>.',
+          tip: 'Das ist eine der fünf Ausnahmen. Bekommt das Wort ein -ly oder nicht?',
+          ex: () => 'Fünf Ausnahmen ohne -ly: good → well (ganz anderes Wort). fast, hard, late, early bleiben gleich.'
+        },
+        test: {
+          pic: () => chip('calm', 'calm<b class="text-emerald-700">ly</b>', 'border-emerald-300') + chip('heav<b>y</b>', 'heav<b class="text-emerald-700">ily</b>', 'border-emerald-300') + chip('good', '<b class="text-emerald-700">well</b>', 'border-amber-300'),
+          rows: [
+            ['🎯', 'Wie im Test', 'Jetzt kommt alles gemischt.'],
+            ['1️⃣', 'Zuerst', 'Ist es eine <b>Ausnahme</b> (good, fast, hard, late, early)?'],
+            ['2️⃣', 'Dann', 'Schau das <b>Ende</b> an: -y, -le, -ic oder normal mit -ly?']
+          ],
+          try: 'Bei jedem Satz zuerst: Ausnahme? Dann: Wie endet das Wort?',
+          tip: 'Zuerst: Ist es eine Ausnahme? Dann: Wie endet das Wort in der Klammer?',
+          ex: r => ['well', 'fast', 'hard', 'late', 'early'].includes(r) ? 'Ausnahmen: good → well; fast, hard, late, early bleiben gleich.'
+            : 'Adjektiv + -ly. Bei -y → -ily, bei -le → -ly, bei -ic → -ically.'
+        }
+      }
+    };
+    const gLearn = () => { const s = GS(); return G_LEARN[GT] && s.stage < G_STAGES.length ? G_LEARN[GT][G_STAGES[s.stage].key] : null; };
+    const gIntroKey = () => GT + '-' + G_STAGES[GS().stage].key;
+    const gIntroOpen = () => !G.review && !G.practice && G.phase === 'ask' && !!gLearn() && !STATE.gIntro[gIntroKey()];
+    function gLearnCard(c, intro) {
+      return `<div class="rounded-3xl border-2 border-sky-200 bg-sky-50 p-4 space-y-3 text-left">
+        <div class="text-lg font-black text-slate-900">${intro ? '👀 Zuerst lesen <span class="text-sm font-bold text-slate-500">· 1 Minute</span>' : '⭐ Das Wichtigste'}</div>
+        <div class="flex flex-wrap justify-center gap-2">${c.pic()}</div>
+        <ul class="space-y-2">${c.rows.map(([i, t, x]) => `<li class="flex items-start gap-3 rounded-2xl bg-white border border-sky-100 px-3 py-2"><span class="shrink-0 w-8 text-center text-xl leading-7">${i}</span><span class="min-w-0 text-base text-slate-700"><b class="text-slate-900">${t}:</b> ${x}</span></li>`).join('')}</ul>
+        <div class="rounded-2xl border-2 border-yellow-300 bg-yellow-50 px-3 py-2.5 text-base text-slate-800">✋ <b>Probier es gleich:</b> ${c.try}</div>
+        ${intro ? `<button type="button" id="g-next" onclick="gIntroDone()" class="w-full min-h-[52px] px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-black shadow-sm">Verstanden, los geht’s ▶</button>` : ''}
+      </div>`;
+    }
+    function gIntroDone() { STATE.gIntro[gIntroKey()] = 1; save(); renderGram(true); backToTaskG(); }
+    function gToggleEx() { G.ex = !G.ex; renderGram(); const b = $('g-ex-box'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    function gExHtml(it, right) {
+      const c = G_LEARN[GT] && G_LEARN[GT][it.key];
+      if (!c) return '';
+      const btn = `<button type="button" onclick="gToggleEx()" class="min-h-[44px] px-3 rounded-xl text-sm font-bold border-2 ${G.ex ? 'bg-sky-100 border-sky-300' : 'bg-white border-slate-300'} text-slate-700">📖 Kurz erklärt</button>`;
+      const box = G.ex ? `<div id="g-ex-box" class="mt-2 rounded-2xl border border-sky-200 bg-sky-50 p-3 text-base text-slate-800 leading-relaxed">📖 ${esc(c.ex(right, it))} <button type="button" onclick="openTheoryG()" class="ml-1 text-sm font-semibold text-sky-800 underline underline-offset-2">Alles lesen</button></div>` : '';
+      return { btn, box };
+    }
+    // Themen-Knöpfe (Pläne | Adverbien) mit Stand
+    function renderGTopics() {
+      Object.keys(G_TOPICS).forEach(t => {
+        const b = $('gt-btn-' + t);
+        if (!b) return;
+        if (!gOpen(t)) {
+          b.innerHTML = `<span class="block text-sm sm:text-base font-black wrap-any">🔒 ${esc(G_TOPICS[t].label)}</span><span class="block text-xs font-semibold">${tr('Kommt später', 'Más adelante')}</span>`;
+          b.className = 'px-1.5 py-2.5 rounded-xl border-2 border-dashed text-center bg-slate-50 border-slate-300 text-slate-400 cursor-not-allowed';
+          b.disabled = true;
+          b.setAttribute('aria-disabled', 'true');
+          b.removeAttribute('aria-pressed');
+          return;
+        }
+        const on = t === GT, all = gAllOf(t), st = GS(t);
+        const n = all.filter(id => st.done[id]).length;
+        b.innerHTML = `<span class="block text-sm sm:text-base font-black wrap-any">${esc(G_TOPICS[t].label)}</span><span class="block text-xs font-semibold ${on ? 'text-emerald-100' : 'text-slate-500'}" lang="en">${esc(G_TOPICS[t].sub)}</span><span class="block text-xs font-semibold ${on ? 'text-emerald-100' : 'text-slate-500'}">${st.stage >= G_TOPICS[t].stages.length ? '🏅' : `⭐ ${st.stage}/${G_TOPICS[t].stages.length}`}</span>`;
+        b.className = 'px-1.5 py-2.5 rounded-xl border-2 text-center transition ' + (on ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50');
+        b.setAttribute('aria-pressed', on);
+      });
+    }
+    // Thema wechseln: jedes Thema hat seinen eigenen Stand
+    function setGTopic(t) {
+      if (!gOpen(t)) return;
+      STATE.gtopic = t;
+      applyGTopic(t);
+      Object.assign(G, { id: null, streak: 0, answers: 0, right: 0, etappe: 0, review: false });
+      G.token++;
+      gNew();
+      save();
+      renderGram();
+      renderHeader();
+      // Auf dem Handy liegt die Aufgabe sonst unter dem Bildrand
+      setTimeout(() => $('task-gram').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    }
+    function renderGram(keepFocus) {
+      renderGTopics();
+      const s = GS(), total = TASKS.gram.max, done = TASKS.gram.score();
+      const pct = Math.round(done / total * 100);
+      const stageTxt = s.stage >= G_STAGES.length ? tr('🏅 gemeistert', '🏅 dominada') : `${tr('Stufe', 'Nivel')} ${s.stage + 1} ${tr('von', 'de')} ${G_STAGES.length}`;
+      $('gram-progress').innerHTML = `
+        <div class="flex justify-between items-end text-sm font-bold text-slate-700 mb-1 gap-2"><span>${tr('Fortschritt', 'Progreso')}: ${pct} %</span><span class="text-xs font-semibold text-slate-500">${stageTxt}</span></div>
+        <div class="h-4 rounded-full bg-slate-100 border border-slate-200 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-sky-600 transition-all" style="width:${pct}%"></div></div>
+        <div class="mt-2 flex gap-1.5">${G_STAGES.map((st, k) => `<span class="flex-1 text-center text-[11px] font-bold rounded-lg py-1 ${k < s.stage ? 'bg-emerald-100 text-emerald-800' : k === s.stage ? 'bg-sky-100 text-sky-800 ring-1 ring-sky-300' : 'bg-slate-100 text-slate-400'}">${k < s.stage ? '⭐' : k + 1}</span>`).join('')}</div>`;
+      const box = $('body-gram');
+      const card = (icon, title, text, buttons) => `<div class="rounded-2xl border-2 border-sky-300 bg-sky-50 p-5 text-center space-y-2 pop"><div class="text-4xl">${icon}</div><div class="text-lg font-black text-slate-900">${title}</div><div class="text-sm text-slate-700">${text}</div>${buttons}</div>`;
+      const nextBtn = label => `<button type="button" id="g-next" onclick="gContinue()" class="mt-1 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">${label}</button>`;
+      if (G.phase === 'stageDone') {
+        const nxt = G_STAGES[s.stage + 1];
+        box.innerHTML = card('⭐', tr(`Stufe ${s.stage + 1} geschafft!`, `¡Nivel ${s.stage + 1} superado!`), nxt ? `${tr('Als Nächstes', 'Lo siguiente')}: ${nxt.label}.` : tr('Das war die letzte Stufe.', 'Era el último nivel.'), nextBtn(nxt ? tr('Weiter zur nächsten Stufe →', 'Al siguiente nivel →') : tr('Fertig →', 'Terminar →')));
+      } else if (G.phase === 'etappe') {
+        box.innerHTML = card('🎉', tr('Etappe geschafft!', '¡Etapa superada!'), `${G.answers} ${tr('Antworten, davon', 'respuestas,')} ${G.right} ${tr('richtig', 'correctas')}.`,
+          `<div class="grid grid-cols-2 gap-2 pt-1"><button type="button" onclick="gPause()" class="px-3 py-3 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700">${tr('Für heute fertig', 'Terminar por hoy')}</button><button type="button" id="g-next" onclick="gContinue()" class="px-3 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">${tr('Weiter üben →', 'Seguir practicando →')}</button></div>`);
+      } else if (G.phase === 'pause') {
+        box.innerHTML = card('👍', tr('Super gemacht!', '¡Muy bien hecho!'), tr('Dein Fortschritt ist gespeichert. Komm morgen wieder.', 'Tu progreso está guardado. Vuelve mañana.'), nextBtn(tr('Doch weiter üben', 'Seguir practicando')));
+      } else if (G.phase === 'done') {
+        const more = s.rev < REVIEW_DAYS.length;
+        const other = G_OPEN().find(t => t !== GT && GS(t).stage < G_TOPICS[t].stages.length);
+        box.innerHTML = card(pathsLeft() ? '🏅' : '🏆', tr('Lernpfad gemeistert! Du bekommst die Medaille 🏅', '¡Ruta dominada! Recibes la medalla 🏅'), `<span class="text-2xl">${starsMini(G_STAGES.length, G_STAGES.length)}</span><br>` + G_TOPICS[GT].doneText + ' <b>' + trophyLine() + '</b> ' + (more ? tr('In den nächsten Tagen kommen 4 Sätze zum Wiederholen.', 'En los próximos días vuelven 4 frases para repasar.') : tr('Auch die Wiederholungen sind geschafft.', 'También has terminado los repasos.')),
+          other ? `<button type="button" onclick="setGTopic('${other}')" class="mt-1 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">${tr('Zum Thema', 'Al tema')} «${esc(G_TOPICS[other].label)}» →</button>` : '');
+      } else if (gIntroOpen()) {
+        box.innerHTML = gLearnCard(gLearn(), true);
+      } else {
+        const it = gItem(G.id), st = G_STAGES[it.stage], right = gRight(it);
+        const gx = gExHtml(it, right);
+        let html = `
+          <div class="flex items-center justify-between text-sm font-semibold text-slate-600 mb-2 gap-2"><span>${G.practice ? `🔀 ${tr('Übungsrunde', 'Ronda de práctica')}: ${G.practiceN - (G.practiceQ || []).length + (G.phase === 'answered' ? 0 : 1)} ${tr('von', 'de')} ${G.practiceN} · ${tr('zählt nicht, löscht nichts', 'no cuenta, no borra nada')}` : G.review ? `🔁 ${tr('Wiederholen', 'Repasar')}: ${G_STAGES.find(x => x.key === G_TOPICS[GT].reviewKey).label}` : `${tr('Stufe', 'Nivel')} ${it.stage + 1}: ${st.label}`}</span><span class="shrink-0">${G.streak >= 3 ? '🔥 ' + G.streak : ''}</span></div>
+          ${G.review ? '' : `<div class="mb-2 text-sm text-slate-600" lang="en"><span class="font-bold" lang="${LANG}">${tr('Beispiel', 'Ejemplo')}:</span> ${st.example}</div>`}`;
+        if (st.type === 'mc') {
+          // Wie stark? (very / quite / not very): Frage mit Punkten von 10 steht in der Satzkarte, sonst würde jedes Wort passen
+          const pts = it.data[2];
+          const scale = typeof pts === 'number' ? `<div class="mb-3 pb-3 border-b-2 border-dashed border-sky-200" lang="${LANG}">
+              <div class="text-sm font-bold text-slate-700">${esc(tr(it.data[3], it.data[4]))}</div>
+              <div class="mt-1.5 flex items-center gap-2"><span class="shrink-0 px-2 py-0.5 rounded-lg bg-sky-600 text-white text-sm font-black">${pts} ${tr('von', 'de')} 10</span><span class="flex-1 grid grid-cols-10 gap-0.5" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<span class="h-3 rounded-sm ${k < pts ? 'bg-sky-500' : 'bg-white border border-sky-200'}"></span>`).join('')}</span></div>
+            </div>` : '';
+          html += `<div class="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-4">${scale}<div class="text-lg font-bold text-slate-900 leading-relaxed wrap-any" lang="en">${gSentence(it, G.phase === 'answered' && G.ok ? right : '')}</div></div>
+            <div class="mt-3 grid ${G.opts.some(o => o.length > 11) ? 'grid-cols-1' : G.opts.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2">${G.opts.map((o, i) => {
+              const tried = (G.tried || []).includes(i);
+              let cls = tried ? 'bg-yellow-50 border-yellow-300 text-slate-400 line-through' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50';
+              if (G.phase === 'answered' && !tried) cls = o.toLowerCase() === right.toLowerCase() ? 'bg-emerald-100 border-emerald-500 text-emerald-900' : 'bg-white border-slate-200 text-slate-400';
+              return `<button type="button" onclick="gPick(${i})" ${G.phase !== 'ask' || tried ? 'disabled' : ''} lang="en" class="min-h-[3.25rem] px-2 py-2.5 rounded-xl border-2 text-base font-bold wrap-any transition ${cls}">${esc(o)}</button>`;
+            }).join('')}</div>`;
+          if (G.phase === 'ask') {
+            if (G.nudge >= 0 && G.opts[G.nudge]) html += `<div class="mt-3 rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status"><b>${tr('Noch nicht.', 'Todavía no.')}</b> ${esc(gWhyNot(it, G.opts[G.nudge]))} ${tr('Probier nochmals!', '¡Prueba otra vez!')}</div>`;
+            if (gx) html += `<div class="mt-3">${gx.btn}${gx.box}</div>`;
+            html += `<button type="button" onclick="gPickDontKnow()" class="mt-4 mx-auto block min-h-[44px] px-5 rounded-xl text-sm font-semibold border-2 border-dashed border-slate-300 bg-transparent text-slate-500 hover:bg-slate-50">🤷 ${tr('Weiss ich nicht', 'No lo sé')}</button>`;
+          }
+        } else if (st.type === 'tiles') {
+          const words = it.data.t;
+          html += `<div class="text-sm font-semibold text-slate-700 mb-1">${tr('Tipp die Wörter in der richtigen Reihenfolge an:', 'Toca las palabras en el orden correcto:')}</div>
+            <div class="min-h-[3.5rem] rounded-xl border-2 border-dashed ${G.phase === 'answered' ? (G.ok ? 'border-emerald-400 bg-emerald-50' : 'border-amber-300 bg-amber-50') : 'border-sky-300 bg-sky-50/60'} p-2 flex flex-wrap gap-2" lang="en">
+              ${G.placed.map((k, pos) => `<button type="button" onclick="gUnplace(${pos})" ${G.phase !== 'ask' ? 'disabled' : ''} class="px-3 py-2 rounded-lg bg-sky-600 text-white text-base font-bold">${esc(pos === 0 ? cap(words[k]) : words[k])}</button>`).join('') || `<span class="text-sm text-slate-400 p-1.5" lang="${LANG}">${tr('Hier entsteht dein Satz.', 'Aquí se forma tu frase.')}</span>`}${G.placed.length && !G.pool.length ? `<span class="self-center text-lg font-black text-slate-700">${it.data.q ? '?' : '.'}</span>` : ''}
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2" lang="en">${G.pool.map(k => `<button type="button" onclick="gPlace(${k})" ${G.phase !== 'ask' ? 'disabled' : ''} class="px-3 py-2 rounded-lg bg-white border-2 border-slate-300 text-base font-bold text-slate-800 hover:bg-slate-50">${esc(words[k])}</button>`).join('')}</div>`;
+          if (G.phase === 'ask') html += `
+            <div class="mt-3 space-y-2">
+              ${G.hint ? `<div class="text-sm font-bold text-sky-800">💡 ${st.tilesHint ? esc(st.tilesHint) + ' ' : ''}${tr('Das erste Wort steht schon da.', 'La primera palabra ya está puesta.')}</div>` : `<button type="button" onclick="gHint()" class="min-h-[44px] px-3 rounded-xl text-sm font-bold border-2 border-yellow-300 bg-yellow-50 text-yellow-900">💡 ${tr('Hilfe: erstes Wort', 'Ayuda: primera palabra')}</button>`}
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="gCheckTiles(true)" class="px-3 py-3 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50">🤷 ${tr('Weiss ich nicht', 'No lo sé')}</button>
+                <button type="button" onclick="gCheckTiles()" ${G.pool.length ? 'disabled' : ''} class="px-3 py-3 rounded-xl text-sm font-bold text-white ${G.pool.length ? 'bg-slate-300' : 'bg-emerald-600 hover:bg-emerald-700'}">✓ ${tr('Prüfen', 'Comprobar')}</button>
+              </div>
+            </div>`;
+        } else {
+          html += st.type === 'rewrite'
+            ? `<div class="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-4 space-y-2"><div class="text-sm font-semibold text-slate-700">${tr('Schreib den Satz neu, mit dem Wort', 'Escribe la frase de nuevo con la palabra')} <b class="inline-block px-2 py-0.5 rounded-lg bg-slate-200 text-slate-800" lang="en">${esc(it.data[2])}</b></div><div class="text-lg font-bold text-slate-900 leading-relaxed wrap-any" lang="en">${esc(G.phase === 'answered' && G.ok ? right : it.data[0])}</div></div>`
+            : `<div class="rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-4 text-lg font-bold text-slate-900 leading-relaxed wrap-any" lang="en">${gSentence(it, G.phase === 'answered' && G.ok ? right : '')}</div>`;
+          if (G.phase === 'ask') html += `
+            <div class="mt-3 space-y-2">
+              <input id="g-in" type="text" placeholder="${st.placeholder || tr('am / is / are + Verb-ing …', 'am / is / are + verbo-ing …')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();gWrite(false);}"
+                class="w-full bg-white border-2 border-slate-300 rounded-xl px-4 py-3 text-lg font-semibold text-slate-800">
+              ${G.miss ? `<div class="rounded-2xl border-2 border-yellow-400 bg-yellow-50 px-4 py-2.5 text-base text-yellow-900 pop" role="status">${G.miss.type === 'wrong' ? `<b>${tr('Noch nicht.', 'Todavía no.')}</b> ${tr('Lies die Hilfe unten.', 'Lee la ayuda de abajo.')}` : `<b>${tr('Fast richtig!', '¡Casi!')}</b> ${esc(gNudgeText(G.miss, right, st.type))}`} ${tr('Probier nochmals!', '¡Prueba otra vez!')}</div>` : ''}
+              ${G.hint ? `<div class="text-sm font-bold text-sky-800">💡 ${st.hint ? esc(st.hint(right, it)) : `${tr('Beginnt mit', 'Empieza por')} «${esc(right.split(' ')[0])} …»`}</div>` : `<button type="button" onclick="gHint()" class="min-h-[44px] px-3 rounded-xl text-sm font-bold border-2 border-yellow-300 bg-yellow-50 text-yellow-900">💡 ${st.hint ? tr('Hilfe', 'Ayuda') : tr('Hilfe: erstes Wort', 'Ayuda: primera palabra')}</button>`}
+              ${gx ? `<div>${gx.btn}${gx.box}</div>` : ''}
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="gWrite(true)" class="px-3 py-3 rounded-xl text-sm font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50">🤷 ${tr('Weiss ich nicht', 'No lo sé')}</button>
+                <button type="button" onclick="gWrite(false)" class="px-3 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">✓ ${tr('Prüfen', 'Comprobar')}</button>
+              </div>
+            </div>`;
+        }
+        if (G.phase === 'answered') {
+          const full = st.type === 'tiles' || st.type === 'rewrite' ? right : it.data[0].replace('___', right).replace(/\s*\(.*?\)/, '');
+          html += `
+            <div class="feedback-box mt-3 rounded-2xl border-2 ${G.ok ? 'border-emerald-400 bg-emerald-50' : 'border-amber-300 bg-amber-50'} p-3 space-y-1.5 pop">
+              <div class="text-base font-black ${G.ok ? 'text-emerald-800' : 'text-amber-900'}">${G.ok ? (G.streak >= 5 && G.streak % 5 === 0 ? tr(`🔥 ${G.streak} richtig hintereinander!`, `🔥 ¡${G.streak} correctas seguidas!`) : G.praise) : (G.dontKnow ? tr('So heisst es:', 'Se dice así:') : G.miss ? MISS_TITLE[G.miss.type] : tr('Noch nicht ganz. Richtig ist:', 'Todavía no del todo. Lo correcto es:'))}</div>
+              ${G.ok && st.type !== 'tiles' ? '' : `<div class="flex items-center gap-2 flex-wrap"><span class="text-base font-bold text-slate-900 wrap-any" lang="en">${esc(full)}</span></div>`}
+              ${!G.ok && G.ans && st.type !== 'mc' ? `<div class="text-sm text-slate-600 wrap-any">${tr('Deine Antwort', 'Tu respuesta')}: <span class="font-semibold">${esc(G.ans)}</span></div>` : ''}
+              ${!G.ok && G.miss ? `<div class="text-sm font-semibold text-amber-900">${missTip(G.miss, 'de2en', right)}</div>` : ''}
+              ${!G.ok ? `<div class="text-xs text-slate-600">${tr('Kein Problem. Schau dir die Lösung genau an.', 'No pasa nada. Mira bien la solución.')}</div>` : ''}
+            </div>
+            <button type="button" id="g-next" onclick="gNext()" class="mt-3 w-full px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold">${tr('Weiter →', 'Seguir →')}</button>`;
+        }
+        box.innerHTML = html;
+      }
+      const intro = gIntroOpen(), c = gLearn();
+      $('theory-g').classList.toggle('hidden', intro);
+      $('gram-tools').classList.toggle('hidden', intro);
+      $('gt-head-man').style.display = intro ? 'none' : '';   // sonst steht die Regel doppelt (Prüfliste 30.11.)
+      if (intro) $('tip-gram').classList.add('hidden');
+      if ($('tip-man-stage')) $('tip-man-stage').innerHTML = c ? c.tip : G_LEARN.man.test.tip;
+      if ($('theory-man-card')) $('theory-man-card').innerHTML = GT === 'man' ? gLearnCard(c || G_LEARN.man.test, false) : '';
+      if (keepFocus) {
+        const f = G.phase === 'ask' && $('g-in') ? $('g-in') : $('g-next');
+        if (f) f.focus({ preventScroll: true });
+      }
+    }
+    function openTheoryG() {
+      const d = $('theory-g');
+      d.open = true;
+      setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    }
+    function backToTaskG() { $('task-gram').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    // ==========================================================
+    // TIPP, THEORIE, NOCHMALS ÜBEN
+    // ==========================================================
+    let BACK = 'pfad';
+    function toggleTip(id) { $('tip-' + id).classList.toggle('hidden'); }
+    function openTheory(from) {
+      BACK = from;
+      const d = $('theory');
+      d.open = true;
+      setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    }
+    function backToTask() { $('task-' + BACK).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    // Leert nur diese Aufgabe und mischt neu
+    function retryTask(id) {
+      // Nochmals üben löscht nie Sterne oder Fortschritt (Wunsch Lehrperson 3.12.2026): neu mischen und weiter
+      if (id === 'pfad') {
+        P().queue = shuffle(P().queue);
+        STREAK = 0;
+        newQuestion();
+        renderPfad();
+        $('task-pfad').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (id === 'test') { STATE.tests[tKey()] = newTest(STATE.part); save(); renderTest(); }
+      // Übungsrunde: 8 Sätze aus dem, was schon gemacht ist. Zählt nicht und löscht nichts.
+      if (id === 'gram') {
+        const st = GS();
+        let pool = G_ALL.filter(x => st.done[x]);
+        if (!pool.length) pool = G_ALL.filter(x => G_STAGES[st.stage] && x.startsWith(G_STAGES[st.stage].key));
+        G.practiceQ = shuffle(pool).slice(0, 8); G.practiceN = G.practiceQ.length;
+        Object.assign(G, { streak: 0, answers: 0, right: 0, etappe: 0 });
+        G.token++;
+        gNew();
+        renderGram();
+        backToTaskG();
+      }
+    }
+    function renderAll() {
+      P().queue = shuffle(P().queue);   // bei jedem Laden neu mischen
+      ensureTest(STATE.part);
+      STREAK = 0;
+      newQuestion();
+      renderParts();
+      renderPfad();
+      renderTest();
+      if (!gOpen(STATE.gtopic)) STATE.gtopic = G_OPEN()[0];
+      applyGTopic(STATE.gtopic);
+      if (GS().queue.length) GS().queue = shuffle(GS().queue);   // bei jedem Laden neu mischen
+      if (!G.id || G.phase === 'done' || G.phase === 'stageDone') gNew();
+      renderGram();
+      switchTab(STATE.tab);
+      save();
+    }
+
+    Object.assign(window, { setLang, setPart, pickOption, submitWrite, overrideAnswer, nextQuestion, continuePfad, pausePfad, giveHint, openTest, testInput, testEnter, nextTestPart, checkTest, toggleTip, openTheory, backToTask, retryTask, switchTab, gPick, gPlace, gUnplace, gCheckTiles, gWrite, gHint, gNext, gContinue, gPause, openTheoryG, backToTaskG, setGTopic, gIntroDone, gToggleEx });
+
+    // Start sobald das HTML da ist
+    window.__onReady(function () {
+      load();
+      document.documentElement.lang = LANG;
+      document.title = TITLE[LANG];
+      document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.setlang === LANG));
+      renderAll();
+    });
+  </script>
+
+<!-- NUR VORSCHAU für die Lehrperson: durch den Adverbien-Pfad blättern (kommt nie auf die Schülerseite) -->
+<div id="tnav" style="position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;background:#1e293b;color:#fff;padding:8px 10px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.25);font:600 13px Inter,system-ui,sans-serif;max-width:96vw">
+  <button type="button" onclick="tStep(-1)" style="background:#fff;color:#1e293b;border-radius:10px;padding:6px 10px;font-weight:800">◀ Zurück</button>
+  <span id="tnav-info" style="min-width:140px;text-align:center"></span>
+  <button type="button" onclick="tStep(1)" style="background:#fff;color:#1e293b;border-radius:10px;padding:6px 10px;font-weight:800">Weiter ▶</button>
+  <button type="button" onclick="tReset()" style="background:#fde68a;color:#1e293b;border-radius:10px;padding:6px 10px;font-weight:800">↺ Lektion neu</button>
+</div>
+<script>
+// Liste: je Stufe zuerst die Karte «Zuerst lesen», dann alle Aufgaben der Stufe
+const tList = () => G_STAGES.flatMap(st => ['intro:' + st.key].concat(G_ITEMS[st.key].map((_, i) => st.key + i)));
+let tPos = -1;
+function tShow(k) {
+  if (GT !== 'man') setGTopic('man');
+  const L = tList(); k = (k + L.length) % L.length; tPos = k; const e = L[k];
+  const key = e.startsWith('intro:') ? e.slice(6) : e.replace(/\d+$/, '');
+  const s = GS(); s.stage = G_STAGES.findIndex(st => st.key === key);
+  gNew();
+  if (e.startsWith('intro:')) delete STATE.gIntro['man-' + key];
+  else { STATE.gIntro['man-' + key] = 1; s.queue = [e].concat(s.queue.filter(x => x !== e)); gNew(); }
+  renderGram(); renderHeader(); tInfo();
+  document.getElementById('task-gram').scrollIntoView({ block: 'start' });
+}
+function tStep(d) { const L = tList(), s = GS(); const cur = s.stage >= G_STAGES.length ? -1 : gIntroOpen() ? L.indexOf('intro:' + G_STAGES[s.stage].key) : L.indexOf(G.id); tShow((cur < 0 ? tPos : cur) + d); }
+function tReset() { STATE.gramMan = null; STATE.gIntro = {}; tPos = -1; Object.assign(G, { id: null, streak: 0, answers: 0, right: 0, etappe: 0, review: false }); gNew(); save(); renderGram(); renderHeader(); tInfo(); document.getElementById('task-gram').scrollIntoView({ block: 'start' }); }
+function tInfo() {
+  const el = document.getElementById('tnav-info'); if (!el || typeof GS !== 'function') return;
+  const s = GS(); if (s.stage >= G_STAGES.length) { el.textContent = 'Pfad fertig'; return; }
+  const st = G_STAGES[s.stage], n = G_ITEMS[st.key].length;
+  el.textContent = 'Stufe ' + (s.stage + 1) + ' · ' + (gIntroOpen() ? 'Zuerst lesen' : (G.id && G.id.startsWith(st.key) ? (Number(G.id.match(/\d+$/)[0]) + 1) + ' von ' + n : ''));
+}
+document.addEventListener('click', () => setTimeout(tInfo, 0));
+window.__onReady(() => setTimeout(tInfo, 80));
+</script>
+</body>
+</html>
