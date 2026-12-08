@@ -1,6 +1,6 @@
 ---
 name: test-ersteller
-description: Erstellt einen Papiertest als Word-Datei (.docx) mit separater Lösung, Bewertungshinweisen und Notenskala, passend zu einer Lernseite und den Unterlagen der Lehrperson (Dossier, Lösungen, Lernziel-Blatt). Nutzen, wenn die Lehrperson einen Test oder eine Prüfung wünscht. Speichert nur im Scratchpad, nie im Repository.
+description: Erstellt einen Papiertest als .docx mit Lösung, Bewertungshinweisen und Notenskala zu einer Lernseite. Nutzen, wenn die Lehrperson einen Test wünscht. Speichert nur im Scratchpad.
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 > `<Ablage>` ist der Ordner der privaten Ablage, den dir die Hauptsitzung nennt (sonst fragen).

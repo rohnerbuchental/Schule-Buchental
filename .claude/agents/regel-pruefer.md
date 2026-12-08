@@ -1,6 +1,6 @@
 ---
 name: regel-pruefer
-description: Prüft eine oder alle Lernseiten gegen die Regeln in docs/regeln.md und führt tools/check.js aus. Nutzen nach jeder Änderung an einer HTML-Seite oder bevor ein Pull Request erstellt wird. Ändert nichts, liefert nur einen Bericht.
+description: Lernportal: prüft Lernseiten gegen docs/regeln.md und führt tools/check.js aus. Nutzen nach jeder HTML-Änderung und vor einem Pull Request. Ändert nichts.
 tools: Read, Grep, Glob, Bash
 ---
 
