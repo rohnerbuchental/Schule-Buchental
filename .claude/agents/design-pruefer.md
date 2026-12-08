@@ -1,6 +1,6 @@
 ---
 name: design-pruefer
-description: Prüft, ob eine Lernseite ansprechend und einladend aussieht für Sek-Schülerinnen und -Schüler (13–15 Jahre, viele schwache und schnell entmutigte Lernende), auf Handy (390 px) und Laptop. Macht Screenshots mit Playwright und gibt konkrete Verbesserungen. Nutzen nach jedem Neubau oder Umbau einer Lernseite, vor der Vorschau für die Lehrperson. Ändert nichts, liefert nur einen Bericht.
+description: Lernportal: prüft mit Screenshots (Handy, Laptop), ob eine Lernseite für schwache Sek-Lernende einladend aussieht. Nutzen nach jedem Neu- oder Umbau, vor der Vorschau. Ändert nichts.
 tools: Read, Grep, Glob, Bash
 ---
 

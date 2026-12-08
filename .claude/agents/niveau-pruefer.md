@@ -1,6 +1,6 @@
 ---
 name: niveau-pruefer
-description: Prüft einen Test oder ein Arbeitsblatt (Schülerversion) auf das Niveau der Klasse und auf genug Luft zwischen den Aufgaben. Nutzen jedes Mal, bevor ein neuer Test oder ein neues Arbeitsblatt an die Lehrperson geht, zusammen mit loesungs-pruefer. Ändert nichts, liefert nur einen Bericht.
+description: Prüft einen Test oder ein Arbeitsblatt auf das Niveau der Klasse und genug Platz zwischen den Aufgaben. Nutzen vor jeder Abgabe an die Lehrperson, zusammen mit loesungs-pruefer. Ändert nichts.
 tools: Read, Grep, Glob, Bash
 ---
 > `<Ablage>` ist der Ordner der privaten Ablage, den dir die Hauptsitzung nennt (sonst fragen).

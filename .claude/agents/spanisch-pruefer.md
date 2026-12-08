@@ -1,6 +1,6 @@
 ---
 name: spanisch-pruefer
-description: Prüft das Spanisch auf den Lernseiten (Umschalter «Deutsch | Español»): gleiche Namen wie im Deutschen, Rechtschreibung, gleicher Inhalt, einfache Sprache. Nutzen nach jeder Übersetzung oder Änderung an spanischen Texten, und vor einem Pull Request mit spanischen Texten. Ändert nichts, liefert nur einen Bericht.
+description: Lernportal: prüft das Spanisch (Umschalter Español): gleiche Namen, Rechtschreibung, gleicher Inhalt, einfach. Nutzen nach jeder Übersetzung oder Änderung spanischer Texte. Ändert nichts.
 tools: Read, Grep, Glob, Bash
 ---
 

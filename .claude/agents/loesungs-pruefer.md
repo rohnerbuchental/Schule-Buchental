@@ -1,6 +1,6 @@
 ---
 name: loesungs-pruefer
-description: Prüft, ob die Lösung zu einem Test oder Arbeitsblatt genau gleich aussieht wie das Blatt der Schüler, mit den Antworten am gleichen Ort. Nutzen jedes Mal, nachdem eine Lösung neu erstellt wurde, bevor sie an die Lehrperson geht. Ändert nichts, liefert nur einen Bericht.
+description: Prüft, ob eine Lösung genau wie das Schülerblatt aussieht, mit den Antworten am gleichen Ort. Nutzen nach jeder neuen Lösung, bevor sie an die Lehrperson geht. Ändert nichts.
 tools: Read, Grep, Glob, Bash
 ---
 > `<Ablage>` ist der Ordner der privaten Ablage, den dir die Hauptsitzung nennt (sonst fragen).

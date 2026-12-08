@@ -1,6 +1,6 @@
 ---
 name: aufgaben-ersteller
-description: Erstellt eine neue Lernseite (oder neue Aufgaben auf einer bestehenden Seite) nach dem Muster des Lernportals und fügt die Kachel in index.html ein. Nutzen, wenn die Lehrperson ein neues Thema, Lehrmittel oder Kapitel wünscht.
+description: Lernportal: erstellt eine neue Lernseite oder neue Aufgaben nach dem Muster und fügt die Kachel in index.html ein. Nutzen bei neuem Thema, Lehrmittel oder Kapitel.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 > `<Ablage>` ist der Ordner der privaten Ablage, den dir die Hauptsitzung nennt (sonst fragen).
