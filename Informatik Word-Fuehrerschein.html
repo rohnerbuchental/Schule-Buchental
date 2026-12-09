@@ -343,14 +343,14 @@
     // Speichern (Wunsch Lehrperson 25.11.2026): in Teams im eigenen Ordner «Aufgabenbearbeitung» arbeiten, guter Name (Fach_Thema), oft Ctrl + S,
     // am Schluss in den Ordner «Abgabe» (dort kann man nichts mehr löschen; die Lehrperson sieht beide Ordner und wer daran gearbeitet hat)
     // Übungsdatei kommt per Mail (Wunsch Lehrperson 25.11.2026: selber speichern); der Knopf ist nur für «keine Mail»
-    const DL = (file, name) => [`Öffne in <b>Outlook</b> die Mail von deiner Lehrperson. Beim Anhang <b>Word_${file}</b>: Pfeil ▾ › <b>Herunterladen</b>.`, `Öffne <b>Teams</b> › <b>Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word</b> › <b>Hochladen</b> › <b>Word_${file}</b> aus Downloads.`, `In Teams: bei der Datei <b>⋯</b> › <b>Umbenennen</b>: <b>Informatik_${name}</b>. Dann <b>⋯</b> › Öffnen › <b>In App öffnen</b>: Sie geht in der <b>Word-App</b> auf, nicht im Browser (Internet-Programm, z.B. Edge).`];
+    const DL = (file, name) => [`Öffne in <b>Outlook</b> die Mail von deiner Lehrperson. Mach einen <b>Rechtsklick</b> auf den Anhang <b>Word_${file}</b> › <b>Speichern unter</b>. Wähle links den Ordner <b>Downloads</b> › <b>Speichern</b>.`, `Öffne <b>Teams</b> › <b>Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word</b> › <b>Hochladen</b> › <b>Word_${file}</b> aus Downloads.`, `In Teams: bei der Datei <b>⋯</b> › <b>Umbenennen</b>: <b>Informatik_${name}</b>. Dann <b>Rechtsklick</b> auf die Datei › <b>Öffnen</b> › <b>In App öffnen</b>. Nur falls Word im <b>Browser</b> aufgeht (oben siehst du eine Adresszeile): oben rechts <b>Bearbeiten ▾</b> › <b>In der Desktopversion öffnen</b>.`];
     // Schluss jeder Lektion (Wunsch Lehrperson 25.11.2026): eigener Satz (jede Datei ist anders), speichern, prüfen, in Teams in den Abgabeordner
     const FERTIG = name => [`Drück <b>Ctrl + Fn + End</b> zusammen («end» steht klein auf der Pfeiltaste <b>→</b> ganz rechts unten): Du bist ganz am Ende des Dokuments. Drück <b>Enter</b> und schreib einen <b>eigenen Satz</b>: <i>Das kann ich jetzt: …</i> Beispiel: <i>Das kann ich jetzt: Kapitel mit Überschrift 1 machen.</i>`, `<b>Ctrl + S</b>, Word schliessen. In Teams bei <b>Informatik_${name}</b>: <b>⋯</b> › <b>Kopieren nach</b>. Im Fenster oben <b>⋯</b> › <b>Dokumente</b> › <b>Abgabe › dein Ordner › MI</b> (nicht «Abgabeordner») › <b>Hier kopieren</b>. Abgegeben! 👍`];
     const ABGABE = name => FERTIG(name)[1];   // nur speichern und abgeben (ohne eigenen Satz)
     const ABG_HELP = 'Wo sind «Aufgabenbearbeitung» und «Abgabe»? Links in deinem Klassenteam («Abgabe» unter «Ausgeblendete Kanäle»), dann oben «Freigegeben» › dein Ordner. Beim Kopieren: im Fenster oben ⋯ › Dokumente › Abgabe (nicht «Abgabeordner»). Ordner «MI» oder «Word» fehlt? Mach ihn mit + Neu › Ordner. In Teams, so wie es deine Lehrperson gezeigt hat. Arbeite an deiner eigenen Datei: So lernst du es wirklich.';
-    const DL_HELP = 'Keine Mail gefunden? Schau im Posteingang nach «Word». Sonst den Knopf «Keine Mail? Datei hier holen» oben nehmen. Datei nicht in Downloads? Im Browser (Internet-Programm, z.B. Edge) oben rechts auf den Pfeil ⬇ › «In Ordner anzeigen».';
-    const REN_HELP = 'Umbenennen geht nicht? Die Datei ist noch offen: zuerst Word schliessen. Lass «.docx» am Schluss stehen. Word im Browser (Internet-Programm, z.B. Edge) aufgegangen? Oben «Bearbeitung» ▾ › «In Desktop-App öffnen».';
-    const APP_HELP = 'Word ist im Browser (Internet-Programm, z.B. Edge) aufgegangen? Oben rechts auf «Bearbeitung» ▾ › «In Desktop-App öffnen». Oder in Teams: bei der Datei ⋯ › Öffnen › In App öffnen.';
+    const DL_HELP = 'Keine Mail gefunden? Schau im Posteingang nach «Word». Sonst den Knopf «Keine Mail? Datei hier holen» oben nehmen. Datei nicht in Downloads? In Outlook nochmals Rechtsklick auf den Anhang › «Speichern unter», links «Downloads» wählen › «Speichern».';
+    const REN_HELP = 'Umbenennen geht nicht? Die Datei ist noch offen: zuerst Word schliessen. Lass «.docx» am Schluss stehen. Word im Browser (Internet-Programm, z.B. Edge) aufgegangen? Oben «Bearbeiten» ▾ › «In der Desktopversion öffnen».';
+    const APP_HELP = 'Word ist im Browser (Internet-Programm, z.B. Edge) aufgegangen? Oben rechts auf «Bearbeiten» ▾ › «In der Desktopversion öffnen». Oder in Teams: Rechtsklick auf die Datei › Öffnen › In App öffnen.';
     const AUF_HELP = 'Vergessen, wie es geht? Tippe auf «📖 Kurz erklärt» oder übe nochmals in den Teilen vorher.';
     const ITEMS = {
       // ---------- W1: Schrift ----------
@@ -358,7 +358,7 @@
         { id: 'w1_app', ex: 'app', st: 1, nr: ['W1.1'], type: 'mc', q: 'Word ist im Browser (Internet-Programm, z.B. Edge) aufgegangen. Woran siehst du das?',
           opts: ['Oben ist die Adresszeile vom Browser', 'Oben steht der Name der Datei', 'Es gibt den Reiter Start', 'Der Text ist schwarz'],
           whyNot: [null, 'Den Namen sieht man in beiden.', 'Das Menüband gibt es in beiden.', 'Schwarz ist der Text in beiden.'],
-          tip: 'Was gibt es nur im Browser (Internet-Programm, z.B. Edge)?', why: 'Im Browser siehst du die Adresszeile. Dann: «In Desktop-App öffnen». In der App gibt es alle Knöpfe.' },
+          tip: 'Was gibt es nur im Browser (Internet-Programm, z.B. Edge)?', why: 'Im Browser siehst du die Adresszeile. Dann oben rechts: «Bearbeiten» ▾ › «In der Desktopversion öffnen». In der App gibt es alle Knöpfe.' },
         { id: 'w1_ort', ex: 'speichern', st: 1, nr: ['W1.1'], type: 'mc', q: 'Wo speicherst du deine Word-Dateien aus dem Word-Führerschein?',
           opts: ['In Teams in «Aufgabenbearbeitung › MI › Word»', 'Im Ordner Downloads', 'Auf dem Desktop', 'Im Papierkorb'],
           whyNot: [null, 'Dort landet alles durcheinander, was du herunterlädst.', 'Dort sieht es deine Lehrperson nicht.', 'Dort wird es gelöscht.'],
@@ -414,7 +414,7 @@
           proof: 'Titel gross und fett, 5 Zahlen fett, 2 Wörter kursiv und unterstrichen, 2 Sätze gelb.' },
         { id: 'w1_m3', st: 3, nr: ['W1.3'], type: 'mission', q: 'Mission W1.3: Nochmals, im gleichen Text',
           steps: ['Im Text hat es <b>5 Ortsnamen</b>: Schaffhausen, Neuhausen, Laufen, Bodensee, Zürich. Mach alle 5 <b>kursiv</b> und <b>unterstrichen</b>.', 'Gib dem Titel die Farbe <b>Dunkelblau</b>.', 'Der letzte Abschnitt beginnt mit «Jedes Jahr …». Gib dort dem 1. Satz die Farbe <b>Blau</b>, dem 2. <b>Grün</b> und dem 3. <b>Lila</b>.', 'Im Satz «Der Wasserfall ist etwa 150 Meter breit …»: Mach das Wort «Wasserfall» <b>fett</b> und in der Farbe <b>Rot</b>. Mach auch «Feuerwerk» im letzten Satz <b>fett</b>.', ...FERTIG('Rheinfall')],
-          help: [ABG_HELP, 'Vergessen, wie es geht? Tippe auf «📖 Kurz erklärt».', 'Word nicht mehr offen? Teams › Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word › ⋯ › In App öffnen.'],
+          help: [ABG_HELP, 'Vergessen, wie es geht? Tippe auf «📖 Kurz erklärt».', 'Word nicht mehr offen? Teams › Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word › Rechtsklick auf die Datei › Öffnen › In App öffnen.'],
           proof: 'Orte kursiv und unterstrichen, Titel farbig, letzter Abschnitt bunt, «Wasserfall» rot. Die Datei ist in «Abgabe».' }
       ],
       // ---------- W2: Absatz ----------
@@ -747,14 +747,14 @@
     for (const k in ITEMS) ITEMS[k].forEach(it => {
       if (it.type !== 'mission') return;
       it.q = it.q.replace(/^(Mission W\d\.\d): /, `$1 · Datei «Informatik_${DATEI[k]}»: `);
-      if (!it.link) it.steps.unshift(`Öffne deine Datei <b>Informatik_${DATEI[k]}</b> in der <b>Word-App</b>: Teams › Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word › bei der Datei <b>⋯</b> › Öffnen › <b>In App öffnen</b>. (Ist sie schon offen? Dann gleich weiter.)`);
+      if (!it.link) it.steps.unshift(`Öffne deine Datei <b>Informatik_${DATEI[k]}</b> in der <b>Word-App</b>: Teams › Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word › <b>Rechtsklick</b> auf die Datei › <b>Öffnen</b> › <b>In App öffnen</b>. (Ist sie schon offen? Dann gleich weiter.) Nur falls Word im <b>Browser</b> aufgeht (oben siehst du eine Adresszeile): oben rechts <b>Bearbeiten ▾</b> › <b>In der Desktopversion öffnen</b>.`);
     });
     // Zielbild pro Mission (Wunsch Lehrperson 25.11.2026: selber erkennen, ob es richtig ist), erstellt mit make_zielbilder.py
     const ZIEL = ['W1.2','W1.3','W2.1','W2.2','W2.3','W2.4','W3.1','W3.2','W3.3','W3.4','W4.1','W4.2','W4.3','W4.4','W5.1','W5.2','W5.3','W5.4','W6.1','W6.2','W6.3','W6.4','W7.1','W7.2','W7.3'];
     for (const k in ITEMS) ITEMS[k].forEach(it => { if (it.type === 'mission' && ZIEL.includes(it.nr[0])) it.goal = `dateien/ziel/${it.nr[0]}.png`; });
     // Kurz erklärt: nur der Teil der Theorie, der zu dieser Frage passt (Wunsch Lehrperson 24.11.2026)
     const EX = {
-      "app": "In der Schule immer die Word-App (Desktop) nehmen, nicht Word im Browser (Internet-Programm, z.B. Edge): Nur die App hat alle Knöpfe. Im Browser (Internet-Programm, z.B. Edge): «Bearbeitung» ▾ › «In Desktop-App öffnen».",
+      "app": "In der Schule immer die Word-App (Desktop) nehmen, nicht Word im Browser (Internet-Programm, z.B. Edge): Nur die App hat alle Knöpfe. Im Browser (Internet-Programm, z.B. Edge): «Bearbeiten» ▾ › «In der Desktopversion öffnen».",
       "speichern": "Du arbeitest in Teams in «Aufgabenbearbeitung › Freigegeben › dein Ordner › MI › Word». Guter Name = Fach_Thema, z.B. Informatik_Rheinfall. Oft Ctrl + S. Fertig: ⋯ › Kopieren nach, oben ⋯ › Dokumente › «Abgabe › dein Ordner › MI» (nicht «Abgabeordner»).",
       "markieren": "Zuerst markieren, dann ändern. Ein Wort: Doppelklick. Einen Satz: Maus drücken und ziehen. Alles: Ctrl + A. Hoppla? Ctrl + Z macht rückgängig.",
       "schrift": "Schriftart = der Name der Schrift (z.B. Arial). Schriftgrösse = die Zahl daneben (z.B. 12).",
@@ -803,12 +803,12 @@
     Object.assign(STAGES[0], { labelEs: 'Elegir', introEs: 'Eliges la respuesta correcta. 💻 Abre <b>Word</b> al lado: ahí puedes probar y mirar en cualquier momento.' });
     Object.assign(STAGES[1], { labelEs: 'Completar', introEs: 'Ahora relacionas, ordenas pasos o escribes una palabra. Pruébalo en Word si no estás seguro o segura.' });
     Object.assign(STAGES[2], { labelEs: 'En Word', introEs: 'Ahora lo haces tú en tu archivo de Word. Marca cada paso.' });
-    const DL_ES = (file, name) => [`Abre en <b>Outlook</b> el correo de tu profe. En el archivo adjunto <b>Word_${file}</b>: flecha ▾ › <b>Herunterladen / Descargar</b>.`, `Abre <b>Teams</b> › <b>Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word</b> › <b>Hochladen / Cargar</b> › <b>Word_${file}</b> de Downloads.`, `En Teams: en el archivo <b>⋯</b> › <b>Umbenennen / Cambiar nombre</b>: <b>Informatik_${name}</b>. Después <b>⋯</b> › Öffnen / Abrir › <b>In App öffnen / Abrir en la aplicación</b>: se abre en la <b>app de Word</b>, no en el navegador (programa de internet, por ejemplo Edge).`];
+    const DL_ES = (file, name) => [`Abre en <b>Outlook</b> el correo de tu profe. Haz <b>clic derecho</b> en el archivo adjunto <b>Word_${file}</b> › <b>Speichern unter / Guardar como</b>. Elige a la izquierda la carpeta <b>Downloads</b> › <b>Speichern / Guardar</b>.`, `Abre <b>Teams</b> › <b>Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word</b> › <b>Hochladen / Cargar</b> › <b>Word_${file}</b> de Downloads.`, `En Teams: en el archivo <b>⋯</b> › <b>Umbenennen / Cambiar nombre</b>: <b>Informatik_${name}</b>. Después <b>clic derecho</b> en el archivo › <b>Öffnen / Abrir</b> › <b>In App öffnen / Abrir en la aplicación</b>. Solo si Word se abre en el <b>navegador</b> (arriba ves una barra de direcciones): arriba a la derecha <b>Bearbeiten / Editar ▾</b> › <b>In der Desktopversion öffnen / Abrir en la versión de escritorio</b>.`];
     const FERTIG_ES = name => [`Pulsa <b>Ctrl + Fn + End</b> a la vez («end» está escrito pequeño en la tecla de flecha <b>→</b>, abajo a la derecha): estás al final del documento. Pulsa <b>Enter</b> y escribe una <b>frase tuya</b> en alemán: <i>Das kann ich jetzt: …</i> (Ahora sé: …). Ejemplo: <i>Das kann ich jetzt: Kapitel mit Überschrift 1 machen.</i>`, `Guarda (<b>${K_S}</b>), cierra Word. En Teams, en <b>Informatik_${name}</b>: <b>⋯</b> › <b>Kopieren nach / Copiar en</b>. En la ventana, arriba, <b>⋯</b> › <b>Dokumente</b> › <b>Abgabe › tu carpeta › MI</b> (no «Abgabeordner») › <b>Hier kopieren / Copiar aquí</b>. ¡Entregado! 👍`];
     const ABG_HELP_ES = '¿Dónde están «Aufgabenbearbeitung» y «Abgabe»? A la izquierda, en tu equipo de clase («Abgabe» está en «Ausgeblendete Kanäle / Canales ocultos»), después arriba «Freigegeben / Compartido» › tu carpeta. Al copiar: en la ventana, arriba, ⋯ › Dokumente › Abgabe (no «Abgabeordner»). ¿Falta la carpeta «MI» o «Word»? Hazla con «+ Neu / + Nuevo» › «Ordner / Carpeta». En Teams, como te lo enseñó tu profe. Trabaja en tu propio archivo: así lo aprendes de verdad.';
-    const DL_HELP_ES = '¿No encuentras el correo? Busca «Word» en la bandeja de entrada. Si no, usa arriba el botón «¿Sin correo? Archivo aquí». ¿El archivo no está en Downloads? En el navegador, arriba a la derecha, en la flecha ⬇ › «In Ordner anzeigen / Mostrar en carpeta».';
-    const REN_HELP_ES = '¿No puedes cambiar el nombre? El archivo todavía está abierto: primero cierra Word. Deja «.docx» al final. ¿Word se abrió en el navegador? Arriba «Bearbeitung / Edición» ▾ › «In Desktop-App öffnen / Abrir en la aplicación de escritorio».';
-    const APP_HELP_ES = '¿Word se abrió en el navegador? Arriba a la derecha en «Bearbeitung / Edición» ▾ › «In Desktop-App öffnen / Abrir en la aplicación de escritorio». O en Teams: en el archivo ⋯ › Öffnen / Abrir › In App öffnen / Abrir en la aplicación.';
+    const DL_HELP_ES = '¿No encuentras el correo? Busca «Word» en la bandeja de entrada. Si no, usa arriba el botón «¿Sin correo? Archivo aquí». ¿El archivo no está en Downloads? En Outlook, otra vez clic derecho en el archivo adjunto › «Speichern unter / Guardar como», elige a la izquierda «Downloads» › «Speichern / Guardar».';
+    const REN_HELP_ES = '¿No puedes cambiar el nombre? El archivo todavía está abierto: primero cierra Word. Deja «.docx» al final. ¿Word se abrió en el navegador? Arriba «Bearbeiten / Editar» ▾ › «In der Desktopversion öffnen / Abrir en la versión de escritorio».';
+    const APP_HELP_ES = '¿Word se abrió en el navegador? Arriba a la derecha en «Bearbeiten / Editar» ▾ › «In der Desktopversion öffnen / Abrir en la versión de escritorio». O en Teams: clic derecho en el archivo › Öffnen / Abrir › In App öffnen / Abrir en la aplicación.';
     const AUF_HELP_ES = '¿Olvidaste cómo se hace? Toca «📖 Explicado en breve» o practica otra vez en las partes anteriores.';
     const WES_HELP_ES = '¿Tu Word está en español? Busca el nombre después de «/». Los botones son N K S en vez de F K U.';
     const LINK_ES = '📥 ¿Sin correo? Archivo aquí';
@@ -817,7 +817,7 @@
       w1_app: { qEs: 'Word se abrió en el navegador (programa de internet, por ejemplo Edge). ¿En qué lo notas?',
         optsEs: ['Arriba está la barra de direcciones del navegador', 'Arriba está el nombre del archivo', 'Está la pestaña «Start / Inicio»', 'El texto es negro'],
         whyNotEs: [null, 'El nombre se ve en los dos.', 'La cinta de opciones está en los dos.', 'El texto es negro en los dos.'],
-        tipEs: '¿Qué hay solo en el navegador?', whyEs: 'En el navegador ves la barra de direcciones. Entonces: «In Desktop-App öffnen / Abrir en la aplicación de escritorio». En la app están todos los botones.' },
+        tipEs: '¿Qué hay solo en el navegador?', whyEs: 'En el navegador ves la barra de direcciones. Entonces arriba a la derecha: «Bearbeiten / Editar» ▾ › «In der Desktopversion öffnen / Abrir en la versión de escritorio». En la app están todos los botones.' },
       w1_ort: { qEs: '¿Dónde guardas tus archivos de Word del carné de Word?',
         optsEs: ['En Teams, en «Aufgabenbearbeitung › MI › Word»', 'En la carpeta Downloads', 'En el escritorio', 'En la papelera'],
         whyNotEs: [null, 'Ahí llega mezclado todo lo que descargas.', 'Ahí tu profe no lo ve.', 'Ahí se borra.'],
@@ -872,7 +872,7 @@
         proofEs: 'Título grande y en negrita, 5 números en negrita, 2 palabras en cursiva y subrayadas, 2 frases en amarillo.' },
       w1_m3: { qEs: 'Misión W1.3: Otra vez, en el mismo texto',
         stepsEs: ['En el texto hay <b>5 nombres de lugares</b>: Schaffhausen, Neuhausen, Laufen, Bodensee, Zürich. Pon los 5 en <b>cursiva</b> y <b>subrayado</b>.', 'Dale al título el color <b>azul oscuro</b>.', 'El último párrafo empieza con «Jedes Jahr …». Ahí dale a la 1.ª frase el color <b>azul</b>, a la 2.ª <b>verde</b> y a la 3.ª <b>lila</b>.', 'En la frase «Der Wasserfall ist etwa 150 Meter breit …»: pon la palabra «Wasserfall» en <b>negrita</b> y de color <b>rojo</b>. Pon también «Feuerwerk» de la última frase en <b>negrita</b>.', ...FERTIG_ES('Rheinfall')],
-        helpEs: [ABG_HELP_ES, '¿Olvidaste cómo se hace? Toca «📖 Explicado en breve».', '¿Word ya no está abierto? Teams › Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word › ⋯ › In App öffnen / Abrir en la aplicación.'],
+        helpEs: [ABG_HELP_ES, '¿Olvidaste cómo se hace? Toca «📖 Explicado en breve».', '¿Word ya no está abierto? Teams › Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word › clic derecho en el archivo › Öffnen / Abrir › In App öffnen / Abrir en la aplicación.'],
         proofEs: 'Lugares en cursiva y subrayados, título de color, último párrafo de colores, «Wasserfall» en rojo. El archivo está en «Abgabe».' },
       // ---------- W2: Párrafo ----------
       w2_zentr: { qEs: '¿Qué texto está centrado?', rightEs: 'la hoja donde todas las líneas están en el medio',
@@ -1026,10 +1026,10 @@
     for (const k of ['k1', 'k2', 'k3', 'k4']) ITEMS[k].forEach(it => {
       if (it.type !== 'mission' || !it.qEs) return;
       it.qEs = it.qEs.replace(/^(Misión W\d\.\d): /, `$1 · Archivo «Informatik_${DATEI[k]}»: `);
-      if (!it.link) it.stepsEs.unshift(`Abre tu archivo <b>Informatik_${DATEI[k]}</b> en la <b>app de Word</b>: Teams › Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word › en el archivo <b>⋯</b> › Öffnen / Abrir › <b>In App öffnen / Abrir en la aplicación</b>. (¿Ya está abierto? Entonces sigue.)`);
+      if (!it.link) it.stepsEs.unshift(`Abre tu archivo <b>Informatik_${DATEI[k]}</b> en la <b>app de Word</b>: Teams › Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word › <b>clic derecho</b> en el archivo › <b>Öffnen / Abrir</b> › <b>In App öffnen / Abrir en la aplicación</b>. (¿Ya está abierto? Entonces sigue.) Solo si Word se abre en el <b>navegador</b> (arriba ves una barra de direcciones): arriba a la derecha <b>Bearbeiten / Editar ▾</b> › <b>In der Desktopversion öffnen / Abrir en la versión de escritorio</b>.`);
     });
     const EX_ES = {
-      app: 'En la escuela usa siempre la app de Word (escritorio), no Word en el navegador (programa de internet, por ejemplo Edge): solo la app tiene todos los botones. En el navegador: «Bearbeitung / Edición» ▾ › «In Desktop-App öffnen / Abrir en la aplicación de escritorio».',
+      app: 'En la escuela usa siempre la app de Word (escritorio), no Word en el navegador (programa de internet, por ejemplo Edge): solo la app tiene todos los botones. En el navegador: «Bearbeiten / Editar» ▾ › «In der Desktopversion öffnen / Abrir en la versión de escritorio».',
       speichern: `Trabajas en Teams en «Aufgabenbearbeitung › Freigegeben › tu carpeta › MI › Word». Buen nombre = Asignatura_Tema, por ejemplo Informatik_Rheinfall. Guarda muchas veces (${K_S}). Al terminar: ⋯ › Kopieren nach, arriba ⋯ › Dokumente › «Abgabe › tu carpeta › MI» (no «Abgabeordner»).`,
       markieren: `Primero marcar, después cambiar. Una palabra: doble clic. Una frase: mantener pulsado el clic y arrastrar. Todo: ${K_A}. ¿Uy? Ctrl + Z deshace.`,
       schrift: 'Tipo de letra = el nombre de la letra (por ejemplo Arial). Tamaño de letra = el número al lado (por ejemplo 12).',
@@ -1056,7 +1056,7 @@
                ['🎨', 'Color', '<b>A</b> = color de las letras. <b>ab</b> = resaltador (amarillo, como un marcador).'],
                ['↩️', '¿Uy?', '<b>Ctrl + Z</b> lo deshace (igual en los dos).']],
         try: 'Escribe «Hallo». Doble clic encima. Clic en <b>F</b> (en Word español: <b>N</b>).',
-        more: ['<b>Siempre la app de Word:</b> en Teams, en el archivo ⋯ › Öffnen / Abrir › In App öffnen / Abrir en la aplicación. ¿Word se abrió en el navegador, por ejemplo Edge (arriba ves la barra de direcciones)? Arriba a la derecha «Bearbeitung / Edición» ▾ → «In Desktop-App öffnen / Abrir en la aplicación de escritorio». Solo la app tiene todos los botones.',
+        more: ['<b>Siempre la app de Word:</b> en Teams, clic derecho en el archivo › Öffnen / Abrir › In App öffnen / Abrir en la aplicación. ¿Word se abrió en el navegador, por ejemplo Edge (arriba ves la barra de direcciones)? Arriba a la derecha «Bearbeiten / Editar» ▾ → «In der Desktopversion öffnen / Abrir en la versión de escritorio». Solo la app tiene todos los botones.',
                'Marcar una frase: mantener pulsado el clic y arrastrar.',
                'Tamaño: también puedes escribir un número en el campo y pulsar Enter.',
                `<b>${K_S}</b> guarda. Cuidado: en Word español Ctrl + S subraya.`] },
@@ -1114,7 +1114,7 @@
                ['🎨', 'Farbe', '<b>A</b> = Farbe der Buchstaben. <b>ab</b> = Textmarker (gelb, wie ein Leuchtstift).'],
                ['↩️', 'Hoppla?', '<b>Ctrl + Z</b> macht es rückgängig.']],
         try: 'Schreib «Hallo». Doppelklick darauf. Klick auf <b>F</b>.',
-        more: ['<b>Immer die Word-App:</b> In Teams bei der Datei ⋯ › Öffnen › In App öffnen. Ist Word im Browser (Internet-Programm, z.B. Edge) aufgegangen (oben die Adresszeile)? Oben rechts «Bearbeitung» ▾ → «In Desktop-App öffnen». Nur die App hat alle Knöpfe.',
+        more: ['<b>Immer die Word-App:</b> In Teams Rechtsklick auf die Datei › Öffnen › In App öffnen. Ist Word im Browser (Internet-Programm, z.B. Edge) aufgegangen (oben die Adresszeile)? Oben rechts «Bearbeiten» ▾ → «In der Desktopversion öffnen». Nur die App hat alle Knöpfe.',
                'Einen Satz markieren: Maus drücken und ziehen.',
                'Grösse: Man kann auch eine Zahl ins Feld schreiben und Enter drücken.',
                '<b>Ctrl + S</b> speichert.'] },
